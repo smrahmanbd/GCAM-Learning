@@ -602,3 +602,35 @@ svg.chart .axis { stroke: var(--muted); }
 .f-card { border: 1px solid var(--line); border-radius: var(--r-m); padding: 12px 14px; background: var(--card); } .f-card p { margin: 6px 0 0; font-size: .93rem; color: var(--ink-soft); }
 @media (max-width: 820px) { .f-steps { grid-template-columns: 1fr; } .f-plug { grid-template-columns: 1fr; } .f-plug-core { grid-row: auto; min-height: 110px; } .f-plug-in::before, .f-plug-out::before { display: none; } .fstage { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .fslide { animation: none; } .f-plug-core::after { animation: none; } }
+
+/* ---- Concept atlas (concepts.html) ---- */
+.cx-chain { display: grid; grid-template-columns: 1fr 2.4fr 1fr; gap: 12px; }
+.cx-stage { border: 1px solid var(--line); border-radius: var(--r-m); padding: 10px 12px; background: var(--card); }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: .9rem; }
+.cx-chip:hover { background: var(--paper-2); }
+.cx-chip i, .cx-f i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.cx-tools { padding: 10px 0 2px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.cx-search { display: flex; flex-direction: column; gap: 4px; max-width: 520px; font-size: .9rem; }
+.cx-search input { padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-s); font: inherit; background: var(--card); color: var(--ink); }
+.cx-group { margin: 26px 0; }
+.cx-group h2 { line-height: 1.35; }
+.cx-card { border: 1px solid var(--line); border-radius: var(--r-m); margin: 8px 0; background: var(--card); max-width: 920px; }
+.cx-card > summary { cursor: pointer; padding: 11px 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center; font-family: var(--display); font-weight: 700; }
+.cx-card[open] > summary { border-bottom: 1px solid var(--line); }
+.cx-tags { display: flex; gap: 6px; flex-shrink: 0; }
+.cx-t { font: 600 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; background: var(--paper-2); color: var(--muted); }
+.cx-body { padding: 12px 16px 6px; }
+.cx-plain { font-size: 1.04rem; max-width: var(--measure); }
+.cx-syms { max-width: var(--measure); font-size: .9rem; }
+.cx-syms th { width: 9em; border-bottom: 1px solid var(--line) !important; font-family: "STIX Two Math", Cambria, Georgia, serif; font-weight: 400; }
+.cx-why { max-width: var(--measure); }
+.cx-calc { border: 1px dashed var(--land); border-radius: var(--r-m); padding: 10px 14px; margin: 0 0 1.2em; max-width: var(--measure); }
+.cx-ins { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.cx-ins label { display: flex; flex-direction: column; gap: 3px; font-size: .84rem; color: var(--ink-soft); }
+.cx-ins input { padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-s); font: inherit; background: var(--paper); color: var(--ink); }
+.cx-outs { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.cx-out { display: flex; flex-direction: column; font-size: .84rem; color: var(--muted); }
+.cx-out b { font-size: 1.15rem; color: var(--ink); font-family: var(--display); }
+@media (max-width: 820px) { .cx-chain { grid-template-columns: 1fr; } }
+.c-neutral { background: var(--ink-soft); }

@@ -12,6 +12,8 @@ An open, interactive course on the **Global Change Analysis Model (GCAM)**, taug
 
 The **GCAM family** page (`gcam-family.html`) teaches the component models around the core (Hector, Xanthos, Tethys, Demeter, moirai, the land module, the economy and gcamdata) as beginner-friendly decks: one sentence, an animated step-through, an orbitable 3D scene (three.js), inputs and outputs, where it plugs in, a toy explorer and a quiz.
 
+The **concept atlas** (`concepts.html`, source `content/concepts.py`) explains 76 basic ideas used in GCAM and its family of models, one card each: the logit and share weights, random utility, generalised cost, levelised cost, vintages, land sharing and land carbon, food demand, trade, water supply, MAC curves and carbon prices, Hector's carbon boxes and forcing, Xanthos's PET, ABCD water balance and routing, Tethys and Demeter downscaling, moirai, gcamdata and STITCHES. Each card has the idea in plain words, the equation with symbols explained, a worked example, where it lives in GCAM, a common mistake, and often a calculator. A Markdown copy is generated at `study-guide/GCAM-Concept-Atlas.md`.
+
 Every module has an interactive system diagram with a walkthrough, a spoken overview (English and Arabic, using the browser's voices), an explorer, code, a short quiz and further reading. Each go has an entry check, an exit check and a zooming mind map (with a PDF of the zoom path that can be imported into Prezi).
 
 ## Structure

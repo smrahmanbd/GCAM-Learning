@@ -10,6 +10,7 @@ from threads import THREADS
 from challenges import CH
 from models import MODELS
 from family import FAMILY, WIDER
+from concepts import GROUPS as CGROUPS
 ICONS = json.load(open(os.path.join(ROOT, "content", "icons.json")))
 SYSICON = dict(economy="people", energy="bolt", land="leaf", water="drop", climate="thermo", policy="scale", neutral="market", data="chart")
 LEAFKW = [("price", "coin"), ("cost", "coin"), ("$", "coin"), ("co2", "cloud"), ("emission", "cloud"), ("warm", "thermo"), ("°c", "thermo"), ("land", "leaf"), ("forest", "tree"),
@@ -66,7 +67,7 @@ def slug_of(mid):
 SYS = ["economy", "energy", "land", "water", "climate", "policy"]
 SYSNAME = dict(economy="Economy and people", energy="Energy", land="Land and food", water="Water", climate="Emissions and climate", policy="Policy")
 SITE = "GCAM in three goes"
-VER = "20261105a"  # cache-busting tag for CSS/JS
+VER = "20261129a"  # cache-busting tag for CSS/JS
 esc = lambda s: html.escape(str(s), quote=True)
 
 # ------------------------------------------------------------------ the three goes
@@ -150,7 +151,7 @@ def head(title, desc, depth=0, extra=""):
 
 def topbar(depth, current, bodyattr=""):
     up = "../" * depth
-    items = [("go1.html", "Foundations"), ("go2.html", "Build and Implement"), ("go3.html", "Research Frontier"), ("models.html", "Model atlas"), ("gcam-family.html", "GCAM family"), ("spiral.html", "Concept spiral"), ("questions.html", "Questions"), ("papers/index.html", "Paper studies"), ("toolkit.html", "Toolkit"), ("glossary.html", "Glossary")]
+    items = [("go1.html", "Foundations"), ("go2.html", "Build and Implement"), ("go3.html", "Research Frontier"), ("models.html", "Model atlas"), ("gcam-family.html", "GCAM family"), ("concepts.html", "Concepts"), ("spiral.html", "Concept spiral"), ("questions.html", "Questions"), ("papers/index.html", "Paper studies"), ("toolkit.html", "Toolkit"), ("glossary.html", "Glossary")]
     nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in items)
     dots = "".join(f'<i class="c-{s}"></i>' for s in SYS)
     return f"""<body{bodyattr}>
@@ -540,7 +541,7 @@ def build():
 <div><h3>Start where you are</h3><p>Each go opens with a three-question check. If you already know the answers, skip ahead. Each go closes with an exit check: tick off what you can do before moving on.</p></div>
 <div><h3>Each go works differently</h3><p>Go 1 is pictures and predict-then-check explorers. Go 2 is connection maps and small models you build. Go 3 is a research brief for each step of a real study, with GCAM files and code.</p></div>
 <div><h3>Real model, honest toys</h3><p>GCAM facts follow the v8.2 documentation and the gcam-core v9.1 source. Explorers and toy models are small teaching versions; their numbers are illustrative and say so.</p></div></div>
-<p style="margin-top:18px"><a href="models.html">Model atlas: seven IAMs with animations, simulators and mind maps</a> · <a href="gcam-family.html">GCAM family: eight component models as animated decks</a> · <a href="spiral.html">Concept spiral: {len(THREADS)} ideas traced through all three goes</a> · <a href="mindmap-go1.html">Go 1 mind map</a> · <a href="mindmap-go2.html">Go 2 mind map</a> · <a href="mindmap-go3.html">Go 3 mind map</a> · <a href="toolkit.html">Toolkit: {ncode} code examples, handbooks and slides</a> · <a href="glossary.html">Glossary: {len(terms)} terms</a></p>
+<p style="margin-top:18px"><a href="models.html">Model atlas: seven IAMs with animations, simulators and mind maps</a> · <a href="gcam-family.html">GCAM family: eight component models as animated decks</a> · <a href="concepts.html">Concept atlas: {sum(len(g["items"]) for g in CGROUPS)} GCAM ideas with equations, worked examples and calculators</a> · <a href="spiral.html">Concept spiral: {len(THREADS)} ideas traced through all three goes</a> · <a href="mindmap-go1.html">Go 1 mind map</a> · <a href="mindmap-go2.html">Go 2 mind map</a> · <a href="mindmap-go3.html">Go 3 mind map</a> · <a href="toolkit.html">Toolkit: {ncode} code examples, handbooks and slides</a> · <a href="glossary.html">Glossary: {len(terms)} terms</a></p>
 </div></section>
 </main>
 """ + foot(0)
@@ -663,6 +664,8 @@ def build():
     open(os.path.join(ROOT, "models.html"), "w").write(models_page(mods))
     open(os.path.join(ROOT, "spiral.html"), "w").write(spiral_page(mods))
     open(os.path.join(ROOT, "gcam-family.html"), "w").write(family_page())
+    open(os.path.join(ROOT, "concepts.html"), "w").write(concepts_page())
+    open(os.path.join(ROOT, "study-guide", "GCAM-Concept-Atlas.md"), "w").write(concepts_markdown())
     print(f"built {len(mods)} modules, {ncode} code blocks ({nrun} runnable), {len(terms)} terms")
 
 
@@ -812,6 +815,101 @@ def family_page():
 """ + foot(0)
     return page
 
+
+# ------------------------------------------------------------------ Concept atlas (Nov 2026)
+def _plain(t):
+    t = re.sub(r"<sub>(.*?)</sub>", r"_\1", t); t = re.sub(r"<sup>(.*?)</sup>", r"^\1", t)
+    t = re.sub(r"<br\s*/?>", " ", t); t = re.sub(r"<[^>]+>", "", t)
+    return html.unescape(t).replace(" ", " ").strip()
+
+
+def concepts_page():
+    n = sum(len(g["items"]) for g in CGROUPS)
+    chain = [("Before GCAM", ["gcamdata", "moirai", "emulators", "xanthos"]),
+             ("Inside GCAM", ["core", "economy", "choice", "supply", "demand", "land", "food", "trade", "water", "policy", "hector"]),
+             ("After GCAM", ["tethys", "demeter"])]
+    gname = {g["key"]: g for g in CGROUPS}
+    chain_html = "".join(f'<div class="cx-stage"><p class="eyebrow">{esc(st)}</p><div class="cx-chips">' + "".join(
+        f'<a class="cx-chip" href="#g-{k}"><i class="c-{gname[k]["sys"]}"></i>{esc(gname[k]["short"])} <span class="muted">{len(gname[k]["items"])}</span></a>' for k in ks) + "</div></div>" for st, ks in chain)
+    filters = '<button class="narr-lang cx-f" type="button" data-g="all" aria-pressed="true">All</button>' + "".join(
+        f'<button class="narr-lang cx-f" type="button" data-g="{g["key"]}" aria-pressed="false"><i class="c-{g["sys"]}"></i>{esc(g["short"])}</button>' for g in CGROUPS)
+    secs = []
+    for g in CGROUPS:
+        cards = []
+        for c in g["items"]:
+            parts = [f'<p class="cx-plain">{c["plain"]}</p>']
+            if c["eq"]: parts.append(c["eq"])
+            if c["syms"]:
+                parts.append('<table class="tbl cx-syms"><tbody>' + "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in c["syms"]) + "</tbody></table>")
+            if c["ex"]: parts.append(f'<div class="callout try"><h4>Worked example</h4><p>{c["ex"]}</p></div>')
+            if c["calc"]:
+                ins = "".join(f'<label><span>{esc(lb)}</span><input type="number" data-v="{vid}" value="{dv}" step="{stp}"></label>' for vid, lb, dv, stp in c["calc"]["inputs"])
+                outs = "".join(f'<div class="cx-out" data-js="{esc(js)}" data-d="{d}"><span>{esc(lb)}</span><b>…</b></div>' for lb, js, d in c["calc"]["outs"])
+                parts.append(f'<div class="cx-calc" aria-live="polite"><p class="eyebrow">Try it · illustrative numbers</p><div class="cx-ins">{ins}</div><div class="cx-outs">{outs}</div></div>')
+            if c["why"]: parts.append(f'<p class="cx-why"><b>Intuition.</b> {c["why"]}</p>')
+            if c["gcam"]: parts.append(f'<div class="callout gcam"><h4>Where it lives in GCAM</h4><p>{c["gcam"]}</p></div>')
+            if c["trap"]: parts.append(f'<div class="callout trap"><h4>Watch out</h4><p>{c["trap"]}</p></div>')
+            if c["check"]:
+                q, opts, a, why = c["check"]
+                ob = "".join(f'<button class="opt" type="button">{o}</button>' for o in opts)
+                parts.append(f'<div class="quiz" data-module="concept-{c["key"]}"><div class="q" data-answer="{a}"><p><b>Check yourself.</b> {q}</p><div class="opts">{ob}</div><p class="fb" hidden><b class="verdict"></b>{why}</p></div><p class="quiz-result" hidden aria-live="polite"></p></div>')
+            if c["link"] and c["link"] in SLUGS.values():
+                parts.append(f'<p class="small"><a href="modules/{c["link"]}.html">Course module that teaches this →</a></p>')
+            words = esc(_plain(c["name"] + " " + c["plain"] + " " + c["gcam"]).lower())
+            cards.append(f'<details class="cx-card" id="c-{c["key"]}" data-words="{words}"><summary><span class="cx-name">{c["name"]}</span><span class="cx-tags">{"<span class=cx-t>equation</span>" if c["eq"] else ""}{"<span class=cx-t>calculator</span>" if c["calc"] else ""}</span></summary><div class="cx-body">{"".join(parts)}</div></details>')
+        secs.append(f'<section class="cx-group" id="g-{g["key"]}" data-g="{g["key"]}"><h2><span class="sys-chip"><i class="c-{g["sys"]}"></i>{esc(g["where"])}</span><br>{esc(g["name"])}</h2><p class="prose muted">{esc(g["intro"])}</p>{"".join(cards)}</section>')
+    page = head(f"Concept atlas · {SITE}", f"Every basic idea in GCAM and its family of models: {n} concepts with plain explanations, equations, worked examples and calculators.", 0) + topbar(0, "concepts.html")
+    page += f"""<main id="main" class="wrap">
+<header class="gohead go2"><p class="eyebrow"><span class="golevel">Reference</span> Companion to Go 2 and the GCAM family decks</p><h1>GCAM concept atlas</h1>
+<p class="summary">{n} ideas that GCAM and its family of models are built from, from the logit and share weights to the ABCD water balance in Xanthos and the carbon boxes in Hector. Each card gives the idea in plain words, the equation with every symbol explained, a worked example, where it lives in GCAM, and a common mistake. Many have a small calculator.</p>
+<p class="small muted">Equations follow the GCAM v9.1 documentation and the models' own code and documentation (sources at the bottom). Worked examples and calculators use illustrative numbers, not GCAM output.</p></header>
+<section><h2>How the pieces fit</h2><div class="cx-chain">{chain_html}</div></section>
+<section class="cx-tools"><label class="cx-search"><span>Search concepts</span><input type="search" id="cx-q" placeholder="for example: logit, runoff, vintage, Q10"></label>
+<div class="btnrow" role="group" aria-label="Filter by model">{filters}</div>
+<div class="btnrow"><button class="btn quiet" type="button" id="cx-open">Open all cards</button><button class="btn quiet" type="button" id="cx-close">Close all cards</button><a class="btn quiet" href="study-guide/GCAM-Concept-Atlas.md">Download as Markdown</a></div>
+<p class="small muted" id="cx-count" aria-live="polite"></p></section>
+{"".join(secs)}
+<section><h2>Sources</h2><ul class="reslist">
+<li><a href="https://jgcri.github.io/gcam-doc/">GCAM documentation</a><span class="why">Choice, land, energy, water, emissions, policies, solver, economy and trade pages (v9.1).</span></li>
+<li><a href="https://github.com/JGCRI/gcam-core">gcam-core source</a><span class="why">C++ files named on each card.</span></li>
+<li><a href="https://github.com/JGCRI/hector">Hector</a><span class="why">INI defaults, SimpleNBox vignette and forcing code; Dorheim et al. (2024), GMD 17, 4855.</span></li>
+<li><a href="https://github.com/JGCRI/xanthos">Xanthos</a><span class="why">ABCD, PET, MRTM routing, accessible water, hydropower and drought modules.</span></li>
+<li><a href="https://github.com/JGCRI/tethys">Tethys</a><span class="why">User guide: spatial and temporal downscaling formulas.</span></li>
+<li><a href="https://github.com/JGCRI/demeter">Demeter</a><span class="why">Intensification, expansion, kernel density and transition settings.</span></li>
+<li><a href="https://github.com/JGCRI/moirai">moirai</a><span class="why">Land data system: GLUs, land rents, carbon states.</span></li>
+<li><a href="https://github.com/JGCRI/ambrosia">ambrosia</a><span class="why">Food demand model of Edmonds et al. (2017) and its parameters.</span></li>
+<li><a href="https://github.com/JGCRI/stitches">STITCHES</a><span class="why">Matching archive and distance metric.</span></li></ul></section>
+</main>
+<script src="assets/js/concepts.js?v={VER}"></script>
+""" + foot(0)
+    return page
+
+
+def concepts_markdown():
+    n = sum(len(g["items"]) for g in CGROUPS)
+    out = ["# GCAM concept atlas", "",
+           f"{n} basic ideas, rules and equations used in GCAM and its family of models (Hector, Xanthos, Tethys, Demeter, moirai, ambrosia, gcamdata, STITCHES).",
+           "Generated from `content/concepts.py` by `build.py`; the interactive version with calculators is `concepts.html` on the course site.",
+           "Equations follow the GCAM v9.1 documentation and each model's own code and documentation. Worked examples use illustrative numbers, not GCAM output.", ""]
+    out.append("## Contents"); out.append("")
+    for g in CGROUPS:
+        out.append(f"- **{g['name']}**: " + ", ".join(_plain(c["name"]) for c in g["items"]))
+    out.append("")
+    for g in CGROUPS:
+        out += [f"## {g['name']}", "", f"*{g['where']}.* {g['intro']}", ""]
+        for c in g["items"]:
+            out += [f"### {_plain(c['name'])}", "", _plain(c["plain"]), ""]
+            if c["eq"]:
+                for line in re.findall(r"<div class='eq'>(.*?)</div>", c["eq"]): out.append(f"    {_plain(line)}")
+                out.append("")
+            if c["syms"]:
+                out += ["| Symbol | Meaning |", "| --- | --- |"] + [f"| {_plain(a)} | {_plain(b)} |" for a, b in c["syms"]] + [""]
+            for lab, k in (("Worked example", "ex"), ("Intuition", "why"), ("Where it lives in GCAM", "gcam"), ("Watch out", "trap")):
+                if c[k]: out += [f"**{lab}.** {_plain(c[k])}", ""]
+            if c["check"]:
+                q, opts, a, why = c["check"]
+                out += [f"**Check yourself.** {_plain(q)}", ""] + [f"{'abcd'[i]}) {_plain(o)}" for i, o in enumerate(opts)] + ["", f"*Answer: {'abcd'[a]}. {_plain(why)}*", ""]
+    return "\n".join(out) + "\n"
 
 
 if __name__ == "__main__":
