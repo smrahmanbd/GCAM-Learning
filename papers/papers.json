@@ -252,5 +252,44 @@
     "a": "Plants took CO2 from the air; the fuel's carbon returns in flight, but the CO2 captured at the plant is stored underground, so overall CO2 leaves the air."
    }
   ]
+ },
+ {
+  "slug": "decompose-passenger",
+  "date": "2026-11-29",
+  "title": "Less travel, other modes, better vehicles or cleaner fuel: what cuts passenger CO2?",
+  "citation": "Edelenbosch, O. Y., McCollum, D. L., van Vuuren, D. P., Bertram, C., Carrara, S., Daly, H., Fujimori, S., Kitous, A., Kyle, P., Ó Broin, E., Karkatsoulis, P. & Sano, F. (2017). Transportation Research Part D: Transport and Environment 55, 281–293.",
+  "doi": "10.1016/j.trd.2016.07.003",
+  "iam": "GCAM and 10 other global IAMs (ADVANCE model comparison)",
+  "topics": [
+   "GCAM",
+   "model comparison",
+   "passenger transport",
+   "decomposition",
+   "Laspeyres index",
+   "mode shift",
+   "energy intensity",
+   "fuel switching",
+   "450 ppm",
+   "SSP2"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "decompose-passenger/index.html"
+  ],
+  "takeaways": [
+   "Passenger CO2 = activity (pkm) × mode structure × energy per pkm × CO2 per MJ; the paper applied this split to 11 IAMs, GCAM included, for SSP2 baseline and 450 ppm futures.",
+   "With no new policy, travel grew about 2× to 5× by 2100 across models, while energy per pkm fell 46–72% in most models; under 450 ppm, cuts came mainly from fuel switching plus efficiency.",
+   "Less travel and mode shift hardly cut CO2 in any model; in GCAM the mode mix even shifted toward carbon-heavy modes, and GCAM still used over 40% fossil fuel in the 450 case."
+  ],
+  "review": [
+   {
+    "q": "In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO2 in the 450 ppm runs of the 11 IAMs?",
+    "a": "Fuel switching (lower CO2 per MJ) and energy efficiency (lower MJ per pkm); less travel and mode shift hardly contributed."
+   },
+   {
+    "q": "In a Laspeyres decomposition, what is the residual?",
+    "a": "The part of the total change not covered by the one-factor-at-a-time effects; it comes from factors changing together, and grows when several change a lot."
+   }
+  ]
  }
 ]
