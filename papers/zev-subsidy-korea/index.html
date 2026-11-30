@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: do electric car subsidies clean Korea's air? (GCAM-Korea) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Roh et al. (2020), Energies: GCAM-Korea with 16 provinces tests a zero-emission vehicle purchase subsidy and its effect on road transport air pollutants.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 240px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.kz-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+.kz-bars { display: grid; gap: 6px; margin-top: 10px; }
+.kz-bar { display: grid; grid-template-columns: minmax(110px, 10rem) 1fr 5.5rem; align-items: center; gap: 8px; font-size: .9rem; }
+.kz-track { position: relative; height: 22px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.kz-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; transition: width .3s; }
+.kz-val { font-family: var(--mono, monospace); text-align: right; }
+.kz-dot { fill: var(--energy); stroke: var(--card); stroke-width: 1.5; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .kz-bar { grid-template-columns: 6.5rem 1fr 4.6rem; font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 9 · Transport · GCAM-Korea · 16 provinces · subsidies and air pollution</p>
+<h1>If Korea pays people to buy electric cars, how much cleaner does the air get?</h1>
+<p>A hands-on companion to <b>Roh et al. (2020)</b>. The authors built <b>GCAM-Korea</b>, a version of GCAM that splits South Korea into <b>16 provinces</b>. They added road transport <b>air pollutants</b> (fine dust and the gases that make it) and tested the government's <b>purchase subsidy</b> for electric and hydrogen cars. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.3390/en13153999" target="_blank" rel="noopener">Energies 13(15), 3999 (2020)</a>, open access. Builds on: <a href="../ev-materials-china/index.html">study 2</a> (a small cost change moves EV shares through the logit) and <a href="../ev-grid-usa/index.html">study 4</a> (a national GCAM version with states). New today: a <b>policy that changes prices</b> (a subsidy), <b>provinces</b>, and <b>air pollutants</b> instead of CO₂.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Korea pays part of the price of electric and hydrogen cars to fight fine dust (PM2.5), so the authors put that subsidy into GCAM-Korea, a GCAM version with 16 provinces.</li>
+<li>The subsidy lowers the cost of these cars in GCAM's logit choice, so more people pick them; keeping it to 2040 gave about 14% electric cars, against under 1% with no subsidy.</li>
+<li>But road PM2.5 fell by only about 1–4%, because diesel trucks, the biggest polluters, were not touched, and the money mostly bought cars in the Seoul area.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain how a <b>purchase subsidy</b> enters GCAM: it lowers the cost of a technology, and the <b>logit</b> turns that into a bigger share.</li>
+<li>…work out air pollution from road transport as <b>distance driven × emission factor</b>, and say why cutting one vehicle class gives a small total cut.</li>
+<li>…describe what a <b>national, multi-province GCAM</b> (GCAM-Korea) adds, and why most of the benefit landed in the Seoul area.</li>
+<li>…name two side effects the paper found: <b>more bus travel</b>, and <b>more electricity and hydrogen</b> demand.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model from PNNL/JGCRI. It splits the world into regions and finds prices that balance supply and demand.</span></div>
+<div><b>GCAM-Korea</b><span>A GCAM version where South Korea is split into 16 provinces. It was built from GCAM-USA (version 5.1.3). The rest of the world keeps its normal 31 regions.</span></div>
+<div><b>Province</b><span>A part of a country with its own local government, like Seoul, Gyeonggi or Gangwon. The paper left out Sejong, a small new city.</span></div>
+<div><b>Seoul metropolitan area</b><span>Seoul, Incheon and Gyeonggi together. About half of Korea's people live here.</span></div>
+<div><b>ZEV (zero-emission vehicle)</b><span>A vehicle with no exhaust pipe pollution. Here: battery electric (BEV) and hydrogen fuel cell (FCEV) vehicles.</span></div>
+<div><b>BEV</b><span>Battery electric vehicle. It runs on electricity stored in a battery.</span></div>
+<div><b>FCEV</b><span>Fuel cell electric vehicle. It makes electricity on board from hydrogen. The Hyundai NEXO is one.</span></div>
+<div><b>ICEV</b><span>Internal combustion engine vehicle: petrol, diesel or gas cars.</span></div>
+<div><b>LDV4W / LDV2W</b><span>Light-duty vehicles with four wheels (cars, SUVs) and with two wheels (motorbikes).</span></div>
+<div><b>Purchase subsidy</b><span>Money the government gives you when you buy a vehicle. Korea pays a national part plus a local part that differs by province.</span></div>
+<div><b>Sunset / NoSunset</b><span>The paper's two subsidy cases. Sunset: the electric car subsidy shrinks to zero by 2040. NoSunset: today's subsidies stay until 2040.</span></div>
+<div><b>REF</b><span>The reference case: no ZEV subsidy at all. Results are compared with it.</span></div>
+<div><b>PM2.5 (fine dust)</b><span>Tiny particles under 2.5 micrometres. They go deep into the lungs and harm health.</span></div>
+<div><b>Precursor</b><span>A gas that turns into particles in the air. NOx, SOx, VOC and NH₃ are PM2.5 precursors.</span></div>
+<div><b>NOx, SOx, VOC, NH₃</b><span>Nitrogen oxides, sulphur oxides, volatile organic compounds and ammonia. Diesel engines give lots of NOx.</span></div>
+<div><b>Emission factor</b><span>Grams of a pollutant per km driven, for each vehicle type and fuel.</span></div>
+<div><b>VKT</b><span>Vehicle-kilometres travelled: how far all vehicles drive in a year.</span></div>
+<div><b>CAPSS</b><span>Korea's national inventory of air pollutant emissions, made by the National Institute of Environmental Research. The paper used it to set emission factors.</span></div>
+<div><b>Calibration</b><span>Tuning a model so its starting year matches real data. GCAM-Korea's base year is 2010.</span></div>
+<div><b>Logit share</b><span>GCAM's rule for splitting a market by cost: cheaper options get bigger shares, but no option gets all of it.</span></div>
+<div><b>Service cost</b><span>The cost of one unit of transport service (per vehicle-km or passenger-km), including the car, fuel and upkeep.</span></div>
+<div><b>Stock vs sales</b><span>Sales are new cars bought this year. The stock is all cars on the road, old and new. The stock changes slowly.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if Korea keeps paying people to buy electric and hydrogen cars, how many will there be, how much will road transport air pollution fall, and in which provinces?</p>
+<p class="lead"><b>Why it matters:</b> fine dust in Seoul is about twice the WHO guideline. Korea's fine dust plan aims to cut PM2.5 by 35% from 2016 to 2024, and road transport has the largest cut to make. ZEV subsidies take a big part of that budget. Before this paper, no IAM had been used to study PM2.5 in Korea, or in its provinces.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In study 2 you saw that a 7–10% change in EV cost can move the EV share a lot in GCAM. A subsidy is the same lever turned the other way: the government <b>makes the cost lower</b>. In study 4, GCAM-USA split the US into states. GCAM-Korea does the same for Korean provinces, and it was built from GCAM-USA.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain from subsidy to air pollution, or click a box. Dashed arrows move in the direction the effect travels.</p>
+<div class="kz-eq" aria-label="pollutant emissions equal vehicle kilometres times emission factor, added up over vehicle types and fuels">Emissions of a pollutant = <b>VKT</b> (km driven) × <b>emission factor</b> (g per km), added up over vehicle types, fuels and provinces</div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 440" role="img" aria-label="Diagram: national plus local subsidy lowers the cost of electric and hydrogen cars; a technology logit shares cars among petrol, electric and hydrogen; the cost of car travel feeds a mode choice between car and bus; distance driven times emission factors from the CAPSS inventory gives PM2.5, NOx, SOx, VOC and ammonia; electric and hydrogen cars raise electricity and hydrogen demand; all of this runs in each of 16 provinces.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="220" height="110" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="120" y="44" text-anchor="middle" font-weight="700">1 · Subsidy</text><text x="120" y="66" text-anchor="middle" font-size="11">national part (same everywhere)</text><text x="120" y="82" text-anchor="middle" font-size="11">+ local part (differs by province)</text><text x="120" y="100" text-anchor="middle" font-size="11">cars, buses, small trucks,</text><text x="120" y="116" text-anchor="middle" font-size="11">motorbikes · starts 2020</text></g>
+<g class="em-step" data-i="1"><rect x="290" y="20" width="220" height="110" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Technology cost</text><g font-size="11"><text x="300" y="68">ICEV</text><rect x="340" y="59" width="100" height="12" rx="3" fill="var(--climate)"/><text x="300" y="88">BEV</text><rect id="d-cB" x="340" y="79" width="110" height="12" rx="3" fill="var(--land)"/><rect id="d-subB" x="440" y="79" width="25" height="12" rx="3" fill="var(--policy)" opacity=".85"/><text x="300" y="108">FCEV</text><rect id="d-cF" x="340" y="99" width="137.5" height="12" rx="3" fill="var(--economy)"/><rect id="d-subF" x="450" y="99" width="50" height="12" rx="3" fill="var(--policy)" opacity=".85"/><text x="400" y="125" text-anchor="middle">2040 costs; dark end = subsidy cut</text></g></g>
+<g class="em-step" data-i="2"><rect x="570" y="20" width="220" height="110" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="680" y="44" text-anchor="middle" font-weight="700">3 · Technology logit</text><g font-size="11"><rect x="585" y="56" width="190" height="18" rx="3" fill="var(--paper-2)"/><rect id="d-shI" x="585" y="56" width="170" height="18" rx="3" fill="var(--climate)"/><rect id="d-shB" x="755" y="56" width="16" height="18" fill="var(--land)"/><rect id="d-shF" x="771" y="56" width="4" height="18" fill="var(--economy)"/><text x="680" y="92" text-anchor="middle">cheaper → bigger share,</text><text x="680" y="108" text-anchor="middle">but no winner takes all</text><text x="680" y="124" text-anchor="middle" id="d-shT">electric share: 1%</text></g></g>
+<g class="em-step" data-i="3"><rect x="570" y="170" width="220" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="680" y="194" text-anchor="middle" font-weight="700">4 · Mode choice</text><text x="680" y="214" text-anchor="middle" font-size="11">car travel vs bus, by service cost</text><text x="680" y="230" text-anchor="middle" font-size="11">ZEVs still dearer → car travel</text><text x="680" y="246" text-anchor="middle" font-size="11">costs a bit more → bus demand</text><text x="680" y="262" text-anchor="middle" font-size="11">rises 0.3–0.7%</text></g>
+<g class="em-step" data-i="4"><rect x="290" y="170" width="220" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="400" y="194" text-anchor="middle" font-weight="700">5 · Km × emission factor</text><text x="400" y="214" text-anchor="middle" font-size="11">VKT by vehicle type and fuel</text><text x="400" y="230" text-anchor="middle" font-size="11">× grams per km from CAPSS</text><text x="400" y="246" text-anchor="middle" font-size="11">(same factors in every province)</text><text x="400" y="262" text-anchor="middle" font-size="11">ZEV exhaust = 0</text></g>
+<g class="em-step" data-i="5"><rect x="10" y="170" width="220" height="100" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="120" y="194" text-anchor="middle" font-weight="700">6 · Air pollutants</text><g font-size="11"><rect x="24" y="206" width="60" height="18" rx="4" fill="var(--climate)"/><text x="54" y="219" text-anchor="middle" fill="#fff">PM2.5</text><rect x="90" y="206" width="44" height="18" rx="4" fill="var(--energy)"/><text x="112" y="219" text-anchor="middle" fill="#fff">NOx</text><rect x="140" y="206" width="40" height="18" rx="4" fill="var(--water)"/><text x="160" y="219" text-anchor="middle" fill="#fff">SOx</text><rect x="186" y="206" width="36" height="18" rx="4" fill="var(--data)"/><text x="204" y="219" text-anchor="middle" fill="#fff">VOC</text><rect x="24" y="230" width="44" height="18" rx="4" fill="var(--land)"/><text x="46" y="243" text-anchor="middle" fill="#fff">NH₃</text><text x="150" y="243" text-anchor="middle">per province,</text><text x="120" y="262" text-anchor="middle">2010–2040, 5-year steps</text></g></g>
+<g class="em-step" data-i="6"><rect x="570" y="300" width="220" height="70" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="680" y="324" text-anchor="middle" font-weight="700">7 · Energy side effect</text><text x="680" y="344" text-anchor="middle" font-size="11">more electricity and hydrogen</text><text x="680" y="360" text-anchor="middle" font-size="11">(plant emissions not counted)</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="300" width="530" height="128" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="275" y="322" text-anchor="middle" font-weight="700">8 · The same chain runs in each of 16 provinces</text><g font-size="10" id="d-prov"></g></g>
+<path class="pl-flow" d="M230 75 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 75 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M680 130 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M570 220 H514" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M290 220 H234" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M760 130 C 800 200, 800 260, 740 296" stroke="var(--water)" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Most GCAM transport studies look at CO₂ for the whole world. This one zooms into <b>one country</b>, splits it into <b>provinces</b>, and tracks <b>local air pollutants</b>. The subsidy is simply <b>subtracted from the technology cost</b>. The logit then does the rest. The authors also added hydrogen buses, electric buses and small electric trucks, which the first GCAM-Korea did not have.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: a toy ZEV subsidy, 2020–2040</h2>
+<p class="lead">Pick a subsidy case, then move the sliders. The chart shows the share of electric (BEV) and hydrogen (FCEV) cars in the <b>stock</b> (all cars on the road). The dashed green line is the no-subsidy case; the dashed slate line is the BEV share of new sales. The boxes show what the subsidy costs and how much road air pollution falls in 2040.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All costs, shares, weights and pollution splits are made up for teaching. They are shaped to show the <b>pattern</b> in the paper (more ZEVs, a small pollution cut, trucks untouched). They are <b>not</b> GCAM-Korea's inputs or results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls"><label>Subsidy case<span class="em-seg" id="x-case"></span></label></div>
+<div class="pl-ctrls">
+<label>BEV subsidy in 2020: <output id="o-sb"></output><input type="range" id="r-sb" min="0" max="20" step="1" value="12"></label>
+<label>FCEV subsidy: <output id="o-sf"></output><input type="range" id="r-sf" min="0" max="40" step="1" value="25"></label>
+<label>Logit exponent λ: <output id="o-lam"></output><input type="range" id="r-lam" min="2" max="10" step="0.5" value="6"></label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Chart of electric and hydrogen car shares of the car stock from 2020 to 2040"></canvas>
+<div class="pl-legend" id="x-leg"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-zev">–</b><span>ZEV share of car stock, 2040</span></div>
+<div class="pl-stat"><b id="s-cost">–</b><span>subsidy spent 2020–2040</span></div>
+<div class="pl-stat"><b id="s-pm">–</b><span>road PM2.5 cut in 2040</span></div>
+<div class="pl-stat"><b id="s-nox">–</b><span>road NOx cut in 2040</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">Where road PM2.5 comes from (toy split), and what is left in 2040</h3>
+<div class="kz-bars" id="x-bars"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<div class="pl-box">
+<h3 style="margin:0 0 4px;font-size:1.05rem">Side widget: which provinces get the electric cars?</h3>
+<p class="muted small">Three toy regions in 2030, with today's subsidy kept. Every region gets the same national subsidy. Local top-ups differ. The Seoul area has half of all car buyers but the smallest local top-up.</p>
+<div class="pl-ctrls">
+<label>National subsidy: <output id="p-on"></output><input type="range" id="p-n" min="0" max="12" step="0.5" value="7"></label>
+<label>Seoul-area local top-up: <output id="p-os"></output><input type="range" id="p-s" min="0" max="12" step="0.5" value="4"></label>
+<label>Chungcheong local top-up: <output id="p-oc"></output><input type="range" id="p-c" min="0" max="12" step="0.5" value="8"></label>
+</div>
+<div class="kz-bars" id="p-bars"></div>
+<p class="pl-read" id="p-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Lifetime cost of a car, in thousand $: petrol (ICEV) 40 every year; BEV falls from 54 (2020) to 44 (2040); FCEV falls from 80 to 55.</li>
+<li>Subsidy is subtracted from the cost. <b>NoSunset</b>: the slider values stay to 2040. <b>Sunset</b>: the BEV subsidy falls in a straight line to 0 in 2040, and FCEV keeps its subsidy (as in the paper). <b>REF</b>: no subsidy.</li>
+<li>Sales share (GCAM-style logit): share<sub>i</sub> = w<sub>i</sub> c<sub>i</sub><sup>−λ</sup> ÷ Σ w<sub>j</sub> c<sub>j</sub><sup>−λ</sup>. Share weights w: ICEV 1, BEV 0.05, FCEV 0.002 (they stand for unfamiliar technology, few chargers and so on).</li>
+<li>Stock share in a year = average of the sales shares over the previous 12 years (a car lasts about 12 years). Before 2020, BEV sales are 0.5%.</li>
+<li>Subsidy spent = Σ over years of 1.5 million new cars × (BEV sales share × BEV subsidy + FCEV sales share × FCEV subsidy).</li>
+<li>Road PM2.5 split: trucks 45%, cars 35%, buses 10%, motorbikes 10%. Half of a car's PM2.5 is assumed to be exhaust, which a ZEV removes; the other half (tyres, brakes, road dust) stays. Cut = 35% × 0.5 × ZEV stock share.</li>
+<li>Road NOx split: trucks 71% (the paper's value for REF), cars 15%, buses 10%, motorbikes 4%. A ZEV removes all its car's NOx. Cut = 15% × ZEV stock share.</li>
+<li>Side widget: BEV cost in 2030 is 49; regional sales share uses the same logit; electric cars per region = car buyers × share.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<div class="pl-cards">
+<div class="pl-card"><h4>The model</h4><p>GCAM-Korea: 16 provinces, base year 2010, runs to 2040 in 5-year steps. Pollutants: PM2.5, NOx, SOx, VOC and NH₃, with emission factors from the CAPSS inventory.</p></div>
+<div class="pl-card"><h4>Three cases</h4><p><b>REF</b>: no subsidy. <b>Sunset</b>: the electric car subsidy shrinks to zero by 2040. <b>NoSunset</b>: today's subsidies kept to 2040. Subsidies start in 2020.</p></div>
+<div class="pl-card"><h4>More electric cars</h4><p>Electric car share in 2040: 0.8% (REF), 5.3% (Sunset), 14.4% (NoSunset). Hydrogen cars reached about 1.2% in Sunset, against 0.03% in REF.</p></div>
+<div class="pl-card"><h4>Still short of the target</h4><p>In 2025, Sunset gave about 313,000 electric and 22,000 hydrogen cars; NoSunset about 399,000 electric. The government's 2024 target was 850,000 and 150,000.</p></div>
+<div class="pl-card"><h4>It costs a lot</h4><p>Subsidy spending 2020–2040: about $9.6 billion (Sunset) and $24.7 billion (NoSunset). About 90% of it went to cars.</p></div>
+<div class="pl-card"><h4>A small cut in fine dust</h4><p>Road PM2.5 fell 0.6–1.2% in Sunset and 0.6–4.1% in NoSunset, compared with REF. In 2040 (Sunset): PM2.5 −1.2% (155 t), NOx −0.5%, NH₃ −3.7%, VOC −0.9%.</p></div>
+<div class="pl-card"><h4>Trucks are the big problem</h4><p>Trucks gave 71% of road NOx in REF and a large part of PM2.5. The car subsidy does not reduce diesel trucks at all.</p></div>
+<div class="pl-card"><h4>Seoul area gets most of it</h4><p>Seoul, Incheon and Gyeonggi gave 38–44% of all the pollution cuts. They held about 41% of electric cars in 2025 (about 128,000). The Chungcheong provinces came second (17–21%), thanks to large local subsidies.</p></div>
+<div class="pl-card"><h4>A surprise: more bus travel</h4><p>ZEVs were still dearer than petrol cars, so car travel got a little more expensive. The relative cost of bus travel fell to about 0.80–0.81 of car travel, bus demand rose 0.3–0.7%, and bus emissions rose a little.</p></div>
+<div class="pl-card"><h4>More electricity and hydrogen</h4><p>Electricity for road transport in 2040: 16.1 PJ (REF), 18.8 PJ (Sunset), 31.3 PJ (NoSunset). Hydrogen rose from about 0.05 PJ to about 2 PJ.</p></div>
+<div class="pl-card"><h4>Cleaner anyway</h4><p>Even without the subsidy, road pollution fell over 2020–2040 as older vehicles were replaced (PM2.5 down about 1,446 t in REF). That drop is much bigger than the subsidy's extra 155 t.</p></div>
+<div class="pl-card"><h4>Money vs effect</h4><p>The paper cites the National Assembly Budget Office: ZEV subsidies gave only about 3% of road PM2.5 cuts but took 76% of the 2018 budget for those measures.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">Why do electric cars not take over completely? The paper explains that "the logit share equation can prevent the winner-takes-all phenomenon". The big picture: a subsidy really does move car choice in GCAM, but cars are only one slice of road pollution, and the slice that matters most (diesel trucks) was left out. A policy aimed at trucks would likely give more fine-dust cut per dollar.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>Keeping today's subsidy until 2040 (NoSunset) raised the electric car share to about 14%. How much did road PM2.5 fall at most?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">About 4%</button><button class="btn quiet" type="button">About 14%</button><button class="btn quiet" type="button">About 35%</button></div>
+<p class="pl-check em-reveal" hidden><b>About 4%</b> (0.6–4.1%). Cars are only part of road PM2.5, trucks are untouched, and the car stock changes slowly. In the explorer, pick NoSunset and look at the PM2.5 bars.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>The subsidy is for cars and buses. What happened to <b>bus travel</b>?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">It fell, because cars got cheaper</button><button class="btn quiet" type="button">It rose a little</button><button class="btn quiet" type="button">No change</button></div>
+<p class="pl-check em-reveal" hidden><b>It rose a little (0.3–0.7%).</b> Even with the subsidy, ZEVs cost more than petrol cars. As more people picked them, the average cost of car travel went up, so bus travel looked cheaper in GCAM's mode logit.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Seoul gives the <b>smallest</b> local top-up. Which area gave the largest share of the pollution cuts?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">Gangwon (rural, big hydrogen subsidy)</button><button class="btn quiet" type="button">Chungcheong (large BEV subsidies)</button><button class="btn quiet" type="button">The Seoul area</button></div>
+<p class="pl-check em-reveal" hidden><b>The Seoul area</b>, with 38–44% of the cuts. It has the most people and cars, so even a smaller share of electric cars there means many cars. Chungcheong came second. Try the side widget: raise Chungcheong's top-up and see how little the total moves.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: a subsidy through the logit</h2>
+<div class="pl-ex" data-answer="23.4" data-tol="0.03" data-show="about 23.4% (it was about 10.3% before the subsidy)">
+<h3>What is the BEV sales share after the subsidy?</h3>
+<p>Use these <b>illustrative</b> numbers for one province. Two choices only:</p>
+<ul class="prose">
+<li>Petrol car: lifetime cost <b>40</b> (thousand $), share weight <b>1</b>.</li>
+<li>Electric car: lifetime cost <b>46</b>, share weight <b>0.2</b>.</li>
+<li>Logit exponent λ = <b>4</b>. The subsidy is <b>10</b>.</li>
+</ul>
+<p>Use share<sub>BEV</sub> = w<sub>B</sub> c<sub>B</sub><sup>−λ</sup> ÷ (w<sub>I</sub> c<sub>I</sub><sup>−λ</sup> + w<sub>B</sub> c<sub>B</sub><sup>−λ</sup>). Type the BEV share <b>after</b> the subsidy, in %.</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="%, e.g. 15" aria-label="Your BEV share in percent"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Divide top and bottom by c<sub>I</sub><sup>−λ</sup>. Then the BEV "score" is 0.2 × (40 ÷ new cost)<sup>4</sup>, the petrol score is 1, and share = BEV score ÷ (1 + BEV score). The new cost is 46 − 10.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · New BEV cost</td><td>46 − 10</td><td>36</td></tr>
+<tr><td>2 · Cost ratio</td><td>40 ÷ 36</td><td>1.111</td></tr>
+<tr><td>3 · Raise to λ</td><td>1.111<sup>4</sup></td><td>1.524</td></tr>
+<tr><td>4 · BEV score</td><td>0.2 × 1.524</td><td>0.305</td></tr>
+<tr><td>5 · Share</td><td>0.305 ÷ (1 + 0.305)</td><td><b>23.4%</b></td></tr>
+<tr><td>Check · before subsidy</td><td>0.2 × (40 ÷ 46)<sup>4</sup> = 0.114 → 0.114 ÷ 1.114</td><td>10.3%</td></tr></table>
+<p>A subsidy worth about 22% of the BEV's cost more than doubles its share, but petrol still keeps about three quarters of sales. That is the logit at work: a big push, but no winner takes all. And remember: sales share is not stock share. It takes about a car's lifetime before the stock catches up, which is one reason the PM2.5 cut by 2040 is small.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"How does the ZEV purchase subsidy enter GCAM-Korea?","o":["It adds a new fuel","It is subtracted from the cost of the vehicle technology, and the logit shares respond","It sets a fixed number of electric cars","It changes the emission factors"],"a":1,"e":"The subsidy lowers the total technology cost. The logit then gives the cheaper option a bigger share."},
+{"q":"How are road transport air pollutant emissions calculated in the paper?","o":["Fuel price × CO2","Vehicle-km travelled × emission factor, by vehicle type and fuel","Population × GDP","From satellite data"],"a":1,"e":"VKT × grams per km, with factors taken from Korea’s CAPSS inventory, the same in every province."},
+{"q":"Why was the PM2.5 cut so small even with about 14% electric cars?","o":["Electric cars emit more PM2.5","Diesel trucks, a major source, were not affected, and the car stock changes slowly","The subsidy was too large","GCAM ignores cars"],"a":1,"e":"Trucks give most NOx and a large share of PM2.5. A car subsidy cannot touch them."},
+{"q":"Why did the Seoul metropolitan area get 38–44% of the cuts?","o":["It had the biggest local subsidy","It has the most people and cars","It has no trucks","Its emission factors are higher"],"a":1,"e":"Seoul’s local top-up is actually among the smallest. It wins because it has so many car buyers."},
+{"q":"Which side effect did the paper report?","o":["Bus travel fell","Bus travel rose a little, and electricity and hydrogen demand rose","Truck sales doubled","Air pollution rose overall"],"a":1,"e":"ZEVs still cost more, so car travel got a bit dearer and buses looked cheaper; more ZEVs also mean more electricity and hydrogen."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Only the purchase subsidy.</b> Tax breaks, cheaper charging and other incentives were left out.</li>
+<li><b>No infrastructure costs.</b> The cost of chargers and hydrogen stations was not in the vehicle cost.</li>
+<li><b>No power plant or hydrogen plant emissions.</b> More electricity and hydrogen were needed, but the pollution from making them was not counted. The authors plan to add power and industry next.</li>
+<li><b>Same emission factors everywhere.</b> Real factors change with speed and vehicle age, which differ between provinces.</li>
+<li><b>Road dust from ZEVs left out.</b> Tyre, brake and road dust from electric and hydrogen cars had no data, so it was ignored.</li>
+<li><b>Calibration gaps.</b> Some inventory years were missing or odd, so data from other years was used. Modelled VOC from motorbikes was far above the inventory.</li>
+<li><b>No CO₂ results.</b> The paper looks only at air pollutants, not climate.</li>
+<li><b>Open question:</b> for the same money, how much more PM2.5 would a subsidy for clean trucks cut than one for clean cars?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, size classes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">The share equation the subsidy works through, and why no winner takes all.</span></li>
+<li><a href="../../modules/prices-and-choices.html">Prices and choices</a><span class="why">How a change in cost moves both technology and mode choices.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Finer and wider</a><span class="why">National and sub-national GCAM versions such as GCAM-USA and GCAM-Korea.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">How GCAM tracks air pollutants as well as greenhouse gases.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Building policy cases like REF, Sunset and NoSunset.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM and its national versions sit among other IAMs.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+<li><a href="https://github.com/rohmin9122/gcam-korea-release" target="_blank" rel="noopener">GCAM-Korea input data (GitHub)</a><span class="why">The authors' released inputs for GCAM-Korea.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: battery metals and China's EVs (study 2)</h3><p>Why can a 7–10% rise in EV cost cut the EV share by about 14 points in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The logit with a large exponent turns small cost gaps into big share shifts, especially when options are close in cost. Today's subsidy is the same lever, pushed the other way.</div></details></div>
+<div class="pl-ex"><h3>From: EVs and the US grid (study 4)</h3><p>In Sadavarte et al. (2025), why did US CO₂ fall only about 5% when car CO₂ fell by about half?</p><details><summary>Show answer</summary><div class="pl-sol">Cars are one slice of national emissions, and the power sector emitted about 6% more; other sectors stayed the same. Today's paper shows the same "one slice" effect for air pollution: cars are only part of road PM2.5.</div></details></div>
+<div class="pl-ex"><h3>From: freight and a carbon price (study 6)</h3><p>Why is freight cut less than buildings under the same carbon price in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">Buildings can switch to clean electricity easily; freight relies on liquid fuels and has few cheap low-carbon mode or technology options. In Korea, too, trucks were the part that the policy did not reach.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Roh, M., Jeon, S., Kim, S., Yu, S., Heshmati, A. &amp; Kim, S. (2020). Modeling air pollutant emissions in the provincial level road transportation sector in Korea: a case study of the zero-emission vehicle subsidy. <i>Energies</i> 13(15), 3999. <a href="https://doi.org/10.3390/en13153999" target="_blank" rel="noopener">doi:10.3390/en13153999</a>.</li>
+<li><a href="https://www.mdpi.com/1996-1073/13/15/3999" target="_blank" rel="noopener">Open-access full text (MDPI)</a>, used to read the article.</li>
+<li><a href="https://www.pnnl.gov/publications/modeling-air-pollutant-emissions-provincial-level-road-transportation-sector-korea" target="_blank" rel="noopener">PNNL publication page</a> and <a href="https://scispace.com/papers/modeling-air-pollutant-emissions-in-the-provincial-level-2y7yprcr50" target="_blank" rel="noopener">SciSpace record</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report a few numbers stated in its text. The explorer is a teaching toy, not GCAM-Korea.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Roh et al. (2020), Energies 13(15), 3999. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, legend, quiz } = window.PL;
+
+  /* ---------- toy ZEV subsidy model (all numbers illustrative) ---------- */
+  const W = { i: 1, b: 0.05, f: 0.002 }, SALES = 1.5e6, LIFE = 12;
+  const cost = (y) => { const t = (y - 2020) / 20; return { i: 40, b: 54 - 10 * t, f: 80 - 25 * t }; };
+  function shares(c, lam) { const s = { i: W.i * Math.pow(c.i, -lam), b: W.b * Math.pow(c.b, -lam), f: W.f * Math.pow(c.f, -lam) }; const T = s.i + s.b + s.f; return { i: s.i / T, b: s.b / T, f: s.f / T }; }
+  function subs(cs, y, sb, sf) { if (cs === "REF") return { b: 0, f: 0 }; if (cs === "Sunset") return { b: sb * (1 - (y - 2020) / 20), f: sf }; return { b: sb, f: sf }; }
+  function run(cs, sb, sf, lam) {
+    const sales = {}; for (let y = 2008; y < 2020; y++) sales[y] = { b: 0.005, f: 0 };
+    let spent = 0; const out = [];
+    for (let y = 2020; y <= 2040; y++) {
+      const c = cost(y), s = subs(cs, y, sb, sf);
+      const c2 = { i: c.i, b: Math.max(1, c.b - s.b), f: Math.max(1, c.f - s.f) }, sh = shares(c2, lam);
+      sales[y] = { b: sh.b, f: sh.f }; spent += SALES * (sh.b * s.b + sh.f * s.f) * 1000;
+      let B = 0, F = 0; for (let k = y - LIFE + 1; k <= y; k++) { B += sales[k].b; F += sales[k].f; }
+      out.push({ y, sb: sh.b, sf: sh.f, B: B / LIFE, F: F / LIFE });
+    }
+    const L = out[out.length - 1], z = L.B + L.F;
+    return { out, spent, zev: z, pm: 0.35 * 0.5 * z, nox: 0.15 * z };
+  }
+  window.KZ = { run, shares, cost };
+
+  const CASES = ["REF", "Sunset", "NoSunset"];
+  const st = { cs: "NoSunset" };
+  const caseEl = document.getElementById("x-case");
+  caseEl.innerHTML = CASES.map((c) => `<button class="btn quiet" type="button" aria-pressed="${c === st.cs}" data-v="${c}">${c}</button>`).join("");
+  caseEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.cs = b.dataset.v; caseEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === st.cs)); draw(); });
+  const R = { sb: document.getElementById("r-sb"), sf: document.getElementById("r-sf"), lam: document.getElementById("r-lam") };
+  Object.values(R).forEach((r) => r.addEventListener("input", () => { draw(); prov(); }));
+  legend(document.getElementById("x-leg"), [["BEV share of stock", "--land"], ["FCEV share of stock", "--economy"], ["BEV, no subsidy (REF)", "--land", true], ["BEV share of new sales", "--policy", true]]);
+  const pct = (v, d) => (100 * v).toFixed(d === undefined ? 1 : d) + "%";
+
+  function draw() {
+    const sb = +R.sb.value, sf = +R.sf.value, lam = +R.lam.value;
+    document.getElementById("o-sb").textContent = "$" + sb + "k";
+    document.getElementById("o-sf").textContent = "$" + sf + "k";
+    document.getElementById("o-lam").textContent = lam.toFixed(1);
+    const r = run(st.cs, sb, sf, lam), ref = run("REF", sb, sf, lam);
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.75 : 0.42);
+    const box = { x0: 52, y0: 12, x1: w - 16, y1: h - 42 };
+    const ymax = Math.max(10, Math.ceil(Math.max(...r.out.map((p) => Math.max(p.B, p.sb) * 100)) / 5) * 5);
+    const { X, Y } = axes(ctx, box, [2020, 2040], [0, ymax], { xticks: narrow ? [2020, 2030, 2040] : [2020, 2025, 2030, 2035, 2040], xfmt: String, yfmt: (v) => v + "%", xlab: "year", ylab: "share of cars" });
+    const line = (arr, fn, col, dash, lw) => { ctx.strokeStyle = cv(col); ctx.lineWidth = lw; ctx.setLineDash(dash ? [6, 5] : []); ctx.beginPath(); arr.forEach((p, i) => { const x = X(p.y), y = Y(100 * fn(p)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
+    line(r.out, (p) => p.sb, "--policy", true, 1.8);
+    line(ref.out, (p) => p.B, "--land", true, 2);
+    line(r.out, (p) => p.F, "--economy", false, 2.6);
+    line(r.out, (p) => p.B, "--land", false, 3.5);
+    ctx.setLineDash([]);
+    document.getElementById("s-zev").textContent = pct(r.zev);
+    document.getElementById("s-cost").textContent = "$" + (r.spent / 1e9).toFixed(1) + " bn";
+    document.getElementById("s-pm").textContent = "−" + pct(r.pm);
+    document.getElementById("s-nox").textContent = "−" + pct(r.nox);
+    /* PM2.5 bars: source slices, cars reduced */
+    const parts = [["Trucks (diesel)", 45, 45, "--climate"], ["Cars", 35, 35 * (1 - 0.5 * r.zev), "--land"], ["Buses", 10, 10, "--energy"], ["Motorbikes", 10, 10, "--water"]];
+    document.getElementById("x-bars").innerHTML = parts.map(([n, a, b, c]) => `<div class="kz-bar"><span>${n}</span><span class="kz-track"><i style="width:${a / 50 * 100}%;background:${cv(c)};opacity:.3"></i><i style="width:${b / 50 * 100}%;background:${cv(c)}"></i></span><span class="kz-val">${b.toFixed(1)} / ${a}</span></div>`).join("");
+    let t = `2040: ${pct(r.zev)} of cars are ZEVs, so road PM2.5 falls by ${pct(r.pm)}. `;
+    if (st.cs === "REF") t += "No subsidy: ZEVs stay rare. This is the baseline the paper compares against.";
+    else if (st.cs === "Sunset") t += "The BEV subsidy shrinks to zero by 2040. Sales fall back, but cars bought earlier are still on the road, so the stock share stays above REF.";
+    else t += "Subsidies kept to 2040: more ZEVs and a bigger bill. Still, the truck bar does not move at all.";
+    document.getElementById("x-read").textContent = t;
+    setDiagramShares(r);
+  }
+
+  /* ---------- province widget ---------- */
+  const REG = [["Seoul area", 0.5, "p-s", "--climate"], ["Chungcheong", 0.1, "p-c", "--energy"], ["Rest of Korea", 0.4, null, "--water"]];
+  function prov() {
+    const lam = +R.lam.value, n = +document.getElementById("p-n").value, c = cost(2030);
+    document.getElementById("p-on").textContent = "$" + n + "k";
+    document.getElementById("p-os").textContent = "$" + document.getElementById("p-s").value + "k";
+    document.getElementById("p-oc").textContent = "$" + document.getElementById("p-c").value + "k";
+    const rows = REG.map(([name, buyers, id, col]) => { const loc = id ? +document.getElementById(id).value : 6; const sh = shares({ i: c.i, b: Math.max(1, c.b - n - loc), f: c.f }, lam).b; return { name, buyers, sh, ev: buyers * sh, col, loc }; });
+    const T = rows.reduce((a, r) => a + r.ev, 0) || 1;
+    document.getElementById("p-bars").innerHTML = rows.map((r) => `<div class="kz-bar"><span>${r.name}</span><span class="kz-track"><i style="width:${r.ev / T * 100}%;background:${cv(r.col)}"></i></span><span class="kz-val">${Math.round(r.ev / T * 100)}% of BEVs</span></div>`).join("");
+    document.getElementById("p-read").textContent = rows.map((r) => `${r.name}: ${(100 * r.sh).toFixed(1)} BEVs per 100 new cars (local top-up $${r.loc}k)`).join(" · ") + `. The Seoul area gets ${Math.round(rows[0].ev / T * 100)}% of new electric cars because it has half of all buyers.`;
+  }
+  ["p-n", "p-s", "p-c"].forEach((id) => document.getElementById(id).addEventListener("input", prov));
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const PROV = ["Seoul", "Incheon", "Gyeonggi", "Gangwon", "Chungbuk", "Chungnam", "Daejeon", "Jeonbuk", "Jeonnam", "Gwangju", "Gyeongbuk", "Gyeongnam", "Daegu", "Ulsan", "Busan", "Jeju"];
+  const metro = ["Seoul", "Incheon", "Gyeonggi"];
+  document.getElementById("d-prov").innerHTML = PROV.map((p, i) => { const col = i % 8, row = Math.floor(i / 8), x = 22 + col * 64, y = 334 + row * 40, m = metro.includes(p); return `<rect x="${x}" y="${y}" width="60" height="32" rx="5" fill="${m ? "var(--climate)" : "var(--card)"}" stroke="var(--ink-soft)"/><text x="${x + 30}" y="${y + 20}" text-anchor="middle" fill="${m ? "#fff" : "var(--ink)"}">${p}</text>`; }).join("") + `<circle class="kz-dot" id="d-dot" r="5" cx="74" cy="341"/>`;
+  function setDiagramShares(r) {
+    const L = r.out[r.out.length - 1], wI = 190 * (1 - L.sb - L.sf), wB = 190 * L.sb, wF = Math.max(2, 190 * L.sf);
+    document.getElementById("d-shI").setAttribute("width", wI.toFixed(1));
+    const b = document.getElementById("d-shB"); b.setAttribute("x", (585 + wI).toFixed(1)); b.setAttribute("width", wB.toFixed(1));
+    const f = document.getElementById("d-shF"); f.setAttribute("x", (585 + wI + wB).toFixed(1)); f.setAttribute("width", Math.min(wF, 190 - wI - wB + 0.01).toFixed(1));
+    document.getElementById("d-shT").textContent = `2040 sales: BEV ${pct(L.sb)}`;
+    const sb = st.cs === "REF" ? 0 : st.cs === "Sunset" ? 0 : +R.sb.value, sf = st.cs === "REF" ? 0 : +R.sf.value;
+    const k = 100 / 40, c40 = cost(2040); document.getElementById("d-cB").setAttribute("width", (c40.b * k).toFixed(1)); document.getElementById("d-cF").setAttribute("width", (c40.f * k).toFixed(1)); document.getElementById("d-subB").setAttribute("width", (Math.min(sb, c40.b) * k).toFixed(1)); document.getElementById("d-subB").setAttribute("x", (340 + (c40.b - Math.min(sb, c40.b)) * k).toFixed(1));
+    document.getElementById("d-subF").setAttribute("width", (Math.min(sf, c40.f) * k).toFixed(1)); document.getElementById("d-subF").setAttribute("x", (340 + (c40.f - Math.min(sf, c40.f)) * k).toFixed(1));
+  }
+  const TXT = [
+    "1 · Subsidy. Korea pays a national part (the same in every province) plus a local part that differs. It covers electric and hydrogen cars and buses, and electric small trucks and motorbikes. In the model it starts in 2020.",
+    "2 · Technology cost. Each car type has a total cost: buying it plus upkeep. The subsidy (the dark end of each bar) is simply cut off the cost of the BEV and FCEV. Infrastructure, like chargers, is not included.",
+    "3 · Technology logit. GCAM shares car sales by cost. Cheaper options get more, but the logit keeps some of every option. The bar shows the 2040 sales shares from the explorer below.",
+    "4 · Mode choice. The cost of car travel feeds into a choice between car and bus. ZEVs are still dearer than petrol cars, so car travel gets a little more expensive, and bus travel rises 0.3–0.7%.",
+    "5 · Km × emission factor. Distance driven by each vehicle type and fuel is multiplied by grams per km from the CAPSS inventory. A ZEV has no exhaust emissions.",
+    "6 · Air pollutants. PM2.5 and its precursor gases NOx, SOx, VOC and NH₃, for each province, from 2010 to 2040 in 5-year steps.",
+    "7 · Energy side effect. More ZEVs mean more electricity and hydrogen demand. The pollution from making that power and hydrogen was not counted in this paper.",
+    "8 · Provinces. The whole chain runs in each of 16 provinces, with their own people, income and local subsidy. The dark boxes are the Seoul area, which gave 38–44% of the pollution cuts."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read"), dot = document.getElementById("d-dot");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3400);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: subsidy → lower ZEV cost → logit shares → car vs bus → km × emission factor → air pollutants, plus more electricity and hydrogen, in each of 16 provinces."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+  /* a dot hops from province to province: the same chain runs in each */
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t0 = null;
+  function hop(ts) { if (t0 === null) t0 = ts; const u = ((ts - t0) / 9600) % 1, k = Math.floor(u * 16), x = 74 + (k % 8) * 64, y = k < 8 ? 341 : 381; dot.setAttribute("cx", x); dot.setAttribute("cy", y); requestAnimationFrame(hop); }
+  if (!still) requestAnimationFrame(hop);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  draw(); prov();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>

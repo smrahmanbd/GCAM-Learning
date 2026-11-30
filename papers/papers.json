@@ -291,5 +291,46 @@
     "a": "The part of the total change not covered by the one-factor-at-a-time effects; it comes from factors changing together, and grows when several change a lot."
    }
   ]
+ },
+ {
+  "slug": "zev-subsidy-korea",
+  "date": "2026-11-30",
+  "title": "If Korea pays people to buy electric cars, how much cleaner does the air get?",
+  "citation": "Roh, M., Jeon, S., Kim, S., Yu, S., Heshmati, A. & Kim, S. (2020). Energies 13(15), 3999.",
+  "doi": "10.3390/en13153999",
+  "iam": "GCAM-Korea (16 provinces, built on GCAM-USA v5.1.3)",
+  "topics": [
+   "GCAM-Korea",
+   "sub-national",
+   "zero-emission vehicles",
+   "purchase subsidy",
+   "air pollutants",
+   "PM2.5",
+   "NOx",
+   "logit choice",
+   "mode choice",
+   "buses",
+   "trucks",
+   "policy"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "zev-subsidy-korea/index.html"
+  ],
+  "takeaways": [
+   "A purchase subsidy enters GCAM simply as a lower technology cost; the logit then raised the 2040 electric car share from 0.8% (no subsidy) to 5.3% (subsidy phased out) or 14.4% (kept to 2040).",
+   "Road PM2.5 fell only 0.6–4.1% versus the reference, because diesel trucks (71% of road NOx) were untouched and the car stock turns over slowly; the subsidy cost about $9.6–24.7 billion over 2020–2040.",
+   "The Seoul area gave 38–44% of the cuts because it has the most car buyers, and side effects appeared: slightly more bus travel and much more electricity and hydrogen demand."
+  ],
+  "review": [
+   {
+    "q": "In Roh et al. (2020), why did road PM2.5 in Korea fall only about 1–4% even with up to 14% electric cars?",
+    "a": "Cars are only part of road PM2.5; diesel trucks, a major source, were not reached by the car subsidy, and the car stock changes slowly."
+   },
+   {
+    "q": "How does a purchase subsidy change results in a GCAM logit?",
+    "a": "It is subtracted from the technology's cost; the lower cost raises its logit score, so its share grows, but no option takes the whole market."
+   }
+  ]
  }
 ]
