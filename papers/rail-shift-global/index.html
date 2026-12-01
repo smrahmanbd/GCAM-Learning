@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: what if half of all travel went by electric train? (GCAM) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Chaturvedi and Kim (2015), Energy Policy: GCAM tests forcing 10–50% of global passenger travel onto electric rail, with and without a carbon tax.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 240px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.rs-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-wrap: anywhere; }
+.rs-bars { display: grid; gap: 6px; margin-top: 10px; }
+.rs-bar { display: grid; grid-template-columns: minmax(110px, 10rem) 1fr 7rem; align-items: center; gap: 8px; font-size: .9rem; }
+.rs-track { position: relative; height: 22px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.rs-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; transition: width .3s; }
+.rs-val { font-family: var(--mono, monospace); text-align: right; }
+.rs-modes { display: flex; height: 30px; border-radius: 6px; overflow: hidden; margin-top: 6px; border: 1px solid var(--line); }
+.rs-modes span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; transition: flex-basis .3s; }
+.rs-ticks { display: flex; justify-content: space-between; font-size: .78rem; color: var(--ink-soft); }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .rs-bar { grid-template-columns: 6.8rem 1fr 5.6rem; font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 10 · Transport · GCAM (14 regions) · mode shift · electric rail · carbon tax</p>
+<h1>What if half of all travel went by electric train?</h1>
+<p>A hands-on companion to <b>Chaturvedi &amp; Kim (2015)</b>. The authors used <b>GCAM</b> to push a growing share of the world's passenger travel onto <b>electric rail</b> (from 10% up to 50%), with and without a <b>carbon tax</b>. They asked what happens to transport energy, oil, electricity and CO₂. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.enpol.2014.11.013" target="_blank" rel="noopener">Energy Policy 81, 176–185 (2015)</a>. Builds on: <a href="../decompose-passenger/index.html">study 8</a>, where eleven IAMs hardly used <b>mode shift</b> to cut passenger CO₂. Today's paper asks: what if we <b>force</b> it? New today: a <b>mode target</b>, and CO₂ that <b>moves</b> from cars to power plants.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors told GCAM that 10%, 20%, 30%, 40% or 50% of all passenger travel must go by electric rail by 2050, and compared this with a world that only has a carbon tax.</li>
+<li>Half of travel on electric rail cut CO₂ from transport fuels by about half by 2095, but total world CO₂ fell only about 1%, because power plants had to make more electricity.</li>
+<li>A carbon tax alone did not move people onto trains at all, so the two policies work best together: rail cleans transport, the tax cleans everything else, including the power that runs the trains.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain how GCAM chooses between <b>car, bus, rail and air</b> with a logit, and why the <b>value of time</b> pushes people toward cars as they get richer.</li>
+<li>…describe how a <b>mode target</b> is put into GCAM: a subsidy lowers the cost of electric rail until its share reaches the target.</li>
+<li>…show why electrifying travel <b>moves</b> CO₂ from tailpipes to power plants, so transport CO₂ can halve while world CO₂ barely moves.</li>
+<li>…say why a carbon tax and a rail policy are <b>partners</b>, not rivals.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model from PNNL/JGCRI. It splits the world into regions and finds prices that balance supply and demand. This paper used a 14-region version.</span></div>
+<div><b>Passenger-km (pkm)</b><span>One person carried one kilometre. It is the "service" that passenger transport provides. Ten people on a 5 km bus ride = 50 pkm.</span></div>
+<div><b>Service demand</b><span>How many pkm people want. In GCAM it grows with income (GDP) and population, and falls a little when travel gets dearer.</span></div>
+<div><b>Mode</b><span>A way to travel: light-duty vehicle, bus, rail, high-speed rail or air.</span></div>
+<div><b>LDV</b><span>Light-duty vehicle: private cars, taxis and two-wheelers.</span></div>
+<div><b>Mode shift (modal shift)</b><span>Moving travel from one mode to another, for example from cars to trains.</span></div>
+<div><b>Logit share</b><span>GCAM's rule for splitting a market by cost: cheaper options get bigger shares, but no option gets all of it.</span></div>
+<div><b>Value of time</b><span>The money a traveller would pay to save an hour. GCAM adds the cost of time spent travelling to each mode's cost. Slow modes look dearer to richer people.</span></div>
+<div><b>Load factor</b><span>How many people ride in each vehicle on average. A full bus has a high load factor; a car with one driver has a low one.</span></div>
+<div><b>Energy intensity</b><span>Energy used per passenger-km (MJ per pkm). Trains and buses use much less than cars.</span></div>
+<div><b>Electric rail</b><span>Trains, metros and subways that run on electricity from wires. High-speed rail in GCAM runs only on electricity.</span></div>
+<div><b>Rail target</b><span>A share of all passenger travel (road, rail and air) that must go by electric rail, such as 50% from 2050. The paper's scenarios are named by this target.</span></div>
+<div><b>Subsidy</b><span>Money from the government that lowers a price. Here it lowers the cost of electric rail until enough people choose it.</span></div>
+<div><b>Carbon tax</b><span>A charge on each tonne of CO₂ from burning fossil fuels. In this paper it is set high enough to hold CO₂ at 380 ppm in 2095 (roughly a 2 °C world).</span></div>
+<div><b>ppm</b><span>Parts per million: how much CO₂ there is in the air.</span></div>
+<div><b>Final energy</b><span>Energy delivered to the user: petrol at the pump, electricity at the train. Power plant losses are not counted here.</span></div>
+<div><b>Primary energy</b><span>Energy in its raw form: coal, oil, gas, sunlight, before any conversion.</span></div>
+<div><b>Direct (tailpipe) emissions</b><span>CO₂ that comes out of vehicles. An electric train has none.</span></div>
+<div><b>Indirect (power sector) emissions</b><span>CO₂ from the power plants that make the electricity a train uses.</span></div>
+<div><b>Grid carbon intensity</b><span>CO₂ per unit of electricity. Low with hydro, wind or solar; high with coal.</span></div>
+<div><b>Refined liquids</b><span>GCAM's name for fuels like petrol, diesel and jet fuel, made from oil or biomass.</span></div>
+<div><b>Energy security</b><span>How safe a country is from oil supply shocks and price jumps. Less oil imported means more security.</span></div>
+<div><b>Exogenous / endogenous</b><span>Exogenous: set from outside by the modeller (like the rail target). Endogenous: worked out by the model (like fuel prices).</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if the world moved a large share of passenger travel onto electric trains, how much would transport energy, oil use and CO₂ fall? And how does that compare with, or add to, a carbon tax?</p>
+<p class="lead"><b>Why it matters:</b> travel will roughly <b>quadruple</b> this century, mostly in developing countries. If those trips go by car, oil use and CO₂ soar. Countries like India must decide now whether to build roads or railways, and those choices last for decades. Most climate studies only use a carbon price, and a price alone does not change how cities are built.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../decompose-passenger/index.html">study 8</a>, the eleven IAMs cut passenger CO₂ mainly by <b>cleaner fuels</b> and <b>better vehicles</b>; <b>mode shift</b> hardly helped. One reason: in those models, nothing forced people out of cars. This paper adds a <b>policy push</b> toward rail and measures what it buys.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. Dashed arrows move in the direction the effect travels. The strip at the bottom shows travellers; its rail share follows the explorer below.</p>
+<div class="rs-eq" aria-label="cost of a mode per passenger-km equals fuel cost plus vehicle cost divided by load factor plus value of time divided by speed">Cost of a mode (per pkm) = <b>fuel</b> + <b>vehicle</b> ÷ load factor + <b>value of time</b> ÷ speed</div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 470" role="img" aria-label="Diagram: GDP and population drive passenger travel demand; a mode logit splits travel among cars, buses, rail, high-speed rail and air by cost including the value of time; a rail target uses a subsidy to push electric rail; inside rail, electric trains replace diesel ones; cars and planes burn refined liquids while trains use electricity; liquids give tailpipe CO2 and electricity gives power plant CO2; a carbon tax acts on all fossil fuels.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="220" height="100" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="120" y="44" text-anchor="middle" font-weight="700">1 · Drivers</text><text x="120" y="66" text-anchor="middle" font-size="11">GDP and population</text><text x="120" y="82" text-anchor="middle" font-size="11">GDP grows about 8-fold</text><text x="120" y="98" text-anchor="middle" font-size="11">2005 → 2095</text></g>
+<g class="em-step" data-i="1"><rect x="290" y="20" width="220" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Travel demand</text><text x="400" y="66" text-anchor="middle" font-size="11">passenger-km wanted</text><text x="400" y="82" text-anchor="middle" font-size="11">37 → 140 trillion pkm</text><text x="400" y="98" text-anchor="middle" font-size="11">(falls a bit if travel gets dearer)</text></g>
+<g class="em-step" data-i="2"><rect x="570" y="20" width="220" height="130" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="680" y="44" text-anchor="middle" font-weight="700">3 · Mode logit</text><g font-size="11"><rect x="585" y="56" width="190" height="18" rx="3" fill="var(--paper-2)"/><g id="d-mbar"></g><text x="680" y="92" text-anchor="middle">car · bus · rail · air</text><text x="680" y="108" text-anchor="middle">cost = fuel + vehicle + time</text><text x="680" y="124" text-anchor="middle">cheaper → bigger share</text><text x="680" y="140" text-anchor="middle" id="d-mtxt">rail share: 3%</text></g></g>
+<g class="em-step" data-i="3"><rect x="570" y="190" width="220" height="90" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="680" y="214" text-anchor="middle" font-weight="700">4 · Rail target</text><text x="680" y="234" text-anchor="middle" font-size="11">10–50% of travel from 2050</text><text x="680" y="250" text-anchor="middle" font-size="11">a subsidy cuts rail's cost</text><text x="680" y="266" text-anchor="middle" font-size="11">until the target is met</text></g>
+<g class="em-step" data-i="4"><rect x="290" y="190" width="220" height="90" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="400" y="214" text-anchor="middle" font-weight="700">5 · Technology in each mode</text><text x="400" y="234" text-anchor="middle" font-size="11">rail: electric replaces diesel</text><text x="400" y="250" text-anchor="middle" font-size="11">cars: petrol, electric, hydrogen</text><text x="400" y="266" text-anchor="middle" font-size="11">planes: liquid fuel only</text></g>
+<g class="em-step" data-i="5"><rect x="10" y="190" width="220" height="90" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="120" y="214" text-anchor="middle" font-weight="700">6 · Fuels</text><text x="120" y="234" text-anchor="middle" font-size="11">cars, buses, planes →</text><text x="120" y="250" text-anchor="middle" font-size="11">refined liquids (oil)</text><text x="120" y="266" text-anchor="middle" font-size="11">trains → electricity</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="300" width="370" height="60" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="195" y="324" text-anchor="middle" font-weight="700">7 · CO₂ moves: tailpipe ⇄ power plant</text><text x="195" y="344" text-anchor="middle" font-size="11">less oil burnt in vehicles, more fuel burnt to make electricity</text></g>
+<g class="em-step" data-i="7"><rect x="420" y="300" width="370" height="60" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="605" y="324" text-anchor="middle" font-weight="700">8 · Carbon tax (380 ppm by 2095)</text><text x="605" y="344" text-anchor="middle" font-size="11">cleans fuels and the grid, but does not move people to trains</text></g>
+<path class="pl-flow" d="M230 70 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 70 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M680 190 V154" stroke="var(--policy)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M600 150 C 560 170, 540 200, 514 225" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M290 235 H234" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M120 280 V296" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M420 330 H384" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<!-- traveller strip -->
+<text x="10" y="392" font-size="11" fill="var(--ink-soft)">travellers (each dot = many trips)</text>
+<rect x="60" y="400" width="730" height="22" rx="4" fill="var(--paper-2)"/><text x="10" y="415" font-size="11">road</text>
+<rect x="60" y="436" width="730" height="22" rx="4" fill="var(--paper-2)"/><line x1="60" y1="447" x2="790" y2="447" stroke="var(--ink-soft)" stroke-dasharray="3 5"/><text x="10" y="451" font-size="11">rail</text>
+<g id="d-dots"></g>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Most GCAM transport studies change <b>technologies</b> (which car) or <b>fuels</b>. This one changes the <b>mode</b> (car or train). Because GCAM itself would keep rail small, the authors set the rail share from outside (exogenous) and let GCAM work out everything else: fuel prices, power plants, oil trade and emissions in every region.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: a toy world in 2095</h2>
+<p class="lead">Set the rail share, switch the carbon tax on or off, and choose how dirty the electricity is. Watch two things: <b>tailpipe CO₂</b> from transport, and <b>total CO₂</b> once you add the power plants and the rest of the economy.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All shares, energy per passenger-km, CO₂ factors and the "rest of economy" total are made up for teaching. They are shaped to show the <b>pattern</b> in the paper (transport CO₂ halves, total CO₂ barely moves, a tax alone keeps rail small). They are <b>not</b> GCAM's inputs or results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls">
+<label>Electric rail share of travel: <output id="o-rail"></output><input type="range" id="r-rail" min="3" max="50" step="1" value="30"></label>
+<label>Grid CO₂ (g per MJ of electricity): <output id="o-grid"></output><input type="range" id="r-grid" min="0" max="250" step="1" value="128"></label>
+</div>
+<div class="pl-ctrls"><label>Carbon tax<span class="em-seg" id="x-tax"></span></label><label>Quick grids<span class="em-seg" id="x-grid"></span></label></div>
+<p class="muted small" style="margin:2px 0 0">Mode shares of passenger-km (rail takes travel from cars and buses; air stays the same):</p>
+<div class="rs-modes" id="x-modes" aria-label="Mode shares"></div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Chart of CO2 against rail share: tailpipe transport CO2 falls, rail electricity CO2 rises"></canvas>
+<div class="pl-legend" id="x-leg"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-dir">–</b><span>tailpipe transport CO₂ vs Ref_Base</span></div>
+<div class="pl-stat"><b id="s-fe">–</b><span>transport final energy vs Ref_Base</span></div>
+<div class="pl-stat"><b id="s-el">–</b><span>CO₂ added at power plants for rail</span></div>
+<div class="pl-stat"><b id="s-tot">–</b><span>total world CO₂ vs Ref_Base</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">Where the CO₂ comes from (toy, Gt CO₂ in 2095). Faded bar = Ref_Base.</h3>
+<div class="rs-bars" id="x-bars"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Travel in 2095: 140 trillion pkm (the paper's reference value). A carbon tax cuts it by 10% (as in the paper).</li>
+<li>Ref_Base mode shares: cars 62%, buses 20%, air 15%, electric rail 3%. A higher rail share takes travel from cars and buses in proportion; air does not change.</li>
+<li>Energy per pkm (MJ): car 1.6, bus 0.5, plane 1.8, electric train 0.6. With the tax, cars use 15% less (more efficient and some electric) and buses and planes 5% less.</li>
+<li>Refined liquids give 73 g CO₂ per MJ, or 62 g with the tax (more biofuel). Electricity gives what the grid slider says, times 0.3 with the tax (a cleaner grid).</li>
+<li>Final energy (EJ) = pkm (trillion) × MJ per pkm. CO₂ (Mt) = EJ × g per MJ.</li>
+<li>Rest of the economy (power for other uses, industry, buildings, land): 50 Gt CO₂, or 20 Gt with the tax.</li>
+<li>Toy carbon price index: 100 with the tax and 3% rail, falling in a straight line to 85 at 50% rail. This only shows the direction (less work for the tax), not a GCAM number.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="muted small">Numbers below come from the authors' open working-paper version of this study (CEEW Working Paper 2014/9, same title and authors, matching abstract). The journal version may round some numbers differently.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>The set-up</h4><p>GCAM with 14 regions, run to 2095. Twelve scenarios: Ref_Base and CP_Base (carbon tax only), plus rail targets of 10, 20, 30, 40 and 50% from 2050, each with and without the tax.</p></div>
+<div class="pl-card"><h4>How the target ramps</h4><p>The 50% case asks for 25% rail by 2020, 35% by 2035 and 50% from 2050. Ref_Base keeps rail at about 3.3%. All extra rail is electric; diesel rail is phased out.</p></div>
+<div class="pl-card"><h4>Travel explodes</h4><p>World passenger travel grows from 37 to 140 trillion pkm (2005–2095). Per person, developing regions go from about 3,000 to 13,000 pkm a year; rich regions from 21,000 to 30,000.</p></div>
+<div class="pl-card"><h4>Cars take over</h4><p>Without policy, cars carry over 70% of travel in rich regions. In developing regions the bus share drops from 40% to under 20%, as rising value of time pulls people into cars.</p></div>
+<div class="pl-card"><h4>A tax alone: no trains</h4><p>With only the carbon tax, rail stays at about 3.5%. Travel falls about 10%, transport final energy falls 9% (2050) and 17% (2095), and tailpipe CO₂ falls only about 30% by 2095.</p></div>
+<div class="pl-card"><h4>What the tax does do</h4><p>It cleans vehicles and fuels: electric and hydrogen cars and buses reach 27% of travel in 2050 and 35% in 2095, and biofuel rises to 17% of liquid fuels by 2095.</p></div>
+<div class="pl-card"><h4>Rail cuts transport a lot</h4><p>In 2095, rail targets of 10–50% cut transport final energy by 4–20% and tailpipe transport CO₂ by 8–49%. Fossil cars fall from 49% to 25% of travel in the 50% case.</p></div>
+<div class="pl-card"><h4>…but the world barely notices</h4><p>Whole-economy CO₂ falls only 1–3%. In the 50% case, world electricity output rises 9% and power sector CO₂ rises 11%, which eats most of the transport gain.</p></div>
+<div class="pl-card"><h4>The grid decides</h4><p>The same 3 EJ of extra electricity added 112 Mt of carbon in China but 66 Mt in Latin America, which has a lot of hydro. India's grid was about 2.5 times as carbon-heavy per unit as Latin America's.</p></div>
+<div class="pl-card"><h4>Together is best</h4><p>With the tax and rail combined, transport final energy falls 17–44% in 2095. The authors report that adding rail to the tax lowers the cost of meeting the climate goal by hundreds of billions of dollars over the century.</p></div>
+<div class="pl-card"><h4>Other wins</h4><p>Less oil means more energy security for oil importers. Fewer cars also mean less congestion and fewer new roads to build.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The big picture: electrifying travel does not delete CO₂, it <b>moves</b> it to power plants. Whether that is a good trade depends on the grid. The authors' view is that the two policies are partners: rail fixes what a price cannot (how people travel), and the price cleans the power the trains use. As they put it, the rail policy is "effective for the transport sector" but not for the whole economy.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>A strong carbon tax (enough for about 2 °C) is applied, with no rail policy. What share of travel goes by rail in GCAM?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">Still about 3–4%</button><button class="btn quiet" type="button">About 15%</button><button class="btn quiet" type="button">About 40%</button></div>
+<p class="pl-check em-reveal" hidden><b>Still about 3–4%</b> (3.3% → about 3.5%). The tax makes fuel dearer, but in GCAM people respond by buying cleaner cars and travelling a bit less, not by switching to trains. Cars still win on time and comfort. In the explorer, switch the tax on: the mode bar does not move unless you move the rail slider.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>With no carbon tax, 50% of travel goes by electric rail. Tailpipe transport CO₂ falls by about half by 2095. How much does <b>total world</b> CO₂ fall?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">About 1%</button><button class="btn quiet" type="button">About 15%</button><button class="btn quiet" type="button">About 49%</button></div>
+<p class="pl-check em-reveal" hidden><b>About 1%.</b> Passenger transport is only one slice of world CO₂, and the extra electricity raised power sector CO₂ by 11%. Try it: set rail to 50%, tax off, grid 128, and compare the first and last numbers.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Which cuts <b>tailpipe transport CO₂</b> more by 2095: the carbon tax alone, or the 50% rail target alone?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">The carbon tax</button><button class="btn quiet" type="button">The 50% rail target</button><button class="btn quiet" type="button">About the same</button></div>
+<p class="pl-check em-reveal" hidden><b>The 50% rail target</b> (about −49%, against about −30% for the tax). The tax wins on <b>total</b> CO₂, because it reaches every sector. Each policy is better at a different job.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: does moving to rail cut total CO₂?</h2>
+<div class="pl-ex" data-answer="11.2" data-tol="0.05" data-show="a cut of about 11.2% (tailpipe CO₂ alone falls 20%)">
+<h3>By what percent does total CO₂ (vehicles + power plants) fall?</h3>
+<p>Use these <b>illustrative</b> numbers. A city has 100 units of travel (pkm):</p>
+<ul class="prose">
+<li>Before: car 80, bus 17, electric rail 3.</li>
+<li>After a rail policy: car 63, bus 17, electric rail 20 (the 17 new rail trips all came from cars).</li>
+<li>Energy per pkm: car 2.0 MJ, bus 0.6 MJ, train 0.5 MJ.</li>
+<li>CO₂: oil fuel 70 g per MJ; the city's electricity 120 g per MJ.</li>
+</ul>
+<p>CO₂ of a mode = pkm × MJ per pkm × g per MJ. Type the % cut in total CO₂ (a positive number).</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="%, e.g. 15" aria-label="Your answer in percent"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>The bus does not change, so you can work out its CO₂ once. Work out car + bus + rail before, then after. Remember the rail CO₂ comes from the power plant (120 g per MJ), not from oil.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Car before</td><td>80 × 2.0 × 70</td><td>11,200</td></tr>
+<tr><td>2 · Bus (both)</td><td>17 × 0.6 × 70</td><td>714</td></tr>
+<tr><td>3 · Rail before</td><td>3 × 0.5 × 120</td><td>180</td></tr>
+<tr><td>4 · Total before</td><td>11,200 + 714 + 180</td><td>12,094</td></tr>
+<tr><td>5 · Car after</td><td>63 × 2.0 × 70</td><td>8,820</td></tr>
+<tr><td>6 · Rail after</td><td>20 × 0.5 × 120</td><td>1,200</td></tr>
+<tr><td>7 · Total after</td><td>8,820 + 714 + 1,200</td><td>10,734</td></tr>
+<tr><td>8 · Change</td><td>(12,094 − 10,734) ÷ 12,094</td><td><b>−11.2%</b></td></tr>
+<tr><td>Check · tailpipe only</td><td>(11,914 → 9,534)</td><td>−20.0%</td></tr></table>
+<p>Tailpipe CO₂ falls 20%, but the total falls only 11%, because 1,020 units of CO₂ moved to the power plant. A train trip here gives 60 g per pkm against 140 g for a car, so rail still wins. Now try a coal grid of 280 g per MJ: a train trip gives 140 g per pkm, the same as the car, and the gain disappears. That is why the paper says the grid must be cleaned too.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"How did the authors make GCAM reach, say, 50% rail?","o":["They deleted cars from the model","They set the rail share as a target and used a subsidy to lower electric rail cost until it was met","They doubled the speed of trains","They raised the carbon tax until people took trains"],"a":1,"e":"The target is exogenous. A subsidy makes electric rail cheaper in the mode logit until its share reaches the target."},
+{"q":"Why does GCAM, left alone, move travel toward cars as people get richer?","o":["Cars get cheaper every year","The value of time rises with income, so faster, flexible modes look cheaper","Trains stop running","Bus fares are taxed"],"a":1,"e":"GCAM adds the cost of time spent travelling to each mode. Richer travellers value time more, so the car gains."},
+{"q":"With 50% electric rail and no tax, tailpipe transport CO₂ fell about 49% but total CO₂ only about 1%. Why?","o":["Trains use more energy than cars","Passenger transport is one slice of world CO₂, and power sector CO₂ rose to supply the trains","The model has an error","Planes doubled"],"a":1,"e":"Electrification moves CO₂ from tailpipes to power plants. Electricity output rose 9% and power CO₂ rose 11%."},
+{"q":"What did the carbon tax alone do to the rail share?","o":["Raised it to 20%","Almost nothing: about 3.3% to 3.5%","Cut it to zero","Raised it to 50%"],"a":1,"e":"The tax cleaned vehicles and fuels and cut travel a little, but did not move people onto trains."},
+{"q":"Why did the same 3 EJ of extra electricity add more CO₂ in China than in Latin America?","o":["China’s trains are slower","China’s grid has much more coal; Latin America has lots of hydro","Latin America has no trains","China counts CO₂ twice"],"a":1,"e":"The grid carbon intensity decides how much CO₂ each unit of rail electricity brings: 112 Mt of carbon in China against 66 Mt in Latin America."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>The targets are set by hand.</b> GCAM does not say whether 50% rail is the best or a realistic level. It cannot measure people's welfare.</li>
+<li><b>How to get there is not studied.</b> The paper does not say which policies or how much building would actually shift half of travel to rail.</li>
+<li><b>Railway costs are left out.</b> The cost of building tracks, and the money saved by building fewer roads, are not in the cost results.</li>
+<li><b>Old model.</b> This is a 2014-era GCAM with 14 regions. Today's GCAM has 32 regions and a newer transport sector.</li>
+<li><b>Congestion and comfort</b> are discussed only in words, not modelled.</li>
+<li><b>Passengers only.</b> Freight rail was not part of the study (see <a href="../freight-global/index.html">study 6</a> for freight).</li>
+<li><b>Open question:</b> with today's much cheaper electric cars, would an electric-rail push still cut as much oil, or would electric cars do the job anyway?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">The share equation behind mode choice, and why no mode takes everything.</span></li>
+<li><a href="../../modules/prices-and-choices.html">Prices and choices</a><span class="why">How a subsidy or a tax changes costs and then shares.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">How to set targets and policies like the rail cases here.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">Carbon taxes and concentration targets in GCAM.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Reference vs policy runs, and why we compare against a baseline.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM sits among other IAMs.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector, including the value of time.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: decomposing passenger CO₂ (study 8)</h3><p>In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO₂ in the 450 ppm runs of the 11 IAMs?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel switching (lower CO₂ per MJ) and energy efficiency (lower MJ per pkm); less travel and mode shift hardly contributed. Today's paper is what happens when you force the mode-shift lever.</div></details></div>
+<div class="pl-ex"><h3>From: biojet and aviation (study 7)</h3><p>In Wise et al. (2017), why did a carbon price cut aviation CO₂ so little when only fossil jet fuel was available?</p><details><summary>Show answer</summary><div class="pl-sol">Planes had no clean fuel to switch to, so the only response was flying less; CO₂ per litre stayed the same. Same idea today: a price only works if there is a cheap alternative people will actually pick.</div></details></div>
+<div class="pl-ex"><h3>From: zero-emission transport (study 5)</h3><p>How do you work out a break-even carbon price for a clean technology?</p><details><summary>Show answer</summary><div class="pl-sol">Divide its extra cost per unit of service by the CO₂ it saves per unit. Example: $18 extra ÷ 0.06 t saved = $300 per t.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Chaturvedi, V. &amp; Kim, S. H. (2015). Long term energy and emission implications of a global shift to electricity-based public rail transportation system. <i>Energy Policy</i> 81, 176–185. <a href="https://doi.org/10.1016/j.enpol.2014.11.013" target="_blank" rel="noopener">doi:10.1016/j.enpol.2014.11.013</a>.</li>
+<li><a href="https://www.ceew.in/sites/default/files/CEEW-Long-Term-Energy-and-Emission-Implications-of-Global-Shift-to-Electricity-based-Public-Rail-Transit-System-May14.pdf" target="_blank" rel="noopener">Open working-paper version (CEEW Working Paper 2014/9)</a>, used to read the study's methods and numbers. The journal full text is behind a paywall.</li>
+<li><a href="https://www.pnnl.gov/publications/long-term-energy-and-emission-implications-global-shift-electricity-based-public-rail" target="_blank" rel="noopener">PNNL publication page</a> and <a href="https://ideas.repec.org/a/eee/enepol/v81y2015icp176-185.html" target="_blank" rel="noopener">RePEc/IDEAS record</a> (journal abstract and citation).</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report a few numbers stated in the text. The explorer is a teaching toy, not GCAM.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Chaturvedi &amp; Kim (2015), Energy Policy 81, 176–185. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, legend, quiz } = window.PL;
+
+  /* ---------- toy rail-shift model (all numbers illustrative) ---------- */
+  const BASE = { car: 0.62, bus: 0.20, air: 0.15, rail: 0.03 };
+  function run(rail, tax, grid) {
+    const D = 140 * (tax ? 0.9 : 1), road0 = BASE.car + BASE.bus, road = road0 - (rail - BASE.rail);
+    const sh = { car: BASE.car * road / road0, bus: BASE.bus * road / road0, air: BASE.air, rail };
+    const mj = { car: 1.6 * (tax ? 0.85 : 1), bus: 0.5 * (tax ? 0.95 : 1), air: 1.8 * (tax ? 0.95 : 1), rail: 0.6 };
+    const oilEF = tax ? 62 : 73, gEF = grid * (tax ? 0.3 : 1);
+    const oilEJ = D * (sh.car * mj.car + sh.bus * mj.bus + sh.air * mj.air), elEJ = D * sh.rail * mj.rail;
+    const dir = oilEJ * oilEF / 1000, el = elEJ * gEF / 1000, rest = tax ? 20 : 50;
+    return { sh, oilEJ, elEJ, fe: oilEJ + elEJ, dir, el, rest, tot: dir + el + rest, price: tax ? 100 - 15 * (rail - 0.03) / 0.47 : null };
+  }
+  window.RS = { run };
+
+  const st = { tax: false };
+  const R = { rail: document.getElementById("r-rail"), grid: document.getElementById("r-grid") };
+  const taxEl = document.getElementById("x-tax");
+  taxEl.innerHTML = [["Off", false], ["On", true]].map(([t, v]) => `<button class="btn quiet" type="button" aria-pressed="${v === st.tax}" data-v="${v}">${t}</button>`).join("");
+  taxEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.tax = b.dataset.v === "true"; taxEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === String(st.tax))); draw(); });
+  const GRIDS = [["Hydro-rich", 20], ["Latin America-like", 51], ["India-like", 128], ["Coal-heavy", 250]];
+  const gEl = document.getElementById("x-grid");
+  gEl.innerHTML = GRIDS.map(([t, v]) => `<button class="btn quiet" type="button" data-v="${v}">${t}</button>`).join("");
+  gEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; R.grid.value = b.dataset.v; draw(); });
+  Object.values(R).forEach((r) => r.addEventListener("input", draw));
+  legend(document.getElementById("x-leg"), [["Tailpipe transport CO₂", "--climate"], ["Power plant CO₂ for rail", "--water"], ["Transport total (both)", "--ink", true]]);
+  const sgn = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(1) + "%";
+  const MODES = [["car", "Car", "--climate"], ["bus", "Bus", "--energy"], ["rail", "Rail", "--land"], ["air", "Air", "--data"]];
+
+  function draw() {
+    const rail = +R.rail.value / 100, grid = +R.grid.value, tax = st.tax;
+    document.getElementById("o-rail").textContent = Math.round(rail * 100) + "%";
+    document.getElementById("o-grid").textContent = grid + " g";
+    gEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.v === grid));
+    const ref = run(0.03, false, grid), r = run(rail, tax, grid);
+    document.getElementById("x-modes").innerHTML = MODES.map(([k, n, c]) => `<span style="flex-basis:${(r.sh[k] * 100).toFixed(2)}%;background:${cv(c)}" title="${n} ${(r.sh[k] * 100).toFixed(0)}%">${r.sh[k] >= 0.07 ? n + " " + Math.round(r.sh[k] * 100) + "%" : ""}</span>`).join("");
+    /* chart: CO2 vs rail share */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.75 : 0.42);
+    const box = { x0: 52, y0: 12, x1: w - 16, y1: h - 42 };
+    const pts = []; for (let s = 3; s <= 50; s++) pts.push({ s, ...run(s / 100, tax, grid) });
+    const ymax = Math.max(16, Math.ceil(Math.max(...pts.map((p) => p.dir + p.el)) / 4) * 4);
+    const { X, Y } = axes(ctx, box, [3, 50], [0, ymax], { xticks: narrow ? [3, 20, 35, 50] : [3, 10, 20, 30, 40, 50], xfmt: (v) => v + "%", yfmt: (v) => v + "", xlab: "electric rail share of travel", ylab: "Gt CO₂ (toy)" });
+    const line = (fn, col, dash, lw) => { ctx.strokeStyle = cv(col); ctx.lineWidth = lw; ctx.setLineDash(dash ? [6, 5] : []); ctx.beginPath(); pts.forEach((p, i) => { const x = X(p.s), y = Y(fn(p)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
+    line((p) => p.dir + p.el, "--ink", true, 2);
+    line((p) => p.el, "--water", false, 3);
+    line((p) => p.dir, "--climate", false, 3.5);
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = cv("--policy"); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(rail * 100), box.y0); ctx.lineTo(X(rail * 100), box.y1); ctx.stroke(); ctx.setLineDash([]);
+    [[r.dir, "--climate"], [r.el, "--water"]].forEach(([v, c]) => { ctx.fillStyle = cv(c); ctx.beginPath(); ctx.arc(X(rail * 100), Y(v), 5, 0, 7); ctx.fill(); });
+    const pc = (a, b) => 100 * (a - b) / b;
+    document.getElementById("s-dir").textContent = sgn(pc(r.dir, ref.dir));
+    document.getElementById("s-fe").textContent = sgn(pc(r.fe, ref.fe));
+    document.getElementById("s-el").textContent = "+" + (r.el - ref.el).toFixed(1) + " Gt";
+    document.getElementById("s-tot").textContent = sgn(pc(r.tot, ref.tot));
+    const rows = [["Tailpipe transport", ref.dir, r.dir, "--climate"], ["Rail electricity", ref.el, r.el, "--water"], ["Rest of economy", ref.rest, r.rest, "--economy"], ["Total", ref.tot, r.tot, "--ink"]];
+    const mx = ref.tot * 1.05;
+    document.getElementById("x-bars").innerHTML = rows.map(([n, a, b, c]) => `<div class="rs-bar"><span>${n}</span><span class="rs-track"><i style="width:${a / mx * 100}%;background:${cv(c)};opacity:.28"></i><i style="width:${b / mx * 100}%;background:${cv(c)}"></i></span><span class="rs-val">${b.toFixed(1)} / ${a.toFixed(1)}</span></div>`).join("");
+    const carG = 1.6 * (tax ? 0.85 : 1) * (tax ? 62 : 73), railG = 0.6 * grid * (tax ? 0.3 : 1);
+    let t = `Per passenger-km: car ${carG.toFixed(0)} g CO₂, electric train ${railG.toFixed(0)} g. `;
+    if (railG > carG) t += "On this grid the train is dirtier than the car, so moving travel to rail raises total CO₂. Clean the grid or switch the tax on. ";
+    else if (rail <= 0.04 && tax) t += "Tax only: the mode bar has not moved. The tax cleans fuels, cars and the grid, and cuts total CO₂ a lot, but people still drive. ";
+    else if (!tax && rail > 0.04) t += `Tailpipe CO₂ falls ${Math.abs(pc(r.dir, ref.dir)).toFixed(0)}%, but total CO₂ only ${Math.abs(pc(r.tot, ref.tot)).toFixed(1)}%: power plants and the rest of the economy are untouched. `;
+    else if (tax && rail > 0.04) t += "Tax plus rail: the best of both. Rail cuts oil, the tax cleans the power the trains use. ";
+    if (tax) t += `Toy carbon price index: ${r.price.toFixed(0)} (100 = tax alone)` + (rail > 0.04 ? ", so the tax has less work to do." : ". Raise the rail share to see it fall.");
+    document.getElementById("x-read").textContent = t;
+    setDiagram(r);
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  function setDiagram(r) {
+    let x = 585; document.getElementById("d-mbar").innerHTML = MODES.map(([k, n, c]) => { const wd = 190 * r.sh[k], s = `<rect x="${x.toFixed(1)}" y="56" width="${wd.toFixed(1)}" height="18" fill="${cv(c)}"/>`; x += wd; return s; }).join("");
+    document.getElementById("d-mtxt").textContent = `rail share: ${Math.round(r.sh.rail * 100)}%`;
+    railShare = r.sh.rail;
+  }
+  const TXT = [
+    "1 · Drivers. Income (GDP) and population are set for each region. Richer people travel more and value their time more.",
+    "2 · Travel demand. GCAM works out how many passenger-km people want. It grows with income and population and falls a little when travel costs more. World travel goes from 37 to 140 trillion pkm by 2095.",
+    "3 · Mode logit. Cars, buses, rail, high-speed rail and air compete on cost per pkm: fuel, vehicle cost spread over the riders (load factor), and the value of the time spent. Cheaper modes get bigger shares. The bar shows the toy mode shares from the explorer.",
+    "4 · Rail target. The authors set a rail share from outside, such as 50% from 2050. A subsidy lowers the cost of electric rail in the logit until that share is reached. GCAM works out the rest.",
+    "5 · Technology. Inside each mode, technologies compete too. Electric trains replace diesel ones. Cars can be petrol, electric or hydrogen. Planes use liquid fuel only.",
+    "6 · Fuels. Cars, buses and planes burn refined liquids (mostly from oil). Electric trains use electricity, which GCAM's power sector must now produce.",
+    "7 · CO₂ moves. Less oil is burnt in vehicles, so tailpipe CO₂ falls. But power plants burn more fuel to run the trains. How much depends on the grid: lots of hydro, little extra CO₂; lots of coal, a lot.",
+    "8 · Carbon tax. A tax on all fossil CO₂ (enough for 380 ppm in 2095) makes fuels and the grid cleaner everywhere. On its own it barely moves people to trains."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: income and population → travel demand → mode logit (pushed by the rail target) → technologies → fuels → CO₂ at tailpipes or at power plants, with a carbon tax cleaning fuels and the grid."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* travellers: dots on road and rail; the share on rail follows the explorer */
+  let railShare = 0.03;
+  const N = 24, dotsG = document.getElementById("d-dots");
+  const dots = Array.from({ length: N }, (_, i) => ({ u: i / N, rank: ((i * 7) % N) / N, sp: 0.045 + (i % 5) * 0.006 }));
+  dotsG.innerHTML = dots.map((_, i) => `<circle r="5" cx="70" cy="411" id="dd${i}"/>`).join("");
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function place(dt) {
+    dots.forEach((d, i) => {
+      const onRail = d.rank < railShare; d.u = (d.u + dt * (onRail ? 0.09 : d.sp)) % 1;
+      const el = document.getElementById("dd" + i); el.setAttribute("cx", (70 + d.u * 710).toFixed(1)); el.setAttribute("cy", onRail ? 447 : 411); el.setAttribute("fill", cv(onRail ? "--land" : "--climate"));
+    });
+  }
+  let last = null;
+  function tick(ts) { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; place(dt); requestAnimationFrame(tick); }
+  if (!still) requestAnimationFrame(tick); else place(0);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  draw();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>

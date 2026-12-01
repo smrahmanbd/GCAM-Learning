@@ -332,5 +332,46 @@
     "a": "It is subtracted from the technology's cost; the lower cost raises its logit score, so its share grows, but no option takes the whole market."
    }
   ]
+ },
+ {
+  "slug": "rail-shift-global",
+  "date": "2026-12-01",
+  "title": "What if half of all travel went by electric train?",
+  "citation": "Chaturvedi, V. & Kim, S. H. (2015). Energy Policy 81, 176–185.",
+  "doi": "10.1016/j.enpol.2014.11.013",
+  "iam": "GCAM (14-region, 2014-era version)",
+  "topics": [
+   "mode shift",
+   "electric rail",
+   "public transport",
+   "passenger transport",
+   "logit choice",
+   "value of time",
+   "carbon tax",
+   "electricity",
+   "power sector emissions",
+   "oil use",
+   "energy security",
+   "policy"
+  ],
+  "level": "Beginner",
+  "pages": [
+   "rail-shift-global/index.html"
+  ],
+  "takeaways": [
+   "Forcing 10–50% of passenger travel onto electric rail cut transport final energy by 4–20% and tailpipe transport CO2 by 8–49% in 2095, but whole-economy CO2 by only 1–3%.",
+   "Electrification moves CO2 from tailpipes to power plants: in the 50% case electricity output rose 9% and power-sector CO2 11%, so the grid's carbon intensity decides the net gain (China's coal-heavy grid added far more carbon than Latin America's hydro-rich one).",
+   "A carbon tax alone (380 ppm by 2095) left rail at about 3.5% of travel; the tax and the rail policy are partners, together cutting transport energy 17–44% and lowering the cost of the climate goal."
+  ],
+  "review": [
+   {
+    "q": "In Chaturvedi & Kim (2015), why did world CO2 fall only about 1% when 50% of travel moved to electric rail?",
+    "a": "Passenger transport is one slice of world CO2, and the extra electricity for trains raised power-sector CO2 (about +11%), offsetting most of the tailpipe cut."
+   },
+   {
+    "q": "Why did a strong carbon tax alone hardly raise the rail share in GCAM?",
+    "a": "The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed."
+   }
+  ]
  }
 ]
