@@ -373,5 +373,47 @@
     "a": "The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed."
    }
   ]
+ },
+ {
+  "slug": "bev-cost-global",
+  "date": "2026-12-02",
+  "title": "Do electric cars make the whole climate goal cheaper?",
+  "citation": "Kim, S. H., Waldhoff, S. T. & Edmonds, J. A. (2023). Climate Change Economics 14(1), 2350004.",
+  "doi": "10.1142/S2010007823500045",
+  "iam": "GCAM (global, with a new macroeconomic module)",
+  "topics": [
+   "battery electric vehicles",
+   "road transport",
+   "trucks",
+   "carbon price",
+   "marginal abatement cost",
+   "mitigation cost",
+   "GDP loss",
+   "CCS",
+   "biofuels",
+   "electricity",
+   "power sector emissions",
+   "2.6 W/m2",
+   "policy"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "bev-cost-global/index.html"
+  ],
+  "takeaways": [
+   "With no climate policy, electrifying all road vehicles by 2050 cut transport CO2 by 62% but total fossil and industry CO2 by only about 6%, because power-sector CO2 rose 22%: BEVs alone mostly shift emissions.",
+   "Under a 2.6 W/m2 goal, BEVs cut the 2050 carbon price by 20-27% and the cost of the goal (area under the MAC curve, $3.6-9.4 trillion/yr) by 24-27%, rising to nearly 40% by 2100; GDP losses fell by a similar share.",
+   "The reason is cheap clean electricity versus dear clean liquids: without BEVs the goal needs huge biofuel growth and fuel prices of 1.7-2.6 times Base; broad CCS cut costs even more (about 50%), and BEVs plus CCS cut GDP losses by 59%."
+  ],
+  "review": [
+   {
+    "q": "In Kim, Waldhoff & Edmonds (2023), why did BEVs lower the carbon price under a 2.6 W/m2 goal even though the emissions cap stayed the same?",
+    "a": "They let road transport be cleaned through electricity, which has many cheap clean options and a capped price, instead of through costly biofuels; with cheaper tonnes available, the price did not have to climb as high (20-27% lower in 2050)."
+   },
+   {
+    "q": "How do you get the cost of a climate goal from a marginal abatement cost curve?",
+    "a": "Take the area under the curve up to the required cut. For a straight line from zero it is a triangle: one half x Gt cut x final carbon price (Gt x $/t = $ billion)."
+   }
+  ]
  }
 ]

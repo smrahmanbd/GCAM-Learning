@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: do electric cars make the whole climate goal cheaper? (GCAM) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Kim, Waldhoff and Edmonds (2023), Climate Change Economics: GCAM shows how battery electric vehicles lower the carbon price and the cost of a 2.6 W/m² climate goal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 240px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.bc-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-wrap: anywhere; }
+.bc-bars { display: grid; gap: 6px; margin-top: 10px; }
+.bc-bar { display: grid; grid-template-columns: minmax(110px, 10rem) 1fr 7rem; align-items: center; gap: 8px; font-size: .9rem; }
+.bc-track { position: relative; height: 22px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.bc-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; transition: width .3s; }
+.bc-val { font-family: var(--mono, monospace); text-align: right; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .bc-bar { grid-template-columns: 6.8rem 1fr 5.6rem; font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 11 · Transport · GCAM (global) · battery electric vehicles · carbon price · mitigation cost · CCS</p>
+<h1>Do electric cars make the whole climate goal cheaper?</h1>
+<p>A hands-on companion to <b>Kim, Waldhoff &amp; Edmonds (2023)</b>. The authors used <b>GCAM</b> to electrify all road vehicles (cars, two- and three-wheelers, buses and trucks) by 2050, with and without a strict <b>climate goal</b>. They asked a money question: how much do <b>battery electric vehicles</b> lower the <b>carbon price</b> and the <b>total cost</b> of meeting the goal? The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1142/S2010007823500045" target="_blank" rel="noopener">Climate Change Economics 14(1), 2350004 (2023)</a>, open access. Builds on: <a href="../ev-grid-usa/index.html">study 4</a> and <a href="../rail-shift-global/index.html">study 10</a>, where electrifying travel <b>moved</b> CO₂ to power plants. Today's paper asks: once there is a climate goal, is that move <b>worth money</b>? New today: the <b>marginal abatement cost curve</b>, and why a cheaper way to cut one sector lowers the price for <b>everyone</b>.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors made every new road vehicle in GCAM battery electric by 2050 and compared worlds with and without a climate goal (2.6 W/m², about 2 °C, net-zero CO₂ by 2100), each with and without carbon capture (CCS).</li>
+<li>With no climate policy, electric vehicles cut transport CO₂ by 62% by 2050 but total CO₂ by only about 6%, because power plants emitted 22% more.</li>
+<li>With the climate goal, electric vehicles cut the 2050 carbon price by 20–27% and the cost of the goal by about a quarter (nearly 40% by 2100), because clean electricity is much cheaper to make than clean liquid fuel.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what a <b>carbon price</b> and a <b>marginal abatement cost (MAC) curve</b> are, and why the <b>area under the curve</b> is the cost of a climate goal.</li>
+<li>…say why electric vehicles alone <b>shift</b> CO₂ to power plants, but with a climate goal they <b>lower the cost</b> of reaching it.</li>
+<li>…compare the two routes to clean road transport in GCAM: <b>clean liquids</b> (biofuels, which get dear and use land) and <b>clean electricity</b> (many cheap options).</li>
+<li>…explain why GCAM's result depends on <b>other technologies</b>, such as carbon capture (CCS).</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model from PNNL/JGCRI. It splits the world into regions and finds prices that balance supply and demand for energy, land and more, every five years.</span></div>
+<div><b>BEV</b><span>Battery electric vehicle: a vehicle that runs only on a battery charged from the grid. No tailpipe.</span></div>
+<div><b>ICE / ICEV</b><span>Internal combustion engine vehicle: a vehicle that burns petrol, diesel or biofuel.</span></div>
+<div><b>Cost parity</b><span>The point where a BEV costs the same as an ICE vehicle. The paper assumes parity by 2035.</span></div>
+<div><b>Stock turnover</b><span>Old vehicles keep running until they wear out. In the BEV case, no new ICE vehicles are sold after 2050, and the last old ones retire by 2065.</span></div>
+<div><b>Transport service</b><span>What transport delivers: passenger-km (people moved) and tonne-km (goods moved).</span></div>
+<div><b>Logit share</b><span>GCAM's rule for splitting a market by cost: cheaper options get bigger shares, but no option takes everything.</span></div>
+<div><b>Refined liquids</b><span>GCAM's name for petrol, diesel and jet fuel, made from oil or from biomass.</span></div>
+<div><b>Biofuel</b><span>Liquid fuel made from crops or plant waste. It can be nearly carbon-neutral, but it needs land, and large amounts push up food and land prices.</span></div>
+<div><b>Carbon price (carbon tax)</b><span>A charge on each tonne of CO₂ emitted. In GCAM it is raised until emissions fall to the goal. Units: dollars per tonne of CO₂ ($/t CO₂).</span></div>
+<div><b>Abatement</b><span>Cutting emissions below what they would have been. 1 Gt of abatement = 1 billion tonnes of CO₂ not emitted.</span></div>
+<div><b>Marginal abatement cost (MAC)</b><span>The cost of cutting one more tonne. The first tonnes are cheap; the last ones are dear. Under a carbon price, everyone cuts until their next tonne costs as much as the price.</span></div>
+<div><b>MAC curve</b><span>A line showing the carbon price needed for each amount of abatement. It rises from left to right.</span></div>
+<div><b>Mitigation cost</b><span>The total cost of the cuts: the area under the MAC curve up to the amount you must cut. The paper reports it in trillions of dollars per year.</span></div>
+<div><b>GDP loss</b><span>How much smaller the economy is with the climate policy than without. The paper's second way to measure cost.</span></div>
+<div><b>2.6 W/m²</b><span>Watts per square metre: a measure of extra heating from greenhouse gases by 2100. 2.6 W/m² is roughly a 2 °C world. Here it also means net-zero CO₂ by 2100.</span></div>
+<div><b>CCS</b><span>Carbon capture and storage: catching CO₂ at a power plant or factory and burying it underground. With bioenergy (BECCS) it can even remove CO₂.</span></div>
+<div><b>Power sector decarbonization</b><span>Making electricity with little CO₂: wind, solar, nuclear, hydro, or fossil and biomass plants with CCS.</span></div>
+<div><b>Emissions shifting</b><span>When CO₂ leaves one sector and shows up in another, for example from tailpipes to power plants.</span></div>
+<div><b>Baseline (Base)</b><span>The reference world with no new policy, used to compare every other scenario against.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if all road vehicles go electric by 2050, how much cheaper does it become to meet a 2 °C-type climate goal? And how does the answer change if carbon capture is or is not available?</p>
+<p class="lead"><b>Why it matters:</b> battery packs fell from about $1,000 per kWh in 2010 to $132 per kWh in 2021, so electric cars are close to costing the same as petrol ones. Transport used to be called a "problem sector" in climate studies: it relies on liquid fuels, and clean liquid fuels are dear. If batteries change that, every other sector gets an easier ride too, because they all face the <b>same</b> carbon price.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../ev-grid-usa/index.html">study 4</a> (US) and <a href="../rail-shift-global/index.html">study 10</a> (electric rail), electrifying travel cut tailpipe CO₂ a lot but national or world CO₂ only a little. Those were mostly <b>no-policy</b> or fixed-policy stories. Today's paper adds the <b>price</b> side: under a climate goal, every tonne must be cut somewhere, so what matters is how <b>cheaply</b> it can be cut.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. Dashed arrows move in the direction the effect travels. The strip at the bottom shows road energy; its electric share follows the explorer below.</p>
+<div class="bc-eq" aria-label="Under a climate goal, the carbon price rises until total emissions meet the cap. Cost of the goal equals the area under the marginal abatement cost curve.">Carbon price ↑ until <b>total CO₂ = cap</b> · cost of the goal = <b>area under the MAC curve</b></div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 480" role="img" aria-label="Diagram: GDP and population drive passenger and freight transport demand; a technology logit splits road travel between combustion and battery electric vehicles, and the BEV scenario ends new combustion sales by 2050; combustion vehicles use refined liquids from oil or biofuels, which need land; BEVs use electricity from many low-carbon options; CO2 is counted by sector; a carbon price rises until total CO2 meets the 2.6 W/m2 path and feeds back into fuel costs; the cost of the goal is the area under the marginal abatement cost curve.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="220" height="90" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="120" y="44" text-anchor="middle" font-weight="700">1 · Drivers</text><text x="120" y="66" text-anchor="middle" font-size="11">GDP and population</text><text x="120" y="82" text-anchor="middle" font-size="11">by region, to 2100</text></g>
+<g class="em-step" data-i="1"><rect x="290" y="20" width="220" height="90" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Transport demand</text><text x="400" y="66" text-anchor="middle" font-size="11">passenger +50%, freight ×2</text><text x="400" y="82" text-anchor="middle" font-size="11">(2015 → 2050, Base)</text><text x="400" y="98" text-anchor="middle" font-size="11">falls a bit if travel gets dearer</text></g>
+<g class="em-step" data-i="2"><rect x="570" y="20" width="220" height="120" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="680" y="44" text-anchor="middle" font-weight="700">3 · Technology choice</text><g font-size="11"><rect x="585" y="56" width="190" height="18" rx="3" fill="var(--paper-2)"/><g id="d-tbar"></g><text x="680" y="92" text-anchor="middle">combustion vs battery electric</text><text x="680" y="108" text-anchor="middle">BEV case: parity 2035,</text><text x="680" y="124" text-anchor="middle" id="d-ttxt">no new ICE after 2050</text></g></g>
+<g class="em-step" data-i="3"><rect x="570" y="180" width="220" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="680" y="204" text-anchor="middle" font-weight="700">4a · Liquid fuels</text><text x="680" y="224" text-anchor="middle" font-size="11">oil refining or biofuels</text><text x="680" y="240" text-anchor="middle" font-size="11">clean liquids = biofuel</text><text x="680" y="256" text-anchor="middle" font-size="11">→ land, food prices ↑</text><text x="680" y="272" text-anchor="middle" font-size="11">price climbs steeply</text></g>
+<g class="em-step" data-i="4"><rect x="290" y="180" width="220" height="100" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="400" y="204" text-anchor="middle" font-weight="700">4b · Electricity</text><text x="400" y="224" text-anchor="middle" font-size="11">wind, solar, nuclear, hydro,</text><text x="400" y="240" text-anchor="middle" font-size="11">gas/coal, biomass, ± CCS</text><text x="400" y="256" text-anchor="middle" font-size="11">many clean options</text><text x="400" y="272" text-anchor="middle" font-size="11">→ price stays capped</text></g>
+<g class="em-step" data-i="5"><rect x="10" y="180" width="220" height="100" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="120" y="204" text-anchor="middle" font-weight="700">5 · CO₂ by sector</text><text x="120" y="224" text-anchor="middle" font-size="11">transport, power, industry,</text><text x="120" y="240" text-anchor="middle" font-size="11">buildings, land</text><text x="120" y="256" text-anchor="middle" font-size="11">BEVs move CO₂ from</text><text x="120" y="272" text-anchor="middle" font-size="11">tailpipes to power plants</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="310" width="370" height="64" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="195" y="334" text-anchor="middle" font-weight="700">6 · Carbon price (2.6 W/m² path)</text><text x="195" y="354" text-anchor="middle" font-size="11" id="d-ptxt">raised until total CO₂ meets the cap</text></g>
+<g class="em-step" data-i="7"><rect x="420" y="310" width="370" height="64" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="605" y="334" text-anchor="middle" font-weight="700">7 · Cost = area under MAC curve</text><text x="605" y="354" text-anchor="middle" font-size="11">checked with GDP loss from a macro module</text></g>
+<path class="pl-flow" d="M230 65 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 65 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M700 140 V176" stroke="var(--energy)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M630 140 C 600 160, 540 175, 514 200" stroke="var(--water)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M290 230 H234" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M120 280 V306" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M300 310 C 420 288, 600 294, 650 284" stroke="var(--policy)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 350 H416" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<!-- road energy strip -->
+<text x="10" y="404" font-size="11" fill="var(--ink-soft)">road energy (each dot = a share of road travel)</text>
+<rect x="80" y="412" width="710" height="22" rx="4" fill="var(--paper-2)"/><text x="10" y="427" font-size="11">liquids</text>
+<rect x="80" y="446" width="710" height="22" rx="4" fill="var(--paper-2)"/><line x1="80" y1="457" x2="790" y2="457" stroke="var(--ink-soft)" stroke-dasharray="3 5"/><text x="10" y="461" font-size="11">electricity</text>
+<g id="d-dots"></g>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Earlier GCAM transport studies mostly reported <b>emissions</b> and <b>energy</b>. This one reports <b>money</b>: the carbon price, the area under the MAC curve, and the GDP loss. The BEV world is set from outside (no new combustion sales after 2050), and GCAM works out the rest: fuel prices, power plants, biofuel land, and the carbon price needed to stay on the 2.6 W/m² path.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: a toy world in 2050</h2>
+<p class="lead">Choose how much road travel is electric, whether there is a climate goal, and whether CCS is available. With the goal on, the toy finds the carbon price that brings total CO₂ down to the cap, and shades the cost (area under the MAC curve).</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All sector emissions, abatement curves and the cap are made up for teaching. They are shaped to show the <b>pattern</b> in the paper (BEVs alone cut total CO₂ only a little; with a goal they cut the carbon price and cost by about a quarter; CCS cuts cost even more). They are <b>not</b> GCAM's inputs or results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls">
+<label>Electric share of road travel in 2050: <output id="o-bev"></output><input type="range" id="r-bev" min="0" max="100" step="1" value="78"></label>
+</div>
+<div class="pl-ctrls"><label>Climate goal<span class="em-seg" id="x-pol"></span></label><label>CCS<span class="em-seg" id="x-ccs"></span></label></div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Marginal abatement cost curves: carbon price against Gt CO2 cut, for no BEVs and for the chosen BEV share; the shaded area is the cost of the goal"></canvas>
+<div class="pl-legend" id="x-leg"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-price">–</b><span>carbon price in 2050 ($/t CO₂, toy)</span></div>
+<div class="pl-stat"><b id="s-cost">–</b><span>cost of the goal ($ trillion/yr, toy)</span></div>
+<div class="pl-stat"><b id="s-save">–</b><span>cost vs the same world with no BEVs</span></div>
+<div class="pl-stat"><b id="s-tot">–</b><span>total CO₂ vs Base (no policy, no BEVs)</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">CO₂ by sector (toy, Gt CO₂ in 2050). Faded bar = Base.</h3>
+<div class="bc-bars" id="x-bars"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Base CO₂ in 2050 (Gt): power 18, industry 14, buildings 4, other (land, etc.) 6, road transport 9.5, air and ships 2.5. Total 54.</li>
+<li>Electric share <i>s</i> moves road travel from liquids to the grid: road CO₂ becomes 9.5 × (1 − <i>s</i>), and power CO₂ rises by 0.54 × 9.5 × <i>s</i> (BEVs are efficient, but the grid is not clean yet).</li>
+<li>Each sector cuts a fraction a<sub>max</sub> × (1 − e<sup>−p/k</sup>) of its CO₂ at carbon price p. Small k = cheap to clean. Power: a<sub>max</sub> 0.97, k 100 (60 with CCS). Industry: 0.62, k 300 (0.85, k 150 with CCS). Buildings: 0.85, k 160. Other: 0.6, k 200. Road liquids (biofuel route): 0.9, k 300. Air and ships: 0.7, k 450.</li>
+<li>Climate goal: total CO₂ must fall to a cap of 16 Gt. The toy finds p by bisection.</li>
+<li>Cost = area under the MAC curve = ∫ (CO₂ at price q − CO₂ at p) dq from 0 to p, in $ billion, shown as $ trillion per year.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<div class="pl-cards">
+<div class="pl-card"><h4>The set-up</h4><p>Six GCAM scenarios to 2100: Base and BEV, each with no policy, with the 2.6 W/m² goal and broad CCS, and with the goal but no CCS. In the BEV world, cars, two/three-wheelers, buses and trucks all go electric; rail, planes, ships and hydrogen were not changed.</p></div>
+<div class="pl-card"><h4>BEVs alone: a shift</h4><p>With no policy, BEVs cut transport CO₂ by 62% by 2050, but power-sector CO₂ rose 22%. Total fossil and industry CO₂ fell only about 6%. In the authors' words, BEVs alone "merely shift the sources of emissions".</p></div>
+<div class="pl-card"><h4>A lower carbon price</h4><p>Under the goal, BEVs cut the 2050 carbon price by more than 20% with CCS and more than 27% without it. Across the four policy runs, 2050 prices ranged from about $165 (BEV with CCS) to $520 per t CO₂ (Base, no CCS).</p></div>
+<div class="pl-card"><h4>A cheaper goal</h4><p>The 2050 cost (area under the MAC curve) was $3.6–9.4 trillion per year. BEVs cut it by 24% with CCS and 27% without. By 2100, the saving reaches nearly 40%.</p></div>
+<div class="pl-card"><h4>Same story in GDP</h4><p>2050 GDP losses were 5–12%. BEVs cut them by 23–27%. Even with no policy, BEVs added about 0.5% to world GDP in 2050.</p></div>
+<div class="pl-card"><h4>CCS matters even more</h4><p>Broad CCS cut the cost of the goal by about half (50% in Base, 48% with BEVs). BEVs plus CCS together cut GDP losses by 59%.</p></div>
+<div class="pl-card"><h4>Why: liquids get dear</h4><p>Without BEVs, the goal pushes fuel prices to 1.7–2.6 times Base by 2050, as fossil liquids are taxed and biofuels scale up (up to +320% without CCS). With BEVs, fuel prices rise less (1.6–2.1 times) and biofuel use is 17–24% lower.</p></div>
+<div class="pl-card"><h4>…while power stays cheap</h4><p>Electricity has many clean options, so its price is capped. Electricity use rose 24–32% in the BEV runs. In the US, electricity prices under the goal stayed within 40% of Base.</p></div>
+<div class="pl-card"><h4>More travel, not less</h4><p>Without BEVs, the goal cut 2050 freight by 13–23% and passenger travel by 6–11%. With BEVs, people and goods kept moving: car and truck service stayed above Base.</p></div>
+<div class="pl-card"><h4>Winners and losers</h4><p>Oil exporters such as the Middle East lose net exports. Side benefits include lower crop prices (less biofuel land) and cleaner city air.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The big picture: under a climate goal, the cap on total CO₂ is fixed, so what changes is <b>how expensive</b> each tonne is to cut. BEVs let road transport use clean electricity, which is cheap, instead of clean liquids, which are dear. Transport turns from a "problem sector" into part of the solution, and the lower carbon price helps every sector. But the benefit depends on cleaning the grid.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>No climate policy. All new road vehicles are electric by 2050, and transport CO₂ falls by 62%. How much does <b>total</b> fossil and industry CO₂ fall?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">About 6%</button><button class="btn quiet" type="button">About 30%</button><button class="btn quiet" type="button">About 60%</button></div>
+<p class="pl-check em-reveal" hidden><b>About 6%.</b> Transport is one slice of world CO₂, and power-sector CO₂ rose 22% to charge the cars. Try it: set the climate goal to <i>None</i> and look at the bars.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>Now with the 2.6 W/m² goal. The cap on total CO₂ is the same with or without BEVs. What happens to the 2050 carbon price when BEVs are added?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">It rises (more electricity to clean)</button><button class="btn quiet" type="button">It falls by about a fifth to a quarter</button><button class="btn quiet" type="button">No change (same cap)</button></div>
+<p class="pl-check em-reveal" hidden><b>It falls</b>, by more than 20% (with CCS) and 27% (without). Same cap, but cheaper ways to reach it: road transport can now be cleaned through the grid, so the price does not have to climb as high to squeeze liquids. Try it: goal on, slide the electric share from 0% to 78%.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Which lowers the 2050 cost of the goal more on its own: <b>BEVs</b> or <b>broad CCS</b>?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">BEVs</button><button class="btn quiet" type="button">CCS</button><button class="btn quiet" type="button">About the same</button></div>
+<p class="pl-check em-reveal" hidden><b>CCS</b> (about −50%, against −24 to −27% for BEVs). CCS helps power, industry and bioenergy at once. But the two add up: together they cut GDP losses by 59%. In the explorer, switch CCS on and off with the goal on.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: the area under a MAC curve</h2>
+<div class="pl-ex" data-answer="26.9" data-tol="0.3" data-show="a cut of about 26.9% ($5.2 trillion → $3.8 trillion)">
+<h3>By what percent do BEVs cut the cost of the goal?</h3>
+<p>Use these <b>illustrative</b> numbers. A climate goal needs <b>20 Gt</b> of CO₂ cut in 2050. Pretend each MAC curve is a straight line starting at zero:</p>
+<ul class="prose">
+<li>Without BEVs, each extra Gt cut raises the price by <b>$26 per t</b>. So the price at 20 Gt is 20 × 26.</li>
+<li>With BEVs, road transport can be cleaned cheaply, and the line is flatter: <b>$19 per t</b> for each Gt.</li>
+<li>For a straight line from zero, the area under it (the cost) is a triangle: ½ × Gt cut × final price. Gt × $/t = $ billion.</li>
+</ul>
+<p>Type the % cut in cost (a positive number).</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="%, e.g. 15" aria-label="Your answer in percent"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>First find the final carbon price in each case (20 × slope). Then the triangle area: ½ × 20 × price. Then compare the two areas.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Price, no BEVs</td><td>20 × 26</td><td>$520 per t</td></tr>
+<tr><td>2 · Cost, no BEVs</td><td>½ × 20 × 520</td><td>$5,200 bn = $5.2 tn</td></tr>
+<tr><td>3 · Price, with BEVs</td><td>20 × 19</td><td>$380 per t</td></tr>
+<tr><td>4 · Cost, with BEVs</td><td>½ × 20 × 380</td><td>$3,800 bn = $3.8 tn</td></tr>
+<tr><td>5 · Change in price</td><td>(520 − 380) ÷ 520</td><td>−26.9%</td></tr>
+<tr><td>6 · Change in cost</td><td>(5,200 − 3,800) ÷ 5,200</td><td><b>−26.9%</b></td></tr></table>
+<p>With straight lines from zero and the same cut, cost and price fall by the same percent. In real GCAM curves they differ a little (the paper: price −27%, cost −27% without CCS; −20% and −24% with CCS), because the curves are bent and BEVs also lower the baseline a bit. The trick to remember: <b>a flatter MAC curve means a lower price and a smaller area</b>.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"How did the authors create the BEV world in GCAM?","o":["They banned all cars","They assumed BEVs reach cost parity by 2035, no new combustion vehicles are sold after 2050, and old ones retire by 2065","They electrified planes and ships too","They doubled the carbon price"],"a":1,"e":"The BEV case is set from outside the model: parity by 2035, no new ICE sales after 2050, and the old stock gone by 2065. GCAM works out everything else."},
+{"q":"With no climate policy, why did total CO₂ fall only about 6% when transport CO₂ fell 62%?","o":["Power-sector CO₂ rose about 22% to charge them, and transport is one slice of the total","BEVs use more energy than petrol cars","GCAM counts tailpipes twice","Travel fell"],"a":0,"e":"Without a policy to clean the grid, BEVs mostly move CO₂ from tailpipes to power plants."},
+{"q":"What does the area under the marginal abatement cost curve measure?","o":["The carbon price","The amount of CO₂ emitted","The total cost of making the required emission cuts","The number of electric cars"],"a":2,"e":"The curve gives the cost of each extra tonne cut; adding these up (the area) gives the total cost of the goal, here in trillions of dollars per year."},
+{"q":"Why do BEVs lower the carbon price under the 2.6 W/m² goal?","o":["They make the cap looser","They remove CO₂ from the air","They cut the price of oil to zero","Clean electricity is cheap and capped by many options, while clean liquids need costly biofuels, so the price need not climb as high"],"a":3,"e":"Without BEVs, road transport can only be cleaned with dear biofuels, so the price must rise a lot. BEVs open the cheaper electricity route."},
+{"q":"Which statement matches the paper’s CCS results?","o":["Broad CCS cut the cost of the goal by about half, and BEVs plus CCS together cut GDP losses by 59%","CCS made BEVs useless","CCS raised the carbon price","CCS was not studied"],"a":0,"e":"CCS was the bigger single lever, but BEVs still helped on top of it; the two interact in a non-linear way."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>The BEV world is assumed, not chosen by the model.</b> Parity by 2035 and an end to combustion sales by 2050 are inputs. If batteries or minerals got dearer (see <a href="../ev-materials-china/index.html">study 2</a>), the gains would shrink.</li>
+<li><b>Road only.</b> Rail, planes and ships were not electrified, and hydrogen vehicles were left out (see <a href="../hydrogen-transport/index.html">study 3</a>).</li>
+<li><b>One climate goal.</b> Only 2.6 W/m² (about 2 °C) was tested, not 1.5 °C.</li>
+<li><b>Costs leave things out.</b> Charging networks, grid upgrades and battery recycling are not costed in detail. The MAC area is a model measure, not a full welfare measure.</li>
+<li><b>The grid is doing the heavy lifting.</b> The benefit depends on clean, cheap electricity. Where the grid stays dirty and there is no climate policy, BEVs mostly shift emissions.</li>
+<li><b>Life-cycle emissions</b> of making batteries are not the focus (compare <a href="../bev-plca.html">study 1</a>).</li>
+<li><b>Open question:</b> the paper finds strong, non-linear interactions between BEVs and CCS. Which other pairs of technologies (say BEVs and cheap hydrogen) behave like that?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How combustion and electric vehicles split the market by cost.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">Carbon prices, emission caps and forcing targets like 2.6 W/m².</span></li>
+<li><a href="../../modules/options-and-costs.html">Options and costs</a><span class="why">Why more low-carbon options make a goal cheaper.</span></li>
+<li><a href="../../modules/energy-supply.html">Energy supply</a><span class="why">The power sector's many clean options, and biofuels from land.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Base vs policy runs, and sensitivity runs such as with or without CCS.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">The paper compares its results with the AIM model; see where both sit.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: US electric cars and the grid (study 4)</h3><p>In Sadavarte et al. (2025), why did US CO₂ fall only about 5% when car CO₂ fell by about half?</p><details><summary>Show answer</summary><div class="pl-sol">Cars are one slice of national emissions, and the power sector emitted about 6% more; other sectors stayed the same. Today's paper finds the same "shift" with no policy (−62% transport, −6% total).</div></details></div>
+<div class="pl-ex"><h3>From: freight (study 6)</h3><p>Why is freight cut less than buildings under the same carbon price in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">Buildings can switch to clean electricity easily; freight relies on liquid fuels and has few cheap low-carbon mode or technology options. Today's BEV world gives trucks that cheap electric option, which is why freight no longer has to shrink under the goal.</div></details></div>
+<div class="pl-ex"><h3>From: battery metals and China's EVs (study 2)</h3><p>Why can a 7–10% rise in EV cost cut the EV share by about 14 points in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The logit with a large exponent turns small cost gaps into big share shifts, especially when options are close in cost. That is why today's assumption of parity by 2035 matters so much.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Kim, S. H., Waldhoff, S. T. &amp; Edmonds, J. A. (2023). The role of battery electric vehicles in deep decarbonization. <i>Climate Change Economics</i> 14(1), 2350004. <a href="https://doi.org/10.1142/S2010007823500045" target="_blank" rel="noopener">doi:10.1142/S2010007823500045</a> (open access; read on the <a href="https://worldscientific.com/doi/10.1142/S2010007823500045" target="_blank" rel="noopener">publisher page</a>).</li>
+<li><a href="https://ideas.repec.org/a/wsi/ccexxx/v14y2023i01ns2010007823500045.html" target="_blank" rel="noopener">RePEc/IDEAS record</a> (citation details).</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report numbers stated in the text. The explorer is a teaching toy, not GCAM.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Kim, Waldhoff &amp; Edmonds (2023), Climate Change Economics 14(1), 2350004. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, legend, quiz } = window.PL;
+
+  /* ---------- toy BEV + carbon-price model (all numbers illustrative) ---------- */
+  const CAP = 16;
+  function sectors(s, ccs) {
+    return [
+      { k: "power", n: "Power", E: 18 + 0.54 * 9.5 * s, a: 0.97, c: ccs ? 60 : 100, col: "--water" },
+      { k: "ind", n: "Industry", E: 14, a: ccs ? 0.85 : 0.62, c: ccs ? 150 : 300, col: "--economy" },
+      { k: "bld", n: "Buildings", E: 4, a: 0.85, c: 160, col: "--data" },
+      { k: "oth", n: "Other (land etc.)", E: 6, a: 0.6, c: 200, col: "--land" },
+      { k: "road", n: "Road transport", E: 9.5 * (1 - s), a: 0.9, c: 300, col: "--climate" },
+      { k: "nr", n: "Air and ships", E: 2.5, a: 0.7, c: 450, col: "--energy" }
+    ];
+  }
+  const emS = (S, p) => S.map((x) => x.E * (1 - x.a * (1 - Math.exp(-p / x.c))));
+  const em = (S, p) => emS(S, p).reduce((u, v) => u + v, 0);
+  function run(s, ccs, policy) {
+    const S = sectors(s, ccs), base = em(S, 0);
+    let p = 0, cost = 0;
+    if (policy) {
+      let lo = 0, hi = 5000;
+      for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (em(S, m) > CAP) lo = m; else hi = m; }
+      p = hi; const n = 300, ep = em(S, p);
+      for (let i = 0; i < n; i++) cost += (em(S, p * (i + 0.5) / n) - ep) * p / n;
+    }
+    return { S, base, p, cost, by: emS(S, p), tot: em(S, p) };
+  }
+  window.BC = { run };
+
+  const st = { pol: true, ccs: true };
+  const R = document.getElementById("r-bev");
+  function seg(id, key, labels) {
+    const el = document.getElementById(id);
+    el.innerHTML = labels.map(([t, v]) => `<button class="btn quiet" type="button" aria-pressed="${v === st[key]}" data-v="${v}">${t}</button>`).join("");
+    el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st[key] = b.dataset.v === "true"; el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === String(st[key]))); draw(); });
+  }
+  seg("x-pol", "pol", [["None", false], ["2.6 W/m² cap", true]]);
+  seg("x-ccs", "ccs", [["Broad CCS", true], ["No CCS", false]]);
+  R.addEventListener("input", draw);
+  legend(document.getElementById("x-leg"), [["MAC curve, no BEVs", "--ink-soft", true], ["MAC curve, your BEV share", "--policy"], ["Cost of the goal (area)", "--policy-t"]]);
+  const sgn = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(0) + "%";
+
+  function draw() {
+    const s = +R.value / 100;
+    document.getElementById("o-bev").textContent = Math.round(s * 100) + "%";
+    const ref = run(0, st.ccs, false), r0 = run(0, st.ccs, st.pol), r = run(s, st.ccs, st.pol);
+    /* chart: MAC curves (price vs abatement) */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.75 : 0.42);
+    const box = { x0: 56, y0: 12, x1: w - 16, y1: h - 42 };
+    const PMAX = 700;
+    const curve = (S) => { const b = em(S, 0), out = []; for (let p = 0; p <= PMAX; p += 5) out.push({ A: b - em(S, p), p }); return out; };
+    const c0 = curve(r0.S), c1 = curve(r.S);
+    const { X, Y } = axes(ctx, box, [0, 42], [0, PMAX], { xticks: narrow ? [0, 10, 20, 30, 40] : [0, 5, 10, 15, 20, 25, 30, 35, 40], xfmt: (v) => v + "", yfmt: (v) => "$" + v, xlab: "Gt CO₂ cut in 2050", ylab: "$/t CO₂" });
+    if (st.pol) {
+      const Areq = r.base - CAP;
+      ctx.fillStyle = cv("--policy-t"); ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+      c1.filter((q) => q.p <= r.p).forEach((q) => ctx.lineTo(X(q.A), Y(q.p)));
+      ctx.lineTo(X(Areq), Y(r.p)); ctx.lineTo(X(Areq), Y(0)); ctx.closePath(); ctx.fill();
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = cv("--ink-soft"); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(r.p)); ctx.lineTo(X(Areq), Y(r.p)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const line = (pts, col, dash, lw) => { ctx.strokeStyle = cv(col); ctx.lineWidth = lw; ctx.setLineDash(dash ? [6, 5] : []); ctx.beginPath(); pts.forEach((q, i) => { const x = X(Math.min(q.A, 42)), y = Y(q.p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.setLineDash([]); };
+    line(c0, "--ink-soft", true, 2);
+    line(c1, "--policy", false, 3.5);
+    if (st.pol) {
+      [[r0, "--ink-soft"], [r, "--policy"]].forEach(([q, c]) => { ctx.fillStyle = cv(c); ctx.beginPath(); ctx.arc(X(q.base - CAP), Y(q.p), 5, 0, 7); ctx.fill(); });
+    }
+    /* stats */
+    const pc = (a, b) => 100 * (a - b) / b;
+    document.getElementById("s-price").textContent = st.pol ? "$" + r.p.toFixed(0) : "none";
+    document.getElementById("s-cost").textContent = st.pol ? "$" + (r.cost / 1000).toFixed(1) + " tn" : "–";
+    document.getElementById("s-save").textContent = st.pol ? (s === 0 ? "±0%" : sgn(pc(r.cost, r0.cost))) : "–";
+    document.getElementById("s-tot").textContent = sgn(pc(r.tot, ref.tot));
+    /* bars */
+    const grp = (q) => ({ tr: q.by[4] + q.by[5], pw: q.by[0], ind: q.by[1], rest: q.by[2] + q.by[3], tot: q.tot });
+    const a = grp(ref), b = grp(r);
+    const rows = [["Transport", a.tr, b.tr, "--climate"], ["Power", a.pw, b.pw, "--water"], ["Industry", a.ind, b.ind, "--economy"], ["Buildings + other", a.rest, b.rest, "--land"], ["Total", a.tot, b.tot, "--ink"]];
+    const mx = a.tot * 1.02;
+    document.getElementById("x-bars").innerHTML = rows.map(([n, u, v, c]) => `<div class="bc-bar"><span>${n}</span><span class="bc-track"><i style="width:${u / mx * 100}%;background:${cv(c)};opacity:.28"></i><i style="width:${v / mx * 100}%;background:${cv(c)}"></i></span><span class="bc-val">${v.toFixed(1)} / ${u.toFixed(1)}</span></div>`).join("");
+    /* readout */
+    let t;
+    if (!st.pol) {
+      t = s === 0 ? "Base world: no policy, no BEVs. Slide the electric share up and watch transport CO₂ fall while power CO₂ rises." :
+        `No policy: transport CO₂ ${sgn(pc(b.tr, a.tr))}, power CO₂ ${sgn(pc(b.pw, a.pw))}, total only ${sgn(pc(b.tot, a.tot))}. BEVs alone mostly shift CO₂ to power plants. Switch the climate goal on to see what they are worth.`;
+    } else {
+      t = `Cap of ${CAP} Gt: total CO₂ is the same in every policy case. Carbon price $${r.p.toFixed(0)} vs $${r0.p.toFixed(0)} with no BEVs (${s === 0 ? "±0%" : sgn(pc(r.p, r0.p))}). `;
+      t += s > 0 ? "The solid curve sits lower: road transport is now cleaned through cheap electricity instead of dear biofuels, so the price need not climb as high and the shaded area shrinks. " : "Slide the electric share up to flatten the curve. ";
+      t += st.ccs ? "Now try No CCS: every price rises, and BEVs matter more." : "Without CCS, power and industry are dearer to clean, so the price is higher.";
+    }
+    document.getElementById("x-read").textContent = t;
+    setDiagram(s, r);
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  let elShare = 0.78;
+  function setDiagram(s, r) {
+    document.getElementById("d-tbar").innerHTML = `<rect x="585" y="56" width="${(190 * (1 - s)).toFixed(1)}" height="18" fill="${cv("--energy")}"/><rect x="${(585 + 190 * (1 - s)).toFixed(1)}" y="56" width="${(190 * s).toFixed(1)}" height="18" fill="${cv("--water")}"/>`;
+    document.getElementById("d-ttxt").textContent = `toy electric share: ${Math.round(s * 100)}%`;
+    document.getElementById("d-ptxt").textContent = st.pol ? `toy price now: $${r.p.toFixed(0)} per t CO₂` : "toy: no climate goal set";
+    elShare = s;
+  }
+  const TXT = [
+    "1 · Drivers. GDP and population are set for each region. Richer, larger populations travel more and ship more goods.",
+    "2 · Transport demand. GCAM works out passenger-km and tonne-km. In Base, passenger travel grows more than 50% and freight more than doubles from 2015 to 2050. Demand falls a little if transport gets dearer.",
+    "3 · Technology choice. Inside each road mode, combustion and battery electric vehicles compete on cost with a logit. In the BEV case, BEVs match combustion costs by 2035 and no new combustion vehicles are sold after 2050. The bar shows the toy electric share from the explorer.",
+    "4a · Liquid fuels. Combustion vehicles burn refined liquids. Under a climate goal, the only clean liquid is biofuel, which needs land. As demand grows, its cost climbs steeply and food prices rise.",
+    "4b · Electricity. BEVs draw power from the grid. The power sector has many clean options (wind, solar, nuclear, hydro, CCS), so its price stays capped even under a strict goal.",
+    "5 · CO₂ by sector. Without policy, BEVs move CO₂ from tailpipes to power plants: transport −62%, power +22%, total about −6% by 2050.",
+    "6 · Carbon price. With the 2.6 W/m² goal, GCAM raises a carbon price until total CO₂ follows the path to net zero by 2100. The price feeds back into the cost of every fuel (dashed arrow).",
+    "7 · Cost. The cost of the goal is the area under the marginal abatement cost curve. The authors check it against GDP losses from a macroeconomic module. BEVs cut both by about a quarter in 2050."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((x) => x.classList.toggle("on", +x.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((x) => x.classList.remove("on")); read.textContent = "The whole picture: income and population → transport demand → combustion or electric vehicles → liquids (biofuels, dear) or electricity (many clean options, cheap) → CO₂ by sector → a carbon price that rises until the cap is met → the cost of the goal as the area under the MAC curve."; });
+  steps.forEach((x) => { x.style.cursor = "pointer"; x.addEventListener("click", () => { stop(); show(+x.dataset.i); }); });
+
+  /* road energy strip: dots on liquids and electricity lanes, share follows the explorer */
+  const N = 24, dotsG = document.getElementById("d-dots");
+  const dots = Array.from({ length: N }, (_, i) => ({ u: i / N, rank: ((i * 7) % N) / N, sp: 0.05 + (i % 5) * 0.006 }));
+  dotsG.innerHTML = dots.map((_, i) => `<circle r="5" cx="90" cy="423" id="dd${i}"/>`).join("");
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function place(dt) {
+    dots.forEach((d, i) => {
+      const onEl = d.rank < elShare; d.u = (d.u + dt * (onEl ? 0.08 : d.sp)) % 1;
+      const el = document.getElementById("dd" + i); el.setAttribute("cx", (90 + d.u * 690).toFixed(1)); el.setAttribute("cy", onEl ? 457 : 423); el.setAttribute("fill", cv(onEl ? "--water" : "--energy"));
+    });
+  }
+  let last = null;
+  function tick(ts) { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; place(dt); requestAnimationFrame(tick); }
+  if (!still) requestAnimationFrame(tick); else place(0);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  draw();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>
