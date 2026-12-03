@@ -415,5 +415,48 @@
     "a": "Take the area under the curve up to the required cut. For a straight line from zero it is a triangle: one half x Gt cut x final carbon price (Gt x $/t = $ billion)."
    }
   ]
+ },
+ {
+  "slug": "transport-models-compare",
+  "date": "2026-12-03",
+  "title": "Four transport models, one climate goal: why do they disagree?",
+  "citation": "Yeh, S., Mishra, G. S., Fulton, L., Kyle, P., McCollum, D. L., Miller, J., Cazzola, P. & Teter, J. (2017). Transportation Research Part D: Transport and Environment 55, 294–309.",
+  "doi": "10.1016/j.trd.2016.11.001",
+  "iam": "GCAM compared with MESSAGE (IAM) and two transport-only models (IEA MoMo, ICCT Roadmap)",
+  "topics": [
+   "model comparison",
+   "base-year data",
+   "passenger transport",
+   "freight",
+   "car ownership",
+   "mode choice",
+   "value of time",
+   "energy intensity",
+   "carbon intensity",
+   "decomposition",
+   "LMDI",
+   "2 °C / 450 ppm",
+   "fuel economy",
+   "policy"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "transport-models-compare/index.html"
+  ],
+  "takeaways": [
+   "The four models disagree even about the base year: world passenger travel in 2010 ranged from 37 trillion pkm (MoMo) to 59 trillion (GCAM), and road freight from 9 to 18 trillion tkm, with the biggest gaps in developing regions and single modes.",
+   "Without new policy, transport fuel use grows 1.5–2.5 times to 160–250 EJ by 2050 (tailpipe CO2 11–18 Gt), passenger travel reaches 78–136 trillion pkm, and the car fleet 2–3 billion.",
+   "For 2 °C, the IAMs (GCAM, MESSAGE) cut transport CO2 mainly with lower-carbon fuels and then efficiency, while the transport-only models (MoMo, Roadmap) rely first on vehicle efficiency and then mode shift; less travel (−2 to −5% pkm) gives only 0.3–4% of the cut."
+  ],
+  "review": [
+   {
+    "q": "In Yeh et al. (2017), why do GCAM and MESSAGE lean on cleaner fuels while MoMo and Roadmap lean on efficiency and mode shift?",
+    "a": "IAMs compare cuts across the whole economy by cost, and cleaning fuels is often cheap while mode shift is costly (in GCAM, travel time is valued at the wage); transport-only models use expert judgement about what vehicles and travel habits could do, with no price feedback from the wider energy system."
+   },
+   {
+    "q": "CO2 = travel × mode mix × MJ per pkm × g per MJ. If travel falls 4%, MJ per pkm 20% and g per MJ 40%, what share of CO2 is left?",
+    "a": "Multiply what is left: 0.96 × 0.80 × 0.60 = 0.46, so about 46% remains (a 54% cut), not 100 − (4 + 20 + 40) = 36%."
+   }
+  ]
  }
 ]

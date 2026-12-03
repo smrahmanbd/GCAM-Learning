@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: four transport models, one climate goal: why do they disagree? (GCAM, MESSAGE, MoMo, Roadmap) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Yeh et al. (2017), Transportation Research Part D: GCAM is compared with MESSAGE, the IEA Mobility Model and the ICCT Roadmap model, from starting data to the routes each takes to a 2 °C goal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 220px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.tm-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-wrap: anywhere; }
+.tm-share { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: var(--paper-2); }
+.tm-share i { display: block; height: 100%; transition: width .35s; }
+.tm-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tm-tbl th, .tm-tbl td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.tm-scroll { overflow-x: auto; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .tm-tbl { font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 12 · Transport · GCAM vs MESSAGE vs MoMo vs Roadmap · model comparison · base-year data · decomposition</p>
+<h1>Four transport models, one climate goal: why do they disagree?</h1>
+<p>A hands-on companion to <b>Yeh et al. (2017)</b>. The authors put <b>GCAM</b> side by side with three other global transport models: <b>MESSAGE</b> (another integrated assessment model), the IEA's <b>Mobility Model (MoMo)</b> and the ICCT's <b>Roadmap</b> model. They checked the <b>starting data</b>, the <b>future projections</b> and the <b>routes</b> each model takes to a 2 °C goal. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.trd.2016.11.001" target="_blank" rel="noopener">Transportation Research Part D 55, 294–309 (2017)</a>, open access. Builds on: <a href="../decompose-passenger/index.html">study 8</a>, which split passenger CO₂ cuts into four factors across 11 IAMs. Today's paper zooms in on <b>four</b> models, two of them <b>not</b> IAMs, and asks <b>why</b> they differ. New today: <b>base-year data</b> as a source of disagreement, the difference between <b>IAMs</b> and <b>transport-only models</b>, and a decomposition with <b>no leftover</b> (LMDI).</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the models work</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors compared four global transport models, GCAM among them, and found they do not even agree on today's world: their estimates of passenger travel in 2010 ranged from 37 to 59 trillion passenger-km.</li>
+<li>Without new policy, all four see transport fuel use growing 1.5 to 2.5 times by 2050, but they disagree on how much, where and in which modes.</li>
+<li>To reach 2 °C, the two integrated models (GCAM, MESSAGE) lean first on cleaner fuels, while the two transport-only models (MoMo, Roadmap) lean first on more efficient vehicles and then on mode shift.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…tell an <b>integrated assessment model</b> (GCAM, MESSAGE) apart from a <b>transport-only model</b> (MoMo, Roadmap), and say what each is good for.</li>
+<li>…explain why models can disagree <b>before the future even starts</b>: different <b>base-year data</b> for travel, vehicles and energy.</li>
+<li>…write passenger CO₂ as a product of four factors (travel × mode mix × energy per passenger-km × CO₂ per unit of energy) and split a cut among them with <b>LMDI</b>, which leaves no leftover.</li>
+<li>…say why GCAM tends to cut CO₂ through <b>fuels</b> rather than <b>less travel</b> or <b>mode shift</b>: travel time is costly, and time is valued at the wage.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model (PNNL/JGCRI). It covers energy, land, water and climate for world regions, and finds prices that balance supply and demand every five years.</span></div>
+<div><b>MESSAGE</b><span>An integrated assessment model from IIASA (Austria). It picks the cheapest mix of energy technologies over the whole century at once (optimisation).</span></div>
+<div><b>MoMo</b><span>The IEA Mobility Model. A transport-only spreadsheet-style model with much country detail. It feeds the IEA's Energy Technology Perspectives reports.</span></div>
+<div><b>Roadmap</b><span>The ICCT's transport-only model for the biggest vehicle markets. It counts energy and emissions from well to wheel.</span></div>
+<div><b>Integrated assessment model (IAM)</b><span>A model that links the economy, energy, land and climate, so a change in one place (say a carbon price) ripples through all of them.</span></div>
+<div><b>Transport-only model</b><span>A model of the transport sector alone. Fuel prices and the wider economy are set from outside, often with expert judgement.</span></div>
+<div><b>Partial equilibrium, recursive</b><span>GCAM balances markets for energy and land (not the whole economy), one time step after another, without seeing the future.</span></div>
+<div><b>Intertemporal optimisation</b><span>MESSAGE's method: choose all decisions in all years together, to keep the total cost lowest, as if it knew the future.</span></div>
+<div><b>Base year</b><span>The starting year a model is calibrated to, here 2010. If the base-year data differ, the futures differ too.</span></div>
+<div><b>Passenger-km (pkm)</b><span>One person moved one kilometre. World travel is counted in trillions of pkm.</span></div>
+<div><b>Tonne-km (tkm)</b><span>One tonne of goods moved one kilometre. The unit for freight.</span></div>
+<div><b>Mode / mode share</b><span>A way of travelling (car, bus, rail, plane, two-wheeler). Mode share is the part of all pkm done by each mode.</span></div>
+<div><b>LDV</b><span>Light-duty vehicle: cars, SUVs and small vans. Ownership is counted as vehicles per 1,000 people.</span></div>
+<div><b>Load factor (occupancy)</b><span>How many people (or tonnes) a vehicle carries on average. More people per car means less energy per pkm.</span></div>
+<div><b>Energy intensity</b><span>Energy used per pkm or tkm, in megajoules (MJ). Lower means more efficient.</span></div>
+<div><b>Carbon intensity of fuel</b><span>CO₂ released per unit of fuel energy, in grams per MJ. Oil products are about 70 g/MJ; electricity or hydrogen count as zero at the tailpipe.</span></div>
+<div><b>Tank-to-wheel (TTW)</b><span>Counting only what comes out of the vehicle, not emissions from making the fuel. Well-to-wheel counts both.</span></div>
+<div><b>Logit choice</b><span>GCAM's rule for splitting a market by cost: cheaper options get bigger shares, but no option takes everything.</span></div>
+<div><b>Time cost (value of time)</b><span>In GCAM, the cost of travel includes the hours spent travelling, valued using the wage rate. Slow modes look dear to rich travellers.</span></div>
+<div><b>450 ppm / 2 °C target</b><span>A climate goal that keeps CO₂-equivalent around 450 parts per million, giving a fair chance of staying below 2 °C of warming.</span></div>
+<div><b>Hotelling carbon price</b><span>A carbon price that rises by a fixed percent each year (GCAM used 5% per year here), like interest on money.</span></div>
+<div><b>Decomposition (Kaya-type)</b><span>Writing CO₂ as a product of factors and asking how much of a change each factor caused.</span></div>
+<div><b>LMDI</b><span>Logarithmic Mean Divisia Index. A decomposition method whose factor effects add up exactly to the total change, with no leftover (residual).</span></div>
+<div><b>Benchmarking</b><span>Checking models against the same data and against each other, to find where and why they differ.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> four well-known global transport models give different answers. Where do the differences come from: the starting data, the model structure, or the assumptions about the future? And do they agree on <b>how</b> to cut transport CO₂ for a 2 °C goal?</p>
+<p class="lead"><b>Why it matters:</b> governments set fuel-economy rules and electric-car targets using numbers from models like these. If the models disagree, a policymaker needs to know whether that is because the world is uncertain, or because one model has poor data for, say, India's scooters. This paper came out of a group that later became a regular model comparison for transport (iTEM).</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../decompose-passenger/index.html">study 8</a>, 11 IAMs (GCAM among them) mostly cut passenger CO₂ through <b>fuel switching</b> and <b>efficiency</b>; less travel and mode shift did little. Today you will see that this is partly a feature of <b>how IAMs are built</b>. Transport-only models, built on expert judgement, put more weight on efficiency and mode shift. Same goal, different toolbox.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the models work</h2>
+<p class="lead">Press <b>Play</b> to walk through GCAM's transport chain, or click a box. The right-hand box shows how the transport-only models do it instead. The strip at the bottom is the four-factor equation; its bars follow the explorer below.</p>
+<div class="tm-eq" aria-label="Passenger CO2 equals travel times mode mix times energy per passenger-km times CO2 per megajoule">CO₂ = <b>travel</b> (pkm) × <b>mode mix</b> × <b>energy per pkm</b> (MJ/pkm) × <b>CO₂ per MJ</b> (g/MJ)</div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 500" role="img" aria-label="Diagram of GCAM's transport chain: GDP and population drive travel demand, which depends on the cost of travel including time valued at the wage; a nested logit splits travel among modes; a second logit splits each mode among technologies; technologies use liquids, electricity, hydrogen or gas priced by the whole energy system; tailpipe CO2 is counted; a carbon price rising 5 percent a year feeds back into fuel costs. A side box notes that MoMo and Roadmap set ownership, mode shares and efficiency from expert judgement without price feedback, and MESSAGE optimises the whole system over time. A bottom strip shows CO2 as travel times mode mix times energy per pkm times CO2 per MJ.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="16" width="170" height="84" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="95" y="40" text-anchor="middle" font-weight="700">1 · Drivers</text><text x="95" y="62" text-anchor="middle" font-size="11">GDP and population</text><text x="95" y="78" text-anchor="middle" font-size="11">set from outside</text><text x="95" y="92" text-anchor="middle" font-size="11">(all four models)</text></g>
+<g class="em-step" data-i="1"><rect x="215" y="16" width="190" height="84" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="310" y="40" text-anchor="middle" font-weight="700">2 · Travel demand</text><text x="310" y="62" text-anchor="middle" font-size="11">pkm and tkm grow with income</text><text x="310" y="78" text-anchor="middle" font-size="11">fall a little if travel</text><text x="310" y="92" text-anchor="middle" font-size="11">(money + time) gets dearer</text></g>
+<g class="em-step" data-i="2"><rect x="10" y="140" width="190" height="104" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="105" y="164" text-anchor="middle" font-weight="700">3 · Mode choice</text><text x="105" y="184" text-anchor="middle" font-size="11">nested logit: car, bus, rail,</text><text x="105" y="200" text-anchor="middle" font-size="11">air, two-wheelers</text><text x="105" y="216" text-anchor="middle" font-size="11">cost per pkm + time cost</text><text x="105" y="232" text-anchor="middle" font-size="11">(hours × wage)</text></g>
+<g class="em-step" data-i="3"><rect x="225" y="140" width="180" height="104" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="315" y="164" text-anchor="middle" font-weight="700">4 · Technology</text><text x="315" y="184" text-anchor="middle" font-size="11">logit inside each mode:</text><text x="315" y="200" text-anchor="middle" font-size="11">combustion, hybrid,</text><text x="315" y="216" text-anchor="middle" font-size="11">battery, fuel cell, gas</text><text x="315" y="232" text-anchor="middle" font-size="11">efficiency gains: input</text></g>
+<g class="em-step" data-i="4"><rect x="10" y="284" width="190" height="90" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="105" y="308" text-anchor="middle" font-weight="700">5 · Fuels</text><text x="105" y="328" text-anchor="middle" font-size="11">liquids (oil or bio),</text><text x="105" y="344" text-anchor="middle" font-size="11">electricity, hydrogen, gas</text><text x="105" y="360" text-anchor="middle" font-size="11">priced by the whole system</text></g>
+<g class="em-step" data-i="5"><rect x="225" y="284" width="180" height="90" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="315" y="308" text-anchor="middle" font-weight="700">6 · CO₂</text><text x="315" y="328" text-anchor="middle" font-size="11">tank-to-wheel only</text><text x="315" y="344" text-anchor="middle" font-size="11">(biofuel carbon left</text><text x="315" y="360" text-anchor="middle" font-size="11">out for comparison)</text></g>
+<g class="em-step" data-i="6" id="d-price"><rect x="10" y="392" width="395" height="40" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="207" y="417" text-anchor="middle" font-weight="700" font-size="12">7 · Carbon price, +5% a year (450 ppm path) → fuel costs</text></g>
+<g class="em-step" data-i="7"><rect x="440" y="16" width="350" height="416" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="615" y="42" text-anchor="middle" font-weight="700">8 · The other three models</text><text x="615" y="58" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">moving dots: orange = IAMs, blue = transport-only</text>
+<g font-size="11.5"><text x="458" y="72" font-weight="700">MESSAGE (IAM)</text><text x="458" y="90">whole energy system, like GCAM,</text><text x="458" y="106">but optimises all years at once</text><text x="458" y="122">(cheapest path, "knows" the future)</text>
+<text x="458" y="156" font-weight="700">MoMo (IEA) and Roadmap (ICCT)</text><text x="458" y="174">transport only; fuel prices and</text><text x="458" y="190">energy supply set from outside</text><text x="458" y="206">car ownership, mode shares and</text><text x="458" y="222">efficiency come from data and</text><text x="458" y="238">expert judgement, not a price</text><text x="458" y="254">feedback; much country detail</text>
+<text x="458" y="288" font-weight="700">So what?</text><text x="458" y="306">IAMs trade cuts across sectors</text><text x="458" y="322">by cost, and cleaning fuels is</text><text x="458" y="338">often cheapest. Expert models</text><text x="458" y="354">ask what vehicles and cities</text><text x="458" y="370">could do, so efficiency and mode</text><text x="458" y="386">shift come out bigger.</text></g>
+<g id="d-glyphs"></g></g>
+<path class="pl-flow" d="M180 58 H211" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M260 100 C 240 120, 160 118, 130 136" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M200 192 H221" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M280 244 C 260 266, 170 262, 130 280" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M200 329 H221" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M30 392 V378" stroke="var(--policy)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M330 374 V388" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<!-- Kaya strip -->
+<text x="10" y="456" font-size="11" fill="var(--ink-soft)">the four factors in the explorer (bar = factor vs baseline; full width = 100%)</text>
+<g id="d-kaya"></g>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Most model comparisons only line up <b>results</b>. This one also lines up <b>inputs</b>: base-year travel, vehicle numbers, occupancy, kilometres driven per vehicle and energy use, mode by mode and region by region. That is how the authors could tell whether a difference in 2050 comes from a different <b>start</b>, a different <b>structure</b>, or a different <b>assumption</b> about the future.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: two ways to cut passenger CO₂</h2>
+<p class="lead">Start from a toy 2050 baseline for world passenger travel. Pull the four levers, or press a preset to copy the <b>style</b> of an IAM or of a transport-only model. The waterfall shows how many Gt each lever cuts, split with LMDI so the pieces add up exactly. Then change the <b>starting data</b> and watch the tonnes change even when the levers do not.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All numbers here are made up for teaching: mode energy use, the fuel mix, the baseline and the presets. Only the three travel totals for 2050 (78, 100 and 136 trillion pkm) echo the range the paper reports across the models. The presets mimic the <b>pattern</b> the paper describes (IAMs: fuels first; transport-only models: efficiency and mode shift first). They are <b>not</b> any model's actual results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls"><label>Preset<span class="em-seg" id="x-pre"></span></label></div>
+<div class="pl-ctrls"><label>Starting data: world passenger travel in 2050 (baseline)<span class="em-seg" id="x-base"></span></label></div>
+<div class="pl-ctrls">
+<label>Less travel: <output id="o-d"></output><input type="range" id="r-d" min="0" max="15" step="1" value="3"></label>
+<label>Car travel moved to bus and rail: <output id="o-m"></output><input type="range" id="r-m" min="0" max="20" step="1" value="3"></label>
+</div>
+<div class="pl-ctrls">
+<label>More efficient vehicles (less MJ per pkm): <output id="o-e"></output><input type="range" id="r-e" min="0" max="50" step="1" value="15"></label>
+<label>Low-carbon fuel share (electricity, hydrogen, biofuel): <output id="o-f"></output><input type="range" id="r-f" min="0" max="70" step="1" value="35"></label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Waterfall chart: baseline passenger CO2 in 2050, then the cut from each of four levers, then the remaining CO2"></canvas>
+<div class="pl-legend" id="x-leg"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-base">–</b><span>baseline CO₂ in 2050 (Gt, toy)</span></div>
+<div class="pl-stat"><b id="s-pol">–</b><span>CO₂ after your levers (Gt, toy)</span></div>
+<div class="pl-stat"><b id="s-cut">–</b><span>cut vs baseline</span></div>
+<div class="pl-stat"><b id="s-style">–</b><span>which style your mix looks like</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">Share of the cut from each lever</h3>
+<div class="tm-share" id="x-share" aria-label="Share of the cut from each lever"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Baseline 2050: travel A₀ = 78, 100 or 136 trillion pkm. Mode shares: car 60%, bus and rail 25%, air 15%. Energy use: car 1.2, bus/rail 0.35, air 1.8 MJ per pkm. Fuel: 70 g CO₂ per MJ (all oil).</li>
+<li>Levers: travel A = A₀ × (1 − less travel). Mode shift moves percentage points from car to bus/rail. Efficiency cuts MJ/pkm in every mode by the same percent. Low-carbon fuel share f makes CO₂ per MJ = 70 × (1 − f).</li>
+<li>CO₂ (Gt) = A (trillion pkm) × mix MJ/pkm × g/MJ ÷ 1,000.</li>
+<li>LMDI split: each lever's effect = L × ln(new factor ÷ old factor), where L = (CO₂ new − CO₂ old) ÷ ln(CO₂ new ÷ CO₂ old). The four effects add up exactly to the total change.</li>
+<li>Style label: "IAM-like" if the fuel lever gives the biggest share; "transport-model-like" if efficiency plus mode shift give more than fuel.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<div class="pl-cards">
+<div class="pl-card"><h4>The set-up</h4><p>Four models: GCAM and MESSAGE (integrated, whole energy system) and MoMo and Roadmap (transport only, more expert judgement). Base year 2010, projections to 2050, a baseline and a 2 °C (about 450 ppm) case. Biofuel carbon was left out of all models so emissions could be compared.</p></div>
+<div class="pl-card"><h4>They disagree about today</h4><p>World passenger travel in 2010: 37 trillion pkm (MoMo) to 59 trillion (GCAM). Bus travel: 6 to 20 trillion pkm. Road freight: 9 to 18 trillion tkm. Gaps are largest in developing regions and at the level of single modes.</p></div>
+<div class="pl-card"><h4>Small inputs, big gaps</h4><p>Differences in occupancy, kilometres per vehicle and vehicle counts add up. One example: the models assumed Indian scooters drive anywhere from 3,000 to 10,000 km a year.</p></div>
+<div class="pl-card"><h4>Baseline: fuel use grows</h4><p>By 2050, transport fuel use grows 1.5 to 2.5 times, to 160–250 EJ. Developing regions use about two-thirds of it. Aviation grows 150–400% and heavy trucking 100–160%. Tailpipe CO₂ reaches 11–18 Gt.</p></div>
+<div class="pl-card"><h4>More travel, more cars</h4><p>Passenger travel grows to 78 (MoMo) to 136 (Roadmap) trillion pkm in 2050. Cars per 1,000 people rise from about 120–160 to 220 (GCAM) to 320 (MESSAGE). The world car fleet reaches 2 to 3 billion.</p></div>
+<div class="pl-card"><h4>Who gets the cars?</h4><p>GCAM and MESSAGE give rich countries more cars; MoMo and Roadmap give developing countries more. China in 2050 ranges hugely across models, because both income and ownership assumptions differ.</p></div>
+<div class="pl-card"><h4>The 2 °C case: how much</h4><p>In 2050, transport CO₂ falls by 2.0 Gt (GCAM) to 3.6 Gt (MESSAGE) below baseline. Fuel use drops 12–41%. Liquids still supply 74–84% of transport energy, down from 87–99% in the baseline.</p></div>
+<div class="pl-card"><h4>The 2 °C case: how</h4><p>GCAM and MESSAGE lean first on lower-carbon fuels, then efficiency. MoMo and Roadmap lean first on vehicle efficiency, then mode shift. Less travel does little everywhere: a 2–5% drop in pkm gives only 0.3–4% of the cut.</p></div>
+<div class="pl-card"><h4>Why GCAM resists mode shift</h4><p>In GCAM, the time spent travelling is valued at the wage. As people get richer, slow modes look dearer, so a carbon price moves people to cleaner cars more than onto buses. This matches what you saw in <a href="../rail-shift-global/index.html">study 10</a>.</p></div>
+<div class="pl-card"><h4>What it means for policy</h4><p>For 2 °C, the models implied new and on-road cars must reach roughly 1.7 MJ/km in the US and 1.4 MJ/km in China by 2050. Electric car numbers the models required were far above the pledges governments had made at the time.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The big picture: model disagreement is not only about the far future. A good part starts with <b>today's data</b>, especially for developing countries and for ships, planes and trucks. And the <b>type</b> of model shapes the story: an IAM compares transport cuts with cuts everywhere else by cost, while a transport-only model asks what vehicles and travel habits <b>could</b> do. Reading a GCAM result well means knowing which kind of answer you are looking at.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>The four models estimated world passenger travel in <b>2010</b>, a year that had already happened. How far apart were the lowest and highest estimates?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">Within 5%</button><button class="btn quiet" type="button">The highest was about 60% above the lowest</button><button class="btn quiet" type="button">The highest was 5 times the lowest</button></div>
+<p class="pl-check em-reveal" hidden><b>About 60% apart:</b> 37 trillion pkm (MoMo) against 59 trillion (GCAM). Travel is not measured well in many countries, so each team fills the gaps differently. Try it: in the explorer, switch the starting data and watch the baseline tonnes jump.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>For the 2 °C goal, which lever do the two IAMs (GCAM and MESSAGE) lean on <b>first</b>?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">Less travel</button><button class="btn quiet" type="button">Moving people to buses and trains</button><button class="btn quiet" type="button">Lower-carbon fuels</button></div>
+<p class="pl-check em-reveal" hidden><b>Lower-carbon fuels</b>, then efficiency. The transport-only models put efficiency first and mode shift second. Try both presets in the explorer and compare the share bar.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Under the 2 °C policy, how much does world passenger travel (pkm) fall compared with the baseline in 2050?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">2–5%</button><button class="btn quiet" type="button">20–30%</button><button class="btn quiet" type="button">About half</button></div>
+<p class="pl-check em-reveal" hidden><b>Only 2–5%.</b> People keep travelling; private travel drops 5–15% and public transport rises. Less travel gave only 0.3–4% of the CO₂ cut. Try it: put "Less travel" at 4% and the other levers at zero.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: multiply, do not add</h2>
+<div class="pl-ex" data-answer="3.23" data-tol="0.03" data-show="3.23 Gt (a cut of about 54%)">
+<h3>How much CO₂ is left after three levers?</h3>
+<p>Use these <b>illustrative</b> numbers for passenger travel in 2050:</p>
+<ul class="prose">
+<li>Baseline: <b>100 trillion pkm</b>, average <b>1.0 MJ per pkm</b>, fuel at <b>70 g CO₂ per MJ</b>.</li>
+<li>Policy: travel falls <b>4%</b>, energy per pkm falls <b>20%</b>, CO₂ per MJ falls <b>40%</b>.</li>
+<li>Units: trillion pkm × MJ/pkm = EJ (1 EJ = 10¹² MJ). EJ × g/MJ ÷ 1,000 = Gt CO₂.</li>
+</ul>
+<p>Type the CO₂ left in 2050, in Gt.</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="Gt, e.g. 4.5" aria-label="Your answer in Gt CO2"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Work out the baseline first (100 × 1.0 × 70 ÷ 1,000). Then multiply each factor by what is left of it: 0.96, 0.80 and 0.60. Do not add 4 + 20 + 40.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Baseline CO₂</td><td>100 × 1.0 × 70 ÷ 1,000</td><td>7.0 Gt</td></tr>
+<tr><td>2 · New travel</td><td>100 × 0.96</td><td>96 trillion pkm</td></tr>
+<tr><td>3 · New energy per pkm</td><td>1.0 × 0.80</td><td>0.80 MJ/pkm</td></tr>
+<tr><td>4 · New CO₂ per MJ</td><td>70 × 0.60</td><td>42 g/MJ</td></tr>
+<tr><td>5 · New CO₂</td><td>96 × 0.80 × 42 ÷ 1,000</td><td><b>3.23 Gt</b></td></tr>
+<tr><td>6 · Cut</td><td>(7.0 − 3.23) ÷ 7.0</td><td>about 54%</td></tr></table>
+<p>Adding the percents (4 + 20 + 40 = 64%) would overstate the cut, because each lever works on what is left after the others. <b>Bonus, LMDI:</b> L = (3.23 − 7.0) ÷ ln(3.23 ÷ 7.0) ≈ 4.87. Fuel effect = 4.87 × ln(0.60) ≈ −2.49 Gt; efficiency = 4.87 × ln(0.80) ≈ −1.09 Gt; travel = 4.87 × ln(0.96) ≈ −0.20 Gt. Sum ≈ −3.78 Gt, the whole cut (rounding aside), with no leftover. This is an "IAM-style" cut: fuel does two-thirds of the work.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"Which pair are the two integrated assessment models in this comparison?","o":["MoMo and Roadmap","GCAM and MESSAGE","GCAM and MoMo","MESSAGE and Roadmap"],"a":1,"e":"GCAM and MESSAGE cover the whole energy system (and more). MoMo (IEA) and Roadmap (ICCT) model transport only, with fuel prices and supply set from outside."},
+{"q":"The models gave world passenger travel in 2010 as anywhere from 37 to 59 trillion pkm. What does that tell you?","o":["One model has a bug","Base-year data are uncertain, especially for developing countries, so models can disagree before the future even starts","Travel fell sharply in 2010","The models use different units"],"a":1,"e":"Travel, occupancy, vehicle counts and kilometres per vehicle are poorly measured in many countries. Each team fills gaps differently, and those gaps carry into every projection."},
+{"q":"Why do GCAM and MESSAGE favour cleaner fuels over mode shift for the 2 °C goal?","o":["They do not include buses or trains","They compare cuts in all sectors by cost; cleaner fuels are often cheap, while mode shift is costly because travel time is valued at the wage","They ignore carbon prices","Experts told them to"],"a":1,"e":"IAMs pick the cheapest tonnes across the whole economy. In GCAM, slower modes carry a large time cost for richer travellers, so a carbon price mostly changes vehicles and fuels, not modes."},
+{"q":"CO₂ = travel × mode mix × MJ per pkm × g per MJ. Travel falls 10% and g per MJ falls 50%; the rest stay the same. What is the new CO₂ as a share of the old?","o":["40%","45%","60%","50%"],"a":1,"e":"Multiply what is left: 0.90 × 0.50 = 0.45, so 45% of the old CO₂ remains (a 55% cut). Adding 10% + 50% = 60% would overstate it."},
+{"q":"What is the main advantage of an LMDI decomposition over a simple one-factor-at-a-time split?","o":["It needs no data","It always makes fuel the biggest factor","The factor effects add up exactly to the total change, with no leftover residual","It works only for freight"],"a":2,"e":"In study 8 the Laspeyres method left a residual. LMDI uses a logarithmic mean so the pieces sum to the whole change."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Only four models.</b> The comparison is detailed but small. Other IAMs (see <a href="../decompose-passenger/index.html">study 8</a>) might fall outside these ranges.</li>
+<li><b>Different policy set-ups.</b> GCAM used a carbon price rising 5% a year; MESSAGE used a carbon budget; MoMo followed the IEA's 2 °C scenario; Roadmap's low-carbon case stopped at 2030. So "the 2 °C case" is not exactly the same experiment in each model.</li>
+<li><b>Tailpipe counting.</b> Emissions are tank-to-wheel, and biofuel carbon was left out of all models. Upstream emissions from power plants, refineries and land use are not in these numbers (compare <a href="../bev-plca.html">study 1</a>).</li>
+<li><b>Accounting differences.</b> Some results (such as carbon intensity of fuels) could not be compared directly because the models book emissions differently.</li>
+<li><b>Freight is thin.</b> All four models kept freight mode shares nearly fixed to 2050. Freight is a weak spot (see <a href="../freight-global/index.html">study 6</a>).</li>
+<li><b>Behaviour is simple.</b> None of the models split people by income group, city or countryside. The authors call for more behavioural realism in car buying and mode choice.</li>
+<li><b>Dated numbers.</b> The base year is 2010 and the policy pledges are from around 2015. Electric car sales have since grown much faster than many expected.</li>
+<li><b>Open question:</b> if all four models used the same base-year data, how much of the disagreement in 2050 would vanish, and how much is truly about model structure?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM and MESSAGE sit among IAMs, and how they differ from sector-only models.</span></li>
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, technologies, fuels and the time cost.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">The nested logit behind GCAM's mode and technology shares.</span></li>
+<li><a href="../../modules/transport-literature.html">Transport literature</a><span class="why">Where model comparisons like this one fit in the research.</span></li>
+<li><a href="../../modules/uncertainty-and-ensembles.html">Uncertainty and ensembles</a><span class="why">Why a spread across models is information, not just noise.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Baseline versus 2 °C policy runs, and why policy set-ups must match to compare.</span></li>
+<li><a href="../../modules/socioeconomic-drivers.html">Socioeconomic drivers</a><span class="why">GDP and population: the inputs all four models share.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: passenger CO₂ in 11 IAMs (study 8)</h3><p>In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO₂ in the 450 ppm runs of the 11 IAMs?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel switching (lower CO₂ per MJ) and energy efficiency (lower MJ per pkm); less travel and mode shift hardly contributed. Today's paper finds the same in GCAM and MESSAGE, but not in the transport-only models.</div></details></div>
+<div class="pl-ex"><h3>From: electric rail (study 10)</h3><p>In Chaturvedi &amp; Kim (2015), why did a strong carbon tax alone hardly raise the rail share in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed.</div></details></div>
+<div class="pl-ex"><h3>From: freight (study 6)</h3><p>In Muratori et al. (2017), which lever cut freight CO₂ most under a strict carbon price?</p><details><summary>Show answer</summary><div class="pl-sol">Lower carbon intensity of liquid fuel, especially biofuels made with CCS; price-driven drops in freight came second, and mode shift was small. Another case of GCAM's "fuels first" pattern.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Yeh, S., Mishra, G. S., Fulton, L., Kyle, P., McCollum, D. L., Miller, J., Cazzola, P. &amp; Teter, J. (2017). Detailed assessment of global transport-energy models’ structures and projections. <i>Transportation Research Part D: Transport and Environment</i> 55, 294–309. <a href="https://doi.org/10.1016/j.trd.2016.11.001" target="_blank" rel="noopener">doi:10.1016/j.trd.2016.11.001</a> (open access; full text read from the <a href="https://itspubs.ucdavis.edu/publication_detail.php?id=2718" target="_blank" rel="noopener">UC Davis ITS repository</a>; also at <a href="https://pure.iiasa.ac.at/13948" target="_blank" rel="noopener">IIASA PURE</a>).</li>
+<li><a href="https://www.pnnl.gov/publications/detailed-assessment-global-transport-energy-models-structures-and-projections" target="_blank" rel="noopener">PNNL publication record</a> (citation details).</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report numbers stated in the text. The explorer is a teaching toy, not any of the four models.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Yeh et al. (2017), Transportation Research Part D 55, 294–309. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, legend, quiz } = window.PL;
+
+  /* ---------- toy passenger-CO2 model (all numbers illustrative) ---------- */
+  const EI = { car: 1.2, pub: 0.35, air: 1.8 }, SH = { car: 0.60, pub: 0.25, air: 0.15 }, CI0 = 70;
+  const mixEI = (m) => (SH.car - m) * EI.car + (SH.pub + m) * EI.pub + SH.air * EI.air;
+  function run(A0, d, m, e, f) {
+    const F0 = { A: A0, M: mixEI(0), E: 1, C: CI0 };
+    const F1 = { A: A0 * (1 - d), M: mixEI(m), E: 1 - e, C: CI0 * (1 - f) };
+    const co2 = (F) => F.A * F.M * F.E * F.C / 1000;
+    const c0 = co2(F0), c1 = co2(F1);
+    const L = Math.abs(c1 - c0) < 1e-9 ? c0 : (c1 - c0) / Math.log(c1 / c0);
+    const eff = { A: L * Math.log(F1.A / F0.A), M: L * Math.log(F1.M / F0.M), E: L * Math.log(F1.E / F0.E), C: L * Math.log(F1.C / F0.C) };
+    return { c0, c1, eff, ratio: { A: F1.A / F0.A, M: F1.M / F0.M, E: F1.E / F0.E, C: F1.C / F0.C } };
+  }
+  window.TM = { run };
+
+  const LEV = [["A", "Less travel", "--economy"], ["M", "Mode shift", "--land"], ["E", "Efficiency", "--water"], ["C", "Cleaner fuel", "--energy"]];
+  const PRE = { iam: { d: 3, m: 3, e: 15, f: 35 }, tr: { d: 0, m: 10, e: 35, f: 15 }, none: { d: 0, m: 0, e: 0, f: 0 } };
+  const st = { base: 100 };
+  const R = { d: document.getElementById("r-d"), m: document.getElementById("r-m"), e: document.getElementById("r-e"), f: document.getElementById("r-f") };
+  function seg(id, labels, onPick, isOn) {
+    const el = document.getElementById(id);
+    el.innerHTML = labels.map(([t, v]) => `<button class="btn quiet" type="button" aria-pressed="${isOn(v)}" data-v="${v}">${t}</button>`).join("");
+    el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; onPick(b.dataset.v); el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", isOn(x.dataset.v))); draw(); });
+    return el;
+  }
+  let preset = "iam";
+  const preEl = seg("x-pre", [["IAM style (like GCAM, MESSAGE)", "iam"], ["Transport-model style (like MoMo, Roadmap)", "tr"], ["Baseline (no policy)", "none"]], (v) => { preset = v; const p = PRE[v]; Object.keys(p).forEach((k) => (R[k].value = p[k])); }, (v) => v === preset);
+  seg("x-base", [["Low: 78 trillion pkm", "78"], ["Middle: 100", "100"], ["High: 136", "136"]], (v) => { st.base = +v; }, (v) => +v === st.base);
+  Object.values(R).forEach((r) => r.addEventListener("input", () => { preset = ""; preEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); draw(); }));
+  legend(document.getElementById("x-leg"), LEV.map(([, n, c]) => [n, c]).concat([["Baseline / remaining CO₂", "--climate"]]));
+
+  function draw() {
+    const v = { d: +R.d.value / 100, m: +R.m.value / 100, e: +R.e.value / 100, f: +R.f.value / 100 };
+    document.getElementById("o-d").textContent = R.d.value + "%";
+    document.getElementById("o-m").textContent = R.m.value + " points";
+    document.getElementById("o-e").textContent = R.e.value + "%";
+    document.getElementById("o-f").textContent = R.f.value + "%";
+    const r = run(st.base, v.d, v.m, v.e, v.f);
+    /* waterfall */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.8 : 0.42);
+    const box = { x0: 48, y0: 14, x1: w - 10, y1: h - 44 }, YMAX = 11;
+    const { Y } = axes(ctx, box, [0, 6], [0, YMAX], { xticks: [], yticks: [0, 2, 4, 6, 8, 10], yfmt: (q) => q + "", ylab: "Gt CO₂ (toy)" });
+    const cols = [["Baseline", null, "--climate"]].concat(LEV.map(([k, n, c]) => [n, k, c])).concat([["Left", null, "--climate"]]);
+    const n = cols.length, slot = (box.x1 - box.x0) / n, bw = slot * 0.62;
+    let top = r.c0;
+    ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.font = (narrow ? "10.5px " : "12px ") + cv("--body");
+    cols.forEach(([lab, k, c], i) => {
+      const x = box.x0 + slot * i + (slot - bw) / 2;
+      let y0, y1, val;
+      if (i === 0) { y0 = 0; y1 = r.c0; val = r.c0; }
+      else if (i === n - 1) { y0 = 0; y1 = r.c1; val = r.c1; }
+      else { val = r.eff[k]; y1 = top; y0 = top + val; top = y0; }
+      ctx.fillStyle = cv(c); ctx.globalAlpha = (i === 0) ? 0.45 : 1;
+      ctx.fillRect(x, Y(Math.max(y0, y1)), bw, Math.max(1, Y(Math.min(y0, y1)) - Y(Math.max(y0, y1))));
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = cv("--ink");
+      const lbl = (i === 0 || i === n - 1) ? val.toFixed(2) : (val < -0.005 ? "−" + Math.abs(val).toFixed(2) : "0");
+      ctx.textBaseline = "bottom"; ctx.fillText(lbl, x + bw / 2, Y(Math.max(y0, y1)) - 3);
+      ctx.textBaseline = "top"; ctx.fillStyle = cv("--muted");
+      const words = narrow ? lab.split(" ") : [lab];
+      words.forEach((wd, j) => ctx.fillText(wd, x + bw / 2, box.y1 + 6 + j * 13));
+      if (i > 0 && i < n - 1) { ctx.strokeStyle = cv("--line"); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x - (slot - bw), Y(y1)); ctx.lineTo(x, Y(y1)); ctx.stroke(); ctx.setLineDash([]); }
+    });
+    /* stats */
+    const cut = r.c0 - r.c1, pct = 100 * cut / r.c0;
+    document.getElementById("s-base").textContent = r.c0.toFixed(2);
+    document.getElementById("s-pol").textContent = r.c1.toFixed(2);
+    document.getElementById("s-cut").textContent = cut > 0.001 ? "−" + pct.toFixed(0) + "%" : "none";
+    const sh = {}; LEV.forEach(([k]) => (sh[k] = cut > 0.001 ? -r.eff[k] / cut : 0));
+    let style = "no cut yet";
+    if (cut > 0.001) {
+      const biggest = LEV.map(([k]) => k).sort((a, b) => sh[b] - sh[a])[0];
+      if (biggest === "C") style = "IAM-like (fuel first)";
+      else if (sh.E + sh.M > sh.C) style = "transport-model-like";
+      else style = "mixed";
+    }
+    document.getElementById("s-style").textContent = style;
+    document.getElementById("x-share").innerHTML = LEV.map(([k, nm, c]) => `<i title="${nm}: ${(100 * sh[k]).toFixed(0)}%" style="width:${(100 * sh[k]).toFixed(2)}%;background:${cv(c)}"></i>`).join("");
+    /* readout */
+    let t;
+    if (cut <= 0.001) t = `Baseline: ${st.base} trillion pkm in 2050 gives ${r.c0.toFixed(2)} Gt of toy CO₂. Pull a lever or pick a preset.`;
+    else {
+      const parts = LEV.map(([k, nm]) => `${nm.toLowerCase()} ${(100 * sh[k]).toFixed(0)}%`).join(", ");
+      t = `Cut of ${cut.toFixed(2)} Gt (${pct.toFixed(0)}%). Shares of the cut: ${parts}. The four pieces add up exactly (LMDI). `;
+      t += preset === "iam" ? "This is the IAM pattern: cleaner fuel does most of the work. Now press the transport-model preset: a similar total cut, a different route."
+        : preset === "tr" ? "This is the transport-only pattern: efficiency first, then mode shift. Same goal, different toolbox."
+        : "Now switch the starting data: the percent cut stays the same, but the tonnes change, which is one reason models disagree.";
+    }
+    document.getElementById("x-read").textContent = t;
+    setKaya(r.ratio);
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const KX = 10, KW = 780, kg = document.getElementById("d-kaya");
+  const KL = [["A", "travel", "--economy"], ["M", "mode mix", "--land"], ["E", "energy per pkm", "--water"], ["C", "CO₂ per MJ", "--energy"]];
+  const cellW = (KW - 30) / 4;
+  kg.innerHTML = KL.map(([k, nm, c], i) => {
+    const x = KX + i * (cellW + 10);
+    return `<g class="tm-k" data-k="${k}"><rect x="${x}" y="464" width="${cellW}" height="26" rx="5" fill="var(--paper-2)" stroke="var(--line)"/><rect id="kb-${k}" x="${x}" y="464" width="${cellW}" height="26" rx="5" fill="${cv(c)}" opacity=".55" style="transition:width .4s"/><text x="${x + 8}" y="482" font-size="11.5" fill="var(--ink)" font-weight="600" id="kt-${k}">${nm}</text></g>`;
+  }).join("");
+  function setKaya(ratio) {
+    KL.forEach(([k, nm]) => {
+      const rr = Math.max(0.02, Math.min(1, ratio[k]));
+      document.getElementById("kb-" + k).setAttribute("width", (cellW * rr).toFixed(1));
+      document.getElementById("kt-" + k).textContent = `${nm}: ${(100 * ratio[k]).toFixed(0)}%`;
+    });
+  }
+  const KSTEP = { 1: "A", 2: "M", 3: "E", 4: "C", 5: "C" };
+  const TXT = [
+    "1 · Drivers. GDP and population are set from outside, by region. All four models start here. Richer, larger populations travel more and ship more goods.",
+    "2 · Travel demand. In GCAM, passenger-km and tonne-km grow with income and fall a little when travel gets dearer. The cost of travel includes money and time, and time is valued at the wage. This sets the first factor: travel.",
+    "3 · Mode choice. A nested logit splits travel among cars, buses, rail, planes and two-wheelers using cost per pkm plus time cost. Fast modes win as incomes rise. This sets the second factor: mode mix.",
+    "4 · Technology. Inside each mode, a second logit splits travel among combustion, hybrid, battery, fuel-cell and gas vehicles. Efficiency gains per technology are inputs; the average energy per pkm comes out of the choices. Third factor: energy per pkm.",
+    "5 · Fuels. Vehicles use liquids (from oil or biomass), electricity, hydrogen or gas. Their prices come from GCAM's whole energy system, so a cheap clean power sector makes battery cars more attractive. Fourth factor: CO₂ per MJ.",
+    "6 · CO₂. For this comparison, all models count tailpipe (tank-to-wheel) CO₂, and biofuel carbon is left out so the numbers line up.",
+    "7 · Carbon price. For the 2 °C case, GCAM applies a carbon price that rises 5% a year. It raises the cost of carbon-rich fuels, which feeds back up the chain: cleaner fuels and vehicles become cheaper to choose.",
+    "8 · The other three. MESSAGE also models the whole energy system but optimises all years at once. MoMo and Roadmap model transport only; ownership, mode shares and efficiency come from data and expert judgement, not a price feedback. That is why their 2 °C routes lean on efficiency and mode shift."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function hiK(k) { kg.querySelectorAll(".tm-k rect:first-child").forEach((rc) => { const on = rc.parentElement.dataset.k === k; rc.setAttribute("stroke", on ? cv("--ink") : cv("--line")); rc.setAttribute("stroke-width", on ? 3 : 1); }); }
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((x) => x.classList.toggle("on", +x.dataset.i === i)); read.textContent = TXT[i]; hiK(KSTEP[i] || ""); }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3800);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((x) => x.classList.remove("on")); hiK(""); read.textContent = "The whole picture: income and population → travel demand (money + time cost) → mode logit → technology logit → fuels priced by the whole energy system → tailpipe CO₂, with a rising carbon price feeding back. Transport-only models replace the price feedback with data and expert judgement."; });
+  steps.forEach((x) => { x.style.cursor = "pointer"; x.addEventListener("click", () => { stop(); show(+x.dataset.i); }); });
+
+  /* moving glyphs in the side box: four model dots travelling along their preferred route */
+  const gg = document.getElementById("d-glyphs");
+  const MODELS = [["GCAM", "--energy", 0.0], ["MESSAGE", "--energy", 0.5], ["MoMo", "--water", 0.25], ["Roadmap", "--water", 0.75]];
+  gg.innerHTML = `<line x1="460" y1="410" x2="770" y2="410" stroke="var(--line)" stroke-dasharray="3 4"/>` + MODELS.map(([n, c], i) => `<g id="mg${i}"><circle r="6" cy="410" fill="${cv(c)}"/><text y="${i % 2 ? 426 : 400}" font-size="10" text-anchor="middle" fill="var(--ink-soft)">${n}</text></g>`).join("");
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tt = 0, last = null;
+  function place() { MODELS.forEach((m, i) => { const u = (m[2] + tt * 0.06) % 1, x = 465 + u * 300; const g = document.getElementById("mg" + i); g.querySelector("circle").setAttribute("cx", x.toFixed(1)); g.querySelector("text").setAttribute("x", x.toFixed(1)); }); }
+  function tick(ts) { const dt = last === null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts; tt += dt; place(); requestAnimationFrame(tick); }
+  if (!still) requestAnimationFrame(tick); else place();
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  Object.keys(PRE.iam).forEach((k) => (R[k].value = PRE.iam[k]));
+  draw();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>
