@@ -11,6 +11,7 @@ from challenges import CH
 from models import MODELS
 from family import FAMILY, WIDER
 from concepts import GROUPS as CGROUPS
+from loops import MODELS as CLOOPS
 ICONS = json.load(open(os.path.join(ROOT, "content", "icons.json")))
 SYSICON = dict(economy="people", energy="bolt", land="leaf", water="drop", climate="thermo", policy="scale", neutral="market", data="chart")
 LEAFKW = [("price", "coin"), ("cost", "coin"), ("$", "coin"), ("co2", "cloud"), ("emission", "cloud"), ("warm", "thermo"), ("°c", "thermo"), ("land", "leaf"), ("forest", "tree"),
@@ -67,7 +68,7 @@ def slug_of(mid):
 SYS = ["economy", "energy", "land", "water", "climate", "policy"]
 SYSNAME = dict(economy="Economy and people", energy="Energy", land="Land and food", water="Water", climate="Emissions and climate", policy="Policy")
 SITE = "GCAM in three goes"
-VER = "20261129a"  # cache-busting tag for CSS/JS
+VER = "20261204a"  # cache-busting tag for CSS/JS
 esc = lambda s: html.escape(str(s), quote=True)
 
 # ------------------------------------------------------------------ the three goes
@@ -151,7 +152,7 @@ def head(title, desc, depth=0, extra=""):
 
 def topbar(depth, current, bodyattr=""):
     up = "../" * depth
-    items = [("go1.html", "Foundations"), ("go2.html", "Build and Implement"), ("go3.html", "Research Frontier"), ("models.html", "Model atlas"), ("gcam-family.html", "GCAM family"), ("concepts.html", "Concepts"), ("spiral.html", "Concept spiral"), ("questions.html", "Questions"), ("papers/index.html", "Paper studies"), ("toolkit.html", "Toolkit"), ("glossary.html", "Glossary")]
+    items = [("go1.html", "Foundations"), ("go2.html", "Build and Implement"), ("go3.html", "Research Frontier"), ("models.html", "Model atlas"), ("gcam-family.html", "GCAM family"), ("concepts.html", "Concepts"), ("causal-loops.html", "Causal loops"), ("spiral.html", "Concept spiral"), ("questions.html", "Questions"), ("papers/index.html", "Paper studies"), ("toolkit.html", "Toolkit"), ("glossary.html", "Glossary")]
     nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in items)
     dots = "".join(f'<i class="c-{s}"></i>' for s in SYS)
     return f"""<body{bodyattr}>
@@ -541,7 +542,7 @@ def build():
 <div><h3>Start where you are</h3><p>Each go opens with a three-question check. If you already know the answers, skip ahead. Each go closes with an exit check: tick off what you can do before moving on.</p></div>
 <div><h3>Each go works differently</h3><p>Go 1 is pictures and predict-then-check explorers. Go 2 is connection maps and small models you build. Go 3 is a research brief for each step of a real study, with GCAM files and code.</p></div>
 <div><h3>Real model, honest toys</h3><p>GCAM facts follow the v8.2 documentation and the gcam-core v9.1 source. Explorers and toy models are small teaching versions; their numbers are illustrative and say so.</p></div></div>
-<p style="margin-top:18px"><a href="models.html">Model atlas: seven IAMs with animations, simulators and mind maps</a> · <a href="gcam-family.html">GCAM family: eight component models as animated decks</a> · <a href="concepts.html">Concept atlas: {sum(len(g["items"]) for g in CGROUPS)} GCAM ideas with equations, worked examples and calculators</a> · <a href="spiral.html">Concept spiral: {len(THREADS)} ideas traced through all three goes</a> · <a href="mindmap-go1.html">Go 1 mind map</a> · <a href="mindmap-go2.html">Go 2 mind map</a> · <a href="mindmap-go3.html">Go 3 mind map</a> · <a href="toolkit.html">Toolkit: {ncode} code examples, handbooks and slides</a> · <a href="glossary.html">Glossary: {len(terms)} terms</a></p>
+<p style="margin-top:18px"><a href="models.html">Model atlas: seven IAMs with animations, simulators and mind maps</a> · <a href="gcam-family.html">GCAM family: eight component models as animated decks</a> · <a href="concepts.html">Concept atlas: {sum(len(g["items"]) for g in CGROUPS)} GCAM ideas with equations, worked examples and calculators</a> · <a href="causal-loops.html">Causal loop atlas: {sum(len(m["loops"]) for m in CLOOPS)} feedback loops in GCAM and its family, one diagram per model</a> · <a href="spiral.html">Concept spiral: {len(THREADS)} ideas traced through all three goes</a> · <a href="mindmap-go1.html">Go 1 mind map</a> · <a href="mindmap-go2.html">Go 2 mind map</a> · <a href="mindmap-go3.html">Go 3 mind map</a> · <a href="toolkit.html">Toolkit: {ncode} code examples, handbooks and slides</a> · <a href="glossary.html">Glossary: {len(terms)} terms</a></p>
 </div></section>
 </main>
 """ + foot(0)
@@ -671,6 +672,8 @@ def build():
     open(os.path.join(ROOT, "gcam-family.html"), "w").write(family_page())
     open(os.path.join(ROOT, "concepts.html"), "w").write(concepts_page())
     open(os.path.join(ROOT, "study-guide", "GCAM-Concept-Atlas.md"), "w").write(concepts_markdown())
+    open(os.path.join(ROOT, "causal-loops.html"), "w").write(loops_page())
+    open(os.path.join(ROOT, "study-guide", "GCAM-Causal-Loops.md"), "w").write(loops_markdown())
     print(f"built {len(mods)} modules, {ncode} code blocks ({nrun} runnable), {len(terms)} terms")
 
 
@@ -810,6 +813,7 @@ def family_page():
 <header class="gohead go2"><p class="eyebrow"><span class="golevel">Go 2 · Build and Implement</span> Companion to modules 2.1 to 2.8</p><h1>The GCAM family</h1>
 <p class="summary">GCAM is a core plus a family of smaller models around it: a climate model inside it, a hydrology model before it, downscalers after it, and a data system that builds its inputs. Each deck below teaches one member in seven stops, with a step animation and a 3D view you can orbit.</p></header>
 <section><h2>The family at a glance</h2><div class="f3d f3d-wide" data-scene="family" role="img" aria-label="The GCAM family in 3D"><p class="muted f3d-fallback">The 3D view needs JavaScript and WebGL.</p></div>
+<p class="small">See also the <a href="causal-loops.html">causal loop atlas</a>: the feedback loops inside each member, one diagram per model.</p>
 <p class="small muted">Orbit the family: the core in the middle; models that run <b>before</b> it on the left, <b>inside</b> it in the ring, and <b>after</b> it on the right. Select a member to open its deck.</p>
 <div class="f-tabs" role="group" aria-label="Choose a model">{''.join(tabs)}</div></section>
 <section id="decks">{''.join(decks)}</section>
@@ -914,6 +918,70 @@ def concepts_markdown():
             if c["check"]:
                 q, opts, a, why = c["check"]
                 out += [f"**Check yourself.** {_plain(q)}", ""] + [f"{'abcd'[i]}) {_plain(o)}" for i, o in enumerate(opts)] + ["", f"*Answer: {'abcd'[a]}. {_plain(why)}*", ""]
+    return "\n".join(out) + "\n"
+
+
+# ------------------------------------------------------------------ causal loop atlas (Dec 2026)
+def loops_page():
+    nloops = sum(len(m["loops"]) for m in CLOOPS)
+    nR = sum(1 for m in CLOOPS for l in m["loops"] if l[0].startswith("R"))
+    jump = "".join(f'<a href="#cl-{m["key"]}"><i class="c-{m["sys"]}"></i>{esc(m["name"])}</a>' for m in CLOOPS)
+    secs = []
+    for m in CLOOPS:
+        parts = [f'<p class="prose">{m["intro"]}</p>',
+                 f'<figure class="cl-card"><div class="cl-fig" data-cl="{esc(json.dumps(m["dia"], ensure_ascii=False))}"><p class="muted">The diagram needs JavaScript. The loops are listed below.</p></div><figcaption>{esc(m["cap"])}</figcaption></figure>']
+        if m["loops"]:
+            parts.append('<ul class="cl-loops">' + "".join(
+                f'<li><span class="cl-sw {t[0]}">{t}</span><span><b>{ti}.</b> {tx}<span class="cl-ring">{esc(ring)}</span></span></li>' for t, ti, tx, ring in m["loops"]) + "</ul>")
+        if m["note"]: parts.append(f'<div class="callout"><p>{m["note"]}</p></div>')
+        if m["check"]:
+            q, opts, a, why = m["check"]
+            ob = "".join(f'<button class="opt" type="button">{o}</button>' for o in opts)
+            parts.append(f'<div class="quiz" data-module="loops-{m["key"]}"><div class="q" data-answer="{a}"><p><b>Check yourself.</b> {q}</p><div class="opts">{ob}</div><p class="fb" hidden><b class="verdict"></b>{why}</p></div><p class="quiz-result" hidden aria-live="polite"></p></div>')
+        if m["concepts"]: parts.append(f'<p class="small"><a href="concepts.html#{m["concepts"]}">The rules behind these arrows, in the concept atlas →</a></p>')
+        secs.append(f'<section class="cl-model" id="cl-{m["key"]}"><h2><span class="sys-chip"><i class="c-{m["sys"]}"></i>{esc(m["where"])}</span><br>{esc(m["name"])}</h2>{"".join(parts)}</section>')
+    page = head(f"Causal loop atlas · {SITE}", f"Causal loop diagrams of GCAM and its family of models: {nloops} feedback loops, one diagram per model, each loop explained in plain words.", 0) + topbar(0, "causal-loops.html")
+    page += f"""<main id="main" class="wrap">
+<header class="gohead go2"><p class="eyebrow"><span class="golevel">Reference</span> Companion to Go 2, the GCAM family decks and the concept atlas</p><h1>GCAM causal loop atlas</h1>
+<p class="summary">One causal loop diagram for the GCAM core and one for each companion model. Each picture shows what pushes on what, and where the model contains a feedback that either corrects itself or feeds itself: {nloops} loops in all, {nR} of them reinforcing.</p>
+<p class="small muted">The diagrams show structure, not numbers. Every arrow restates a rule from the <a href="concepts.html">concept atlas</a>, which follows the GCAM v9.1 documentation and each model's own code and documentation. <a href="study-guide/GCAM-Causal-Loops.md">Download the loops as Markdown</a>.</p>
+<nav class="cl-jump" aria-label="Models on this page">{jump}</nav></header>
+<section><h2>How to read these diagrams</h2>
+<p class="prose">Follow an arrow from cause to effect. Then go round a closed ring of arrows and count the minus signs: an even count (or none) means the ring feeds itself, an odd count means it corrects itself.</p>
+<ul class="cl-key">
+<li><span class="cl-sw pos">+</span><span><b>Same direction.</b> When the cause goes up, the effect goes up. When it goes down, the effect goes down.</span></li>
+<li><span class="cl-sw neg">−</span><span><b>Opposite direction.</b> When the cause goes up, the effect goes down.</span></li>
+<li><span class="cl-sw R">R</span><span><b>Reinforcing loop.</b> A change comes back round as more of the same. Growth or collapse.</span></li>
+<li><span class="cl-sw">B</span><span><b>Balancing loop.</b> A change comes back round as a push the other way. Settles toward a level.</span></li>
+<li><span class="cl-sw box"></span><span><b>Dashed box.</b> An input from outside the model, or an output handed to another model.</span></li>
+<li><span class="cl-sw dash"></span><span><b>Dashed arrow.</b> A link that is optional, switched on by a setting, or passes through another model.</span></li>
+</ul></section>
+{"".join(secs)}
+</main>
+<script src="assets/js/loops.js?v={VER}"></script>
+""" + foot(0)
+    return page
+
+
+def loops_markdown():
+    out = ["# GCAM causal loops", "",
+           "The feedback loops in GCAM and its family of models (Hector, Xanthos, Tethys, Demeter, moirai, gcamdata, Ambrosia, STITCHES), one section per model.",
+           "Generated from `content/loops.py` by `build.py`; the diagrams are in `causal-loops.html` on the course site.",
+           "Notation: `A → B (+)` means B moves the same way as A; `(−)` means the opposite way. B = balancing loop, R = reinforcing loop.", ""]
+    for m in CLOOPS:
+        out += [f"## {m['name']}", "", f"*{m['where']}.* {_plain(m['intro'])}", ""]
+        for t, ti, tx, ring in m["loops"]:
+            out += [f"- **{t} {_plain(ti)}.** {_plain(tx)}", f"  `{ring}`"]
+        if m["loops"]: out.append("")
+        if m["note"]: out += [_plain(m["note"]), ""]
+        d = m["dia"]; lab = {k: v[2].replace("\n", " ") for k, v in d["n"].items()}
+        out.append("Links in the diagram:"); out.append("")
+        for e in d["e"]:
+            o = e[4] if len(e) > 4 else {}
+            sign = {"+": " (+)", "-": " (−)"}.get(e[2], "")
+            extra = (f" [{o['l']}]" if o.get("l") else "") + (" (dashed)" if o.get("d") else "")
+            out.append(f"- {lab[e[0]]} → {lab[e[1]]}{sign}{extra}")
+        out += ["", f"{m['cap']}", ""]
     return "\n".join(out) + "\n"
 
 
