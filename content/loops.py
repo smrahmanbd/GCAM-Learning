@@ -207,3 +207,100 @@ MODELS = [
    note="No feedback loops. It is a matching procedure, run once per scenario. A larger archive gives closer matches.",
    concepts="g-emulators"),
 ]
+
+
+# ------------------------------------------------------------------ presentations (decks/loops-<key>.html)
+# One slide deck per model. steps: (title, text, edges) where edges is a space-separated list of "from>to" arrows to
+# light up on the diagram; a title starting with "@" takes its title and text from the loop with that tag.
+# take: three takeaways for the last slide. check: used when the model has no check above.
+DECK = {
+ "family": dict(
+   steps=[("Before GCAM", "moirai and gcamdata build the inputs, Ambrosia supplies the food demand parameters, and Xanthos supplies runoff for every basin.", "mo>gd gd>gc am>gc xa>gc"),
+          ("Inside GCAM", "Hector runs every period. GCAM sends it emissions. Temperature comes back, but it steers GCAM only when the scenario sets a climate target.", "gc>he he>gc"),
+          ("After GCAM", "Tethys and Demeter take GCAM's regional totals for water and land and place them on a grid.", "gc>te gc>de"),
+          ("The outer ring", "GCAM's emissions set the warming path, the warming path sets gridded climate, climate sets runoff, and runoff returns to GCAM as water supply. A standard run walks this ring once.", "gc>he he>st st>xa xa>gc")],
+   take=["Only Hector runs inside GCAM. Everything else runs before or after it.",
+         "Downscalers (Tethys, Demeter) never change GCAM's totals.",
+         "The climate-to-water ring exists, but a standard run does not close it."],
+   check=("Which model runs inside GCAM every period?", ["Xanthos", "Hector", "Tethys", "Demeter"], 1, "Hector is called each period to turn emissions into concentrations, forcing and temperature.")),
+ "gcam": dict(
+   steps=[("The drivers", "Population and income come from outside the model. More people and higher incomes raise demand for energy services and for food.", "pop>ed pop>fd"),
+          ("@B1", "", "ed>ep ep>ed"), ("@B2", "", "ed>fp fp>dep dep>xc xc>ep ep>ed"), ("@B3", "", "fp>em em>cp cp>lc lc>fp"), ("@B4", "", "lc>bk bk>lc"),
+          ("@B5", "", "fd>cr cr>fd"), ("@B6", "", "cr>lp lp>cl cl>cs cs>cr"), ("@B7", "", "cl>wd wd>wp wp>lp lp>cl"),
+          ("@R1", "", "cp>bio bio>cr cr>lp lp>cl cl>fo fo>em em>cp"),
+          ("The cure: price land carbon", "When the carbon price also pays for carbon held on land, forest becomes worth keeping. That adds a balancing loop: more emissions, higher carbon price, more forest, fewer emissions.", "em>cp cp>fo fo>em")],
+   take=["Nearly every loop in GCAM is a balancing loop that runs through a price.",
+         "Energy, land and water are joined by two things: emissions and the carbon price.",
+         "Bioenergy without a land policy is the one loop that feeds itself."]),
+ "hector": dict(
+   steps=[("What GCAM sends", "CO<sub>2</sub> adds to the atmosphere. Other greenhouse gases add forcing directly. Sulphur aerosols cool.", "emis>co2 ghg>rf aer>rf"),
+          ("The main chain", "More CO<sub>2</sub> means more radiative forcing, and more forcing means a warmer surface.", "co2>rf rf>T"),
+          ("@B1", "", "co2>ou ou>co2"), ("@B2", "", "co2>npp npp>co2"), ("@B5", "", "npp>lcb lcb>rh rh>lcb"),
+          ("@B3", "", "T>oh oh>T"), ("@B4", "", "T>sp sp>T"),
+          ("@R1", "", "T>rh rh>co2 co2>rf rf>T"), ("@R2", "", "T>ou ou>co2 co2>rf rf>T")],
+   take=["Two sinks, ocean and plants, slow the rise of CO<sub>2</sub>.",
+         "Ocean heat uptake delays warming. Heat lost to space limits it.",
+         "Warming weakens both sinks, so the reinforcing loops grow with temperature."]),
+ "xanthos": dict(
+   steps=[("Climate in", "Rain fills the soil. Temperature sets potential evapotranspiration, the most the air could take back.", "pr>so tm>pet pet>et"),
+          ("@B1", "", "so>et et>so"),
+          ("The soil spills", "Water the soil cannot hold becomes surplus. Part runs off directly and part recharges groundwater.", "so>su su>dr su>gw"),
+          ("@B2", "", "gw>bf bf>gw"),
+          ("Runoff reaches the river", "Direct runoff and baseflow add up to total runoff, which enters the river channel.", "dr>ro bf>ro ro>ch"),
+          ("@B3", "", "ch>fl fl>ch"),
+          ("What GCAM reads", "Streamflow totals per basin become accessible water for GCAM. The same flow gives hydropower potential.", "fl>ac fl>hy")],
+   take=["Three stores in a row: soil, groundwater, river channel.",
+         "Each store drains faster the fuller it is, so every loop is balancing.",
+         "GCAM reads annual basin totals, so routing changes timing but not the total."]),
+ "tethys": dict(
+   steps=[("Split by place", "Each grid cell gets the share of the regional withdrawal that matches its share of a proxy: people, irrigated area or livestock.", "g>ca px>ca"),
+          ("Split by month", "Annual demand per cell is spread over twelve months using temperature, heating and cooling days, and the crop irrigation calendar.", "ca>mo cli>mo ir>mo"),
+          ("Compare with supply", "Monthly demand divided by Xanthos runoff shows where and when water is scarce.", "mo>sc xr>sc")],
+   take=["Tethys shares out a fixed total. It never changes how much GCAM withdraws.",
+         "The proxy decides the map, so a poor proxy puts water in the wrong cells.",
+         "There is no feedback: every arrow points forward."],
+   check=("Tethys assigns twice as much water to one grid cell. What happens to GCAM's regional total?", ["It doubles", "It stays the same", "It halves", "GCAM runs again"], 1, "Tethys only shares out the regional total. Other cells get less, and the total is unchanged.")),
+ "demeter": dict(
+   steps=[("The target", "GCAM says how much each land class grows or shrinks in each land subregion. That amount is what Demeter has to place.", "gl>tg"),
+          ("@B1", "", "tg>it it>ar tg>ex ex>ar ar>tg"), ("@B2", "", "ar>av av>ex ex>ar"), ("@R1", "", "ar>kd kd>ex ex>ar")],
+   take=["Demeter decides where land changes, never how much.",
+         "Intensification comes first, then expansion into new cells.",
+         "Kernel density makes new land appear next to existing land of the same class."]),
+ "moirai": dict(
+   steps=[("Define the land units", "Country borders are crossed with river basin borders to make geographic land units. Gridded maps are then added up inside each unit.", "bd>glu glu>tot sat>tot"),
+          ("Four tables", "For every land unit and land type moirai reports area, harvested area and production, land rent, and carbon density.", "tot>area tot>prod tot>rent tot>carb"),
+          ("Into GCAM's calibration", "Area, production and rent fix the base year. GCAM's land calibration solves for yields and profit scalers that reproduce it.", "area>cal prod>cal rent>cal"),
+          ("Into GCAM's emissions", "A higher carbon density means more CO<sub>2</sub> released for every hectare converted.", "carb>luc")],
+   take=["moirai is a one-way pipeline from maps to land tables.",
+         "Its areas and rents define the base year GCAM must reproduce.",
+         "Its carbon density choice changes land-use emissions noticeably."],
+   check=("GCAM is given a higher carbon density for forest. What changes?", ["Base-year forest area", "Emissions per hectare of forest cleared", "Crop yields", "Nothing"], 1, "Land-use change emissions are area times the change in carbon density, so a denser forest releases more when cleared.")),
+ "gcamdata": dict(
+   steps=[("The assembly line", "Raw statistics are cleaned to GCAM's regions (level 1), shaped into model structures (level 2), and written as XML files.", "raw>l1 l1>l2 l2>xml"),
+          ("The run", "GCAM loads the XML files, runs, and writes its results to a database.", "xml>run run>out"),
+          ("@B1", "", "out>mis mis>edt edt>xml xml>run run>out")],
+   take=["The software is a one-way assembly line with no feedback.",
+         "The loop is the modeller: compare, edit, rebuild, rerun.",
+         "Change the data or add an add-on XML. A hand-edited generated XML is lost at the next build."],
+   check=("You edit a generated XML file by hand, then run gcamdata again. What happens to your edit?", ["It is kept", "It is overwritten", "GCAM refuses to run", "It becomes an add-on file"], 1, "gcamdata rewrites its XML files every time it runs. Put changes in the data or in an add-on XML.")),
+ "ambrosia": dict(
+   steps=[("Income", "As income rises, staple demand rises, peaks and then falls. Non-staple demand keeps rising, more and more slowly.", "inc>st inc>ns"),
+          ("@B1", "", "st>tot tot>pS pS>st"), ("@B2", "", "ns>tot tot>pN pN>ns"),
+          ("The budget share", "Higher income lowers the share of the budget spent on food. Higher food prices raise it. The larger the share, the more a price rise cuts demand.", "inc>bs pS>bs bs>st")],
+   take=["The demand equations have no loop. GCAM's markets close the loops.",
+         "Staples peak with income. Non-staples keep growing.",
+         "Price rises hit hardest where food takes a large share of the budget."],
+   check=("As income per person keeps rising, what happens to staple demand per person?", ["It rises forever", "It rises, peaks, then declines", "It stays constant", "It falls from the start"], 1, "The staple income elasticity falls with income and turns negative past a peak.")),
+ "stitches": dict(
+   steps=[("Describe the target", "The temperature path from Hector is cut into windows. Each window is described by two numbers: how warm it is and how fast it is warming.", "ht>tw"),
+          ("Measure the distance", "Every window in the archive of Earth system model runs is compared with the target window. A bigger archive gives smaller distances.", "tw>di arc>di"),
+          ("Choose and stitch", "The nearest window is chosen. Its monthly gridded fields become those years of the new scenario.", "di>ch ch>out")],
+   take=["STITCHES reuses pieces of existing Earth system model runs.",
+         "Windows are matched on two things: level of warming and rate of warming.",
+         "It can only reproduce climates that exist somewhere in its archive."],
+   check=("What can STITCHES not produce?", ["Monthly gridded fields", "A climate that appears nowhere in its archive", "Fields for a Hector temperature path", "Temperature data"], 1, "It stitches together archived windows, so it cannot invent a climate no archived run contains.")),
+}
+for _m in MODELS:
+    _d = DECK[_m["key"]]
+    _m["steps"], _m["take"] = _d["steps"], _d["take"]
+    if not _m["check"]: _m["check"] = _d.get("check")

@@ -68,7 +68,7 @@ def slug_of(mid):
 SYS = ["economy", "energy", "land", "water", "climate", "policy"]
 SYSNAME = dict(economy="Economy and people", energy="Energy", land="Land and food", water="Water", climate="Emissions and climate", policy="Policy")
 SITE = "GCAM in three goes"
-VER = "20261204a"  # cache-busting tag for CSS/JS
+VER = "20261204b"  # cache-busting tag for CSS/JS
 esc = lambda s: html.escape(str(s), quote=True)
 
 # ------------------------------------------------------------------ the three goes
@@ -674,6 +674,9 @@ def build():
     open(os.path.join(ROOT, "study-guide", "GCAM-Concept-Atlas.md"), "w").write(concepts_markdown())
     open(os.path.join(ROOT, "causal-loops.html"), "w").write(loops_page())
     open(os.path.join(ROOT, "study-guide", "GCAM-Causal-Loops.md"), "w").write(loops_markdown())
+    os.makedirs(os.path.join(ROOT, "decks"), exist_ok=True)
+    for m in CLOOPS:
+        open(os.path.join(ROOT, "decks", f"loops-{m['key']}.html"), "w").write(loop_deck_page(m))
     print(f"built {len(mods)} modules, {ncode} code blocks ({nrun} runnable), {len(terms)} terms")
 
 
@@ -929,6 +932,7 @@ def loops_page():
     secs = []
     for m in CLOOPS:
         parts = [f'<p class="prose">{m["intro"]}</p>',
+                 f'<p class="cl-present"><a class="btn quiet" href="decks/loops-{m["key"]}.html">Present {esc(m["name"])} as slides</a><span class="small muted">{deck_len(m)} slides, one loop or stage at a time</span></p>',
                  f'<figure class="cl-card"><div class="cl-fig" data-cl="{esc(json.dumps(m["dia"], ensure_ascii=False))}"><p class="muted">The diagram needs JavaScript. The loops are listed below.</p></div><figcaption>{esc(m["cap"])}</figcaption></figure>']
         if m["loops"]:
             parts.append('<ul class="cl-loops">' + "".join(
@@ -944,7 +948,7 @@ def loops_page():
     page += f"""<main id="main" class="wrap">
 <header class="gohead go2"><p class="eyebrow"><span class="golevel">Reference</span> Companion to Go 2, the GCAM family decks and the concept atlas</p><h1>GCAM causal loop atlas</h1>
 <p class="summary">One causal loop diagram for the GCAM core and one for each companion model. Each picture shows what pushes on what, and where the model contains a feedback that either corrects itself or feeds itself: {nloops} loops in all, {nR} of them reinforcing.</p>
-<p class="small muted">The diagrams show structure, not numbers. Every arrow restates a rule from the <a href="concepts.html">concept atlas</a>, which follows the GCAM v9.1 documentation and each model's own code and documentation. <a href="study-guide/GCAM-Causal-Loops.md">Download the loops as Markdown</a>.</p>
+<p class="small muted">The diagrams show structure, not numbers. Every arrow restates a rule from the <a href="concepts.html">concept atlas</a>, which follows the GCAM v9.1 documentation and each model's own code and documentation. <a href="study-guide/GCAM-Causal-Loops.md">Download the loops as Markdown</a>. Every model also has a slide presentation that lights up one loop at a time: use the Present button in its section.</p>
 <nav class="cl-jump" aria-label="Models on this page">{jump}</nav></header>
 <section><h2>How to read these diagrams</h2>
 <p class="prose">Follow an arrow from cause to effect. Then go round a closed ring of arrows and count the minus signs: an even count (or none) means the ring feeds itself, an odd count means it corrects itself.</p>
@@ -983,6 +987,45 @@ def loops_markdown():
             out.append(f"- {lab[e[0]]} → {lab[e[1]]}{sign}{extra}")
         out += ["", f"{m['cap']}", ""]
     return "\n".join(out) + "\n"
+
+
+def deck_len(m):
+    return 2 + len(m["steps"]) + 2
+
+
+def loop_deck_page(m):
+    """One presentation: title, the whole diagram, one slide per loop or stage (lit up on the diagram), a question, takeaways."""
+    lp = {t: (ti, tx, ring) for t, ti, tx, ring in m["loops"]}
+    sl = [f'<section class="ld-slide ld-title" data-kind="text" data-title="{esc(m["name"])}"><p class="eyebrow"><span class="sys-chip"><i class="c-{m["sys"]}"></i>{esc(m["where"])}</span></p><h1>{esc(m["name"])}</h1><p class="summary">{m["intro"]}</p><p class="small muted">Press → or Next to step through. F opens full screen.</p></section>',
+          f'<section class="ld-slide" data-kind="dia" data-hl="" data-title="The whole picture"><div class="ld-cap"><span class="cl-sw box"></span><div><h2>The whole picture</h2><p>{esc(m["cap"])}</p></div></div></section>']
+    for title, text, edges in m["steps"]:
+        if title.startswith("@"):
+            t = title[1:]; ti, tx, ring = lp[t]
+            kind = "Reinforcing loop" if t.startswith("R") else "Balancing loop"
+            sl.append(f'<section class="ld-slide" data-kind="dia" data-hl="{edges}" data-lp="{t}" data-title="{esc(_plain(ti))}"><div class="ld-cap"><span class="cl-sw {t[0]}">{t}</span><div><h2>{ti} <span class="small muted">· {kind}</span></h2><p>{tx}</p><span class="cl-ring">{esc(ring)}</span></div></div></section>')
+        else:
+            sl.append(f'<section class="ld-slide" data-kind="dia" data-hl="{edges}" data-title="{esc(title)}"><div class="ld-cap"><span class="cl-sw dash"></span><div><h2>{esc(title)}</h2><p>{text}</p></div></div></section>')
+    q, opts, a, why = m["check"]
+    ob = "".join(f'<button class="opt" type="button">{o}</button>' for o in opts)
+    sl.append(f'<section class="ld-slide" data-kind="text" data-title="Check yourself"><div class="quiz" data-module="loopdeck-{m["key"]}"><div class="q" data-answer="{a}"><h2>Check yourself</h2><p>{q}</p><div class="opts">{ob}</div><p class="fb" hidden><b class="verdict"></b>{why}</p></div><p class="quiz-result" hidden aria-live="polite"></p></div></section>')
+    extra = (" " + m["note"]) if m["note"] else ""
+    sl.append(f'<section class="ld-slide" data-kind="text" data-title="Takeaways"><h2>Three things to remember</h2><ol class="ld-take">{"".join(f"<li>{t}</li>" for t in m["take"])}</ol><p class="small">{extra} <a href="../causal-loops.html#cl-{m["key"]}">Back to the atlas</a> · <a href="../concepts.html#{m["concepts"]}">The rules behind these arrows</a></p></section>')
+    others = "".join(f'<li><a href="loops-{o["key"]}.html"{" aria-current=page" if o["key"] == m["key"] else ""}><b>{esc(o["name"])}</b><span>{esc(o["where"])} · {deck_len(o)} slides</span></a></li>' for o in CLOOPS)
+    page = head(f"{m['name']} causal loops, presentation · {SITE}", f"Slide presentation of the causal loops in {m['name']}: {_plain(m['intro'])}", 1) + topbar(1, "causal-loops.html")
+    page += f"""<main id="main" class="wrap">
+<p class="small" style="margin-top:16px"><a href="../causal-loops.html#cl-{m["key"]}">← Causal loop atlas</a></p>
+<div class="ld" aria-roledescription="slide deck" aria-label="{esc(m["name"])} causal loops">
+<div class="ld-top"><b class="ld-name">{esc(m["name"])}</b><span class="small muted">Causal loops</span><span class="ld-count" aria-live="polite"></span></div>
+<div class="ld-stage"><div class="cl-fig" data-cl="{esc(json.dumps(m["dia"], ensure_ascii=False))}"><p class="muted">The diagram needs JavaScript.</p></div></div>
+{"".join(sl)}
+<div class="ld-bar"><button class="btn quiet ld-prev" type="button">← Back</button><button class="btn ld-next" type="button">Next →</button><div class="ld-dots"></div><button class="btn quiet ld-full" type="button">Full screen</button></div>
+</div>
+<p class="small muted">The diagram shows structure only: which variable pushes on which, and in which direction. It carries no numbers and is not GCAM output.</p>
+<section><h2>All presentations</h2><ul class="ld-list">{others}</ul></section>
+</main>
+<script src="../assets/js/loops.js?v={VER}"></script><script src="../assets/js/loopdeck.js?v={VER}"></script>
+""" + foot(1)
+    return page
 
 
 if __name__ == "__main__":

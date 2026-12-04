@@ -664,3 +664,31 @@ svg.chart .axis { stroke: var(--muted); }
 .cl-loops { list-style: none; padding: 0; margin: 0 0 1.2em; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 28px; }
 .cl-loops li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
 .cl-loops .cl-ring { display: block; margin-top: 4px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+/* ---- causal loop presentations (decks/loops-*.html, Dec 2026) */
+.cl-svg .cl-e, .cl-svg .cl-h, .cl-svg .cl-sg, .cl-svg .cl-node, .cl-svg .cl-lp, .cl-svg .cl-lab { transition: opacity .25s; }
+.cl-focus .cl-e, .cl-focus .cl-h, .cl-focus .cl-sg, .cl-focus .cl-node, .cl-focus .cl-lp, .cl-focus .cl-lab { opacity: .16; }
+.cl-focus .on { opacity: 1; } .cl-focus .cl-e.on { stroke-width: 3; } .cl-focus .cl-node.on rect { stroke-width: 2.2; }
+.cl-present { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 1.2em; }
+.ld { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 28px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); }
+.ld:fullscreen { border: 0; border-radius: 0; padding: 22px 34px; width: 100vw; height: 100vh; background: var(--card); overflow: auto; }
+.ld-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.ld-name { font-family: var(--display); font-size: 1.15rem; } .ld-count { margin-left: auto; font-family: var(--mono); font-size: .9rem; color: var(--muted); }
+.ld-stage .cl-fig { padding: 0; } .ld.js[data-kind="text"] .ld-stage { display: none; }
+.ld:fullscreen .ld-stage { flex: 1 1 0; min-height: 0; } .ld:fullscreen .ld-stage .cl-fig { height: 100%; overflow: hidden; } .ld:fullscreen .cl-svg { min-width: 0; height: 100%; }
+.ld-slide { padding: 12px 0 4px; border-top: 1px solid var(--line); }
+.ld.js .ld-slide { display: none; border-top: 0; } .ld.js .ld-slide.on { display: block; }
+.ld.js .ld-slide[data-kind="dia"] { min-height: 9.2em; }
+.ld.js .ld-slide[data-kind="text"].on { display: flex; flex-direction: column; justify-content: center; min-height: min(62vh, 520px); flex: 1 1 auto; }
+.ld-slide h2 { margin: 0 0 .3em; font-size: 1.5rem; } .ld-slide p { max-width: 78ch; margin: 0 0 .5em; font-size: 1.08rem; }
+.ld-cap { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; } .ld-cap .cl-sw { min-width: 40px; height: 40px; font-size: 1rem; }
+.ld-slide .cl-ring { display: block; font-family: var(--mono); font-size: .86rem; color: var(--muted); }
+.ld-title h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .1em 0 .25em; } .ld-title .summary { font-size: 1.3rem; color: var(--ink-soft); max-width: 60ch; }
+.ld-take { font-size: 1.3rem; max-width: 62ch; padding-left: 1.2em; } .ld-take li { margin: 0 0 .6em; }
+.ld:fullscreen .ld-slide p { font-size: 1.3rem; } .ld:fullscreen .ld-slide h2 { font-size: 1.9rem; } .ld:fullscreen .ld-take, .ld:fullscreen .ld-title .summary { font-size: 1.6rem; }
+.ld-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ld-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 auto; }
+.ld-dot { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; cursor: pointer; } .ld-dot.on { background: var(--ink); border-color: var(--ink); }
+.ld-dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ld-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; list-style: none; padding: 0; }
+.ld-list a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); text-decoration: none; }
+.ld-list a:hover { border-color: var(--link); } .ld-list a[aria-current] { border-color: var(--ink); background: var(--paper-2); } .ld-list span { display: block; font-size: .86rem; color: var(--muted); }
