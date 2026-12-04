@@ -458,5 +458,47 @@
     "a": "Multiply what is left: 0.96 × 0.80 × 0.60 = 0.46, so about 46% remains (a 54% cut), not 100 − (4 + 20 + 40) = 36%."
    }
   ]
+ },
+ {
+  "slug": "ira-ev-credits-usa",
+  "date": "2026-12-04",
+  "title": "Does a $7,500 electric car tax credit cut CO2 in every US state?",
+  "citation": "Wang, T. & Shittu, E. (2023). Simulating the Impact of the U.S. Inflation Reduction Act on State-Level CO2 Emissions: An Integrated Assessment Model Approach. Sustainability 15(24), 16562.",
+  "doi": "10.3390/su152416562",
+  "iam": "GCAM-USA (50 states + DC, 15 grid regions; version not stated)",
+  "topics": [
+   "electric vehicles",
+   "tax credit",
+   "subsidy",
+   "Inflation Reduction Act",
+   "clean electricity",
+   "PTC / ITC",
+   "grid carbon intensity",
+   "policy interaction",
+   "synergy",
+   "US states",
+   "logit",
+   "policy",
+   "policy effectiveness index"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "ira-ev-credits-usa/index.html"
+  ],
+  "takeaways": [
+   "A $7,500 cut in battery electric vehicle cost in GCAM-USA lowered state CO2 by only 2.52% on average (Maine best at 7.2%), and raised it in coal-heavy power exporters such as Montana (+1.63%), Wyoming and North Dakota.",
+   "Clean electricity credits (30% off the production or investment cost of wind, solar, geothermal and biomass power) cut CO2 in every state, 4.57% on average; the production tax credit did most of the work, while the investment credit alone gave only 0.6% by 2030.",
+   "Together the policies cut 8.26% on average, more than the 7.09% sum (California: 4.87% + 6.04% alone, 13.8% together): a cleaner grid makes each EV save more, so EV credits work best alongside clean power."
+  ],
+  "review": [
+   {
+    "q": "In Wang & Shittu (2023), why did the EV tax credit alone raise CO2 in Montana in GCAM-USA?",
+    "a": "Extra EV charging was met by fossil power in its grid region, and GCAM-USA gives every state in a grid region the same fuel mix; Montana makes much of that power for its neighbours, so its power plant CO2 rose more than its tailpipe CO2 fell."
+   },
+   {
+    "q": "An EV uses 0.2 kWh per passenger-km and a petrol car emits 0.17 kg CO2 per passenger-km. At what grid intensity do they break even, and what does a cleaner grid do to an EV credit?",
+    "a": "0.17 / 0.2 = 0.85 kg CO2 per kWh. On grids dirtier than that the EV adds CO2; cleaning the grid lowers the EV's emissions, so the same EV credit saves more CO2 (a synergy between EV and clean power policies)."
+   }
+  ]
  }
 ]

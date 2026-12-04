@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: US EV tax credits and clean power credits in GCAM-USA · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Wang &amp; Shittu (2023), Sustainability: GCAM-USA tests the Inflation Reduction Act's $7,500 EV tax credit and clean electricity credits, state by state, alone and together.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 240px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.ir-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+.ir-bars { display: grid; gap: 6px; margin-top: 10px; }
+.ir-bar { display: grid; grid-template-columns: minmax(110px, 11rem) 1fr 6rem; align-items: center; gap: 8px; font-size: .9rem; }
+.ir-track { position: relative; height: 22px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.ir-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; transition: width .3s; }
+.ir-track b.mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.ir-val { font-family: var(--mono, monospace); text-align: right; }
+.ir-dot { fill: var(--energy); stroke: var(--card); stroke-width: 1.5; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .ir-bar { grid-template-columns: 6.8rem 1fr 4.8rem; font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 13 · Transport · GCAM-USA · 50 states · EV tax credit and clean power credits</p>
+<h1>Does a $7,500 electric car tax credit cut CO₂ in every US state?</h1>
+<p>A hands-on companion to <b>Wang &amp; Shittu (2023)</b>. The authors put two parts of the US <b>Inflation Reduction Act</b> (IRA) into <b>GCAM-USA</b>: the <b>$7,500 tax credit</b> for electric vehicles, and the <b>tax credits for clean electricity</b> (wind, solar, geothermal, biomass). They ran each one alone, then both together, and looked at CO₂ in every state. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.3390/su152416562" target="_blank" rel="noopener">Sustainability 15(24), 16562 (2023)</a>, open access. Builds on: <a href="../ev-grid-usa/index.html">study 4</a> (EVs in GCAM-USA need more power from the grid) and <a href="../zev-subsidy-korea/index.html">study 9</a> (a subsidy is cut off the vehicle cost, then the logit responds). New today: <b>two policies at once</b>, and why their effects can be <b>more than the sum of the parts</b>.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors cut $7,500 from the cost of electric vehicles in GCAM-USA, and separately cut 30% from the cost of clean electricity, to copy two parts of the 2022 Inflation Reduction Act.</li>
+<li>The EV credit alone cut CO₂ only a little (2.5% on average across states), and in a few coal-heavy states such as Montana and Wyoming it even raised CO₂, because the extra electricity came from fossil power plants.</li>
+<li>The clean power credits cut more (4.6% on average), and both together cut 8.3%, more than the two added up, so EV credits work best when the grid is getting cleaner at the same time.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain how a <b>tax credit</b> enters GCAM: it lowers a technology's cost (an EV, or a wind farm), and the <b>logit</b> shifts shares toward it.</li>
+<li>…say when an electric car is <b>cleaner or dirtier</b> than a petrol car, using <b>kWh per km × grid CO₂ per kWh</b>.</li>
+<li>…explain why two policies together can give <b>more than the sum</b> of each alone (a <b>synergy</b>).</li>
+<li>…describe how GCAM-USA links <b>states</b> to <b>grid regions</b>, and why that can make one state's emissions rise when other states buy EVs.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model from PNNL/JGCRI. It splits the world into regions and finds the prices that balance supply and demand for energy, land and water.</span></div>
+<div><b>GCAM-USA</b><span>A GCAM version where the US energy system is split into the 50 states plus Washington DC. The rest of the world keeps its normal regions.</span></div>
+<div><b>Grid region</b><span>A group of states that share one electricity network. GCAM-USA has 15. In the model, every state in a grid region gets the same mix of power sources.</span></div>
+<div><b>Inflation Reduction Act (IRA)</b><span>A US law from 2022. It set aside about $391 billion for energy and climate, including money for EVs and clean power.</span></div>
+<div><b>Tax credit</b><span>Money taken off the tax you owe. For a buyer, it works like a price cut.</span></div>
+<div><b>EV tax credit</b><span>Up to $7,500 off when you buy a new electric vehicle. In the paper it is applied as a $7,500 cut in the cost of battery electric vehicles.</span></div>
+<div><b>BEV</b><span>Battery electric vehicle. It runs only on electricity stored in a battery.</span></div>
+<div><b>PTC (production tax credit)</b><span>A credit paid for each unit of clean electricity made. The paper models it as a 30% cut in the production cost of wind, solar, geothermal and biomass power.</span></div>
+<div><b>ITC (investment tax credit)</b><span>A credit on the cost of building a clean power plant. The paper models it as a 30% cut in investment cost, through GCAM's fixed charge rate.</span></div>
+<div><b>Fixed charge rate</b><span>The share of a plant's building cost that must be paid back each year (like a loan payment). Lower rate → cheaper power from that plant.</span></div>
+<div><b>Clean energy incentives</b><span>The paper's name for the PTC and ITC together.</span></div>
+<div><b>Combined policy</b><span>EV credit plus clean energy incentives, run at the same time.</span></div>
+<div><b>Reference (BAU)</b><span>Business as usual: no IRA credits. All results are compared with it.</span></div>
+<div><b>Grid CO₂ intensity</b><span>Kilograms of CO₂ for each kWh of electricity. Coal power is high (about 1 kg/kWh); wind and solar are near zero.</span></div>
+<div><b>Logit share</b><span>GCAM's rule for splitting a market by cost: cheaper options get bigger shares, but no option takes all of it.</span></div>
+<div><b>Synergy</b><span>When two things together do more than the two done one at a time and added up.</span></div>
+<div><b>Policy effectiveness index (ρ)</b><span>The paper's measure: % change in CO₂ divided by % change in cost. Higher means more CO₂ cut for the same cost cut.</span></div>
+<div><b>Deterministic</b><span>One run per scenario, with no ranges or randomness. The result has no error bars.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> how much CO₂ do the IRA's EV tax credit and clean electricity credits cut, alone and together, in each US state? And which gives more cut for the money?</p>
+<p class="lead"><b>Why it matters:</b> transport is now the largest source of US greenhouse gases. The IRA put about $36 billion into EV incentives. The authors say earlier model studies of the IRA left the EV credit out. States also differ a lot: some have clean grids, some burn coal. A credit that helps in one state may not help in another.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <b>study 9</b> (Korea), a subsidy was simply taken off the vehicle cost. The same thing happens here. In <b>study 4</b> (Sadavarte et al.), more EVs in GCAM-USA meant more power plant emissions, so total US CO₂ fell much less than car CO₂. Today's paper adds the next idea: <b>clean up the grid at the same time</b>, and the EVs start paying off much more.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the two policy chains, or click a box. Dashed arrows move in the direction the effect travels. The orange dot is extra electricity flowing from power plants to cars.</p>
+<div class="ir-eq" aria-label="Car CO2 per passenger km: petrol car equals fuel CO2 per km; electric car equals kWh per km times grid CO2 per kWh">CO₂ per km: <b>petrol car</b> = fuel burned × CO₂ per litre · <b>electric car</b> = kWh per km × <b>grid CO₂ per kWh</b></div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: the EV tax credit lowers the cost of battery electric vehicles; a technology logit raises the EV share; more EVs raise electricity demand. The clean energy credits lower the cost of wind, solar, geothermal and biomass power; a power logit shifts the electricity mix; the grid region's CO2 per kWh falls. State CO2 adds tailpipe, power plant and other emissions for 50 states and DC. Together, cleaner power makes each EV save more: a synergy.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="220" height="110" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="120" y="44" text-anchor="middle" font-weight="700">1 · EV tax credit</text><text x="120" y="66" text-anchor="middle" font-size="11">$7,500 off the cost of</text><text x="120" y="82" text-anchor="middle" font-size="11">battery electric vehicles</text><text x="120" y="98" text-anchor="middle" font-size="11">(cars, trucks, freight),</text><text x="120" y="114" text-anchor="middle" font-size="11">turned into cost per km</text></g>
+<g class="em-step" data-i="1"><rect x="290" y="20" width="220" height="110" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Car technology logit</text><g font-size="11"><rect x="305" y="56" width="190" height="18" rx="3" fill="var(--paper-2)"/><rect id="d-shI" x="305" y="56" width="150" height="18" rx="3" fill="var(--climate)"/><rect id="d-shB" x="455" y="56" width="40" height="18" fill="var(--land)"/><text x="400" y="92" text-anchor="middle">cheaper EVs → bigger EV share</text><text x="400" y="110" text-anchor="middle" id="d-shT">EV share of new cars: –</text></g></g>
+<g class="em-step" data-i="2"><rect x="570" y="20" width="220" height="110" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="680" y="44" text-anchor="middle" font-weight="700">3 · More electricity</text><text x="680" y="66" text-anchor="middle" font-size="11">fewer litres of petrol and diesel</text><text x="680" y="82" text-anchor="middle" font-size="11">more kWh for charging</text><text x="680" y="98" text-anchor="middle" font-size="11">(tailpipe CO₂ falls,</text><text x="680" y="114" text-anchor="middle" font-size="11">power plant CO₂ may rise)</text></g>
+<g class="em-step" data-i="3"><rect x="10" y="170" width="220" height="100" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="120" y="194" text-anchor="middle" font-weight="700">4 · Clean energy credits</text><text x="120" y="214" text-anchor="middle" font-size="11">PTC: −30% production cost</text><text x="120" y="230" text-anchor="middle" font-size="11">ITC: −30% investment cost</text><text x="120" y="246" text-anchor="middle" font-size="11">wind, solar, geothermal,</text><text x="120" y="262" text-anchor="middle" font-size="11">biomass power</text></g>
+<g class="em-step" data-i="4"><rect x="290" y="170" width="220" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="400" y="194" text-anchor="middle" font-weight="700">5 · Power technology logit</text><g font-size="11"><rect x="305" y="206" width="190" height="18" rx="3" fill="var(--paper-2)"/><rect id="d-gF" x="305" y="206" width="120" height="18" rx="3" fill="var(--climate)"/><rect id="d-gR" x="425" y="206" width="70" height="18" fill="var(--land)"/><text x="400" y="242" text-anchor="middle">fossil (dark) vs clean (green)</text><text x="400" y="260" text-anchor="middle" id="d-gT">clean share: –</text></g></g>
+<g class="em-step" data-i="5"><rect x="570" y="170" width="220" height="100" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="680" y="194" text-anchor="middle" font-weight="700">6 · Grid CO₂ per kWh</text><text x="680" y="214" text-anchor="middle" font-size="11">one fuel mix per grid region</text><text x="680" y="230" text-anchor="middle" font-size="11">(15 regions, same mix for</text><text x="680" y="246" text-anchor="middle" font-size="11">every state inside one)</text><text x="680" y="262" text-anchor="middle" font-size="11" id="d-gI">–</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="310" width="500" height="128" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="260" y="332" text-anchor="middle" font-weight="700">7 · State CO₂ = tailpipe + power plants + other sectors</text><g font-size="10" id="d-states"></g></g>
+<g class="em-step" data-i="7"><rect x="570" y="310" width="220" height="128" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="680" y="334" text-anchor="middle" font-weight="700">8 · Together: synergy</text><text x="680" y="356" text-anchor="middle" font-size="11">cleaner kWh → each EV saves more</text><text x="680" y="372" text-anchor="middle" font-size="11">more EVs → more kWh to clean</text><text x="680" y="394" text-anchor="middle" font-size="12" font-weight="700">EV + clean &lt; both at once</text><text x="680" y="414" text-anchor="middle" font-size="11">California: 4.87 + 6.04 = 10.9%</text><text x="680" y="430" text-anchor="middle" font-size="11">but together 13.8%</text></g>
+<path class="pl-flow" d="M230 75 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 75 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M230 220 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 220 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" id="d-wire" d="M505 185 C 540 170, 560 150, 600 134" stroke="var(--water)" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M680 270 V306" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M600 270 C 560 300, 540 330, 514 350" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<circle class="ir-dot" id="d-elec" r="5" cx="505" cy="185"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Studies 4 and 9 changed <b>one</b> thing. This paper changes <b>two</b> things that touch each other: the car market and the power market. Both credits are simply <b>cuts in a technology's cost</b>. The interesting part is what happens where the two chains meet: the electricity an EV uses is only as clean as the grid that makes it.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: one toy state, two credits</h2>
+<p class="lead">Pick a type of state, then move the sliders. The chart shows how much the state's CO₂ falls compared with no credits, for four cases: the EV credit alone, the clean power credit alone, the two results <b>added up</b>, and the two <b>run together</b>. If the last bar is taller than the third, you are seeing a synergy.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All costs, shares, emission rates and state sizes are made up for teaching. They are shaped to show the <b>pattern</b> in the paper (small EV-only cuts, a negative result in a coal-heavy power exporter, clean power doing more, and a combined cut larger than the sum). They are <b>not</b> GCAM-USA's inputs or results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls"><label>Type of state<span class="em-seg" id="x-state"></span></label></div>
+<div class="pl-ctrls">
+<label>EV tax credit: <output id="o-ev"></output><input type="range" id="r-ev" min="0" max="15" step="0.5" value="7.5"></label>
+<label>Clean power cost cut: <output id="o-cl"></output><input type="range" id="r-cl" min="0" max="50" step="1" value="30"></label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Bar chart of state CO2 cut in percent for four cases: EV credit alone, clean power credit alone, the two added up, and both together"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-ev">–</b><span>EV share of new cars (none → with credit)</span></div>
+<div class="pl-stat"><b id="s-re">–</b><span>clean share of power (none → with credit)</span></div>
+<div class="pl-stat"><b id="s-g">–</b><span>grid CO₂, kg per kWh (none → with credit)</span></div>
+<div class="pl-stat"><b id="s-syn">–</b><span>synergy: together minus sum</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">Per passenger-km: is the electric car cleaner here?</h3>
+<div class="ir-bars" id="x-km"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Car travel in the state: 40 billion passenger-km a year. A petrol car emits 0.17 kg CO₂ per passenger-km (fuel plus refining). An electric car uses 0.20 kWh per passenger-km (charging losses included).</li>
+<li>Car logit: petrol car cost 40, BEV cost 47 minus the credit (thousand $ over its life), share weight of BEV 0.6, exponent 6. EV share = 0.6·c<sub>B</sub><sup>−6</sup> ÷ (0.6·c<sub>B</sub><sup>−6</sup> + c<sub>I</sub><sup>−6</sup>). For simplicity the whole car fleet follows the new-car share.</li>
+<li>Power logit: fossil power 60 $/MWh; clean power 64 × (1 − cost cut). Exponent 2. The clean share weight depends on the state type (coal-heavy 0.35, average 0.6, clean 1.6).</li>
+<li>Grid CO₂ per kWh = (1 − clean share) × fossil CO₂ per kWh (coal-heavy 1.15, average 0.7, clean 0.5).</li>
+<li>Electricity made in the state = 20 TWh for homes and industry + charging for its own EVs. The coal-heavy exporter also makes half as much again for <b>neighbours' EVs</b> (it sells power to its grid region), so its EV power counts 1.5 times.</li>
+<li>State CO₂ (Mt) = car tailpipe + power plants + 14 Mt from other sectors (fixed).</li>
+<li>Synergy = (cut with both together) − (cut with EV alone + cut with clean alone).</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<div class="pl-cards">
+<div class="pl-card"><h4>The model</h4><p>GCAM-USA: 50 states plus DC, 15 grid regions, 5-year steps. Results are reported for 2030 and 2040. The paper does not say which GCAM version it used.</p></div>
+<div class="pl-card"><h4>The cases</h4><p><b>Reference</b> (no credits); <b>EV credit</b> ($7,500 off BEVs); <b>PTC</b> and <b>ITC</b> (each 30% off clean power); <b>combined</b> (all of them). Extra runs raised each lever by 15% to test cost-effectiveness.</p></div>
+<div class="pl-card"><h4>EV credit alone: small</h4><p>Across states, the EV credit cut CO₂ by 2.52% on average, with a wide spread (standard deviation 2.28 points). The abstract calls the national effect marginal.</p></div>
+<div class="pl-card"><h4>Best and worst states</h4><p>Maine gained most from the EV credit (−7.2%), then California, Idaho and Oregon. The Pacific region did best overall, New England second.</p></div>
+<div class="pl-card"><h4>Some states went up</h4><p>Montana's CO₂ <b>rose</b> by 1.63%, and Wyoming and North Dakota also rose. These states make more power than they use and send it into their grid region, where the mix is fossil-heavy.</p></div>
+<div class="pl-card"><h4>Clean power credits: bigger</h4><p>Clean energy incentives cut CO₂ in every state, 4.57% on average, with a narrower spread (1.37 points). Montana, Wyoming, West Virginia, Nebraska, North Dakota and Iowa gained more from these than from EV credits.</p></div>
+<div class="pl-card"><h4>PTC vs ITC</h4><p>The PTC did the heavy lifting: the authors report it alone could cut US CO₂ by 16% of the 2005 level. The ITC alone cut only 0.6% by 2030, and the effect faded by 2040.</p></div>
+<div class="pl-card"><h4>Together: more than the sum</h4><p>Combined policy: 8.26% average cut, against 2.52 + 4.57 = 7.09% if you add the two. California: 4.87% (EV) and 6.04% (clean) alone, but 13.8% together.</p></div>
+<div class="pl-card"><h4>Signs can flip</h4><p>Montana went from a CO₂ rise under the EV credit to an 8.38% cut under the combined policy. Its effectiveness index turned from negative to positive.</p></div>
+<div class="pl-card"><h4>Cut per % of cost</h4><p>Average policy effectiveness index: 7.26% (EV), 4.68% (clean), 26.21% (combined). California's EV index (0.21) was among the highest, and it doubled under the combined policy.</p></div>
+<div class="pl-card"><h4>Beyond the grid</h4><p>Cheaper clean power also cut a little CO₂ in homes (the residential sector), because cheaper clean electricity replaced some fossil fuel use.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The authors sum it up: the combined policy beats "the sum of individual policies". In our own words: an EV credit moves cars onto the grid, and a clean power credit makes that grid cleaner. Each one helps the other. The paper does not spell out the mechanism; the "each EV saves more on a cleaner grid" reasoning is our reading, and the explorer shows it.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>Montana sells a lot of its electricity to neighbouring states, mostly from coal and gas. What did the EV credit <b>alone</b> do to Montana's CO₂?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">Cut it by about 7%</button><button class="btn quiet" type="button">No change</button><button class="btn quiet" type="button">It went up a little</button></div>
+<p class="pl-check em-reveal" hidden><b>It went up, by 1.63%.</b> Fewer litres of petrol, but more kWh from fossil plants in Montana's grid region. In the explorer, pick "Coal-heavy exporter" and look at the first bar.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>In California, the EV credit alone cut CO₂ by 4.87% and the clean power credits alone by 6.04%. What did <b>both together</b> do?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">About 6% (the bigger one wins)</button><button class="btn quiet" type="button">About 10.9% (just add them)</button><button class="btn quiet" type="button">About 13.8% (more than the sum)</button></div>
+<p class="pl-check em-reveal" hidden><b>13.8%</b>, about 2.9 points more than the sum. The clean grid makes each EV save more CO₂, and the EVs add more electricity for the clean credits to clean.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Averaged over all states, which cut more CO₂: the EV credit or the clean power credits?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">The EV credit</button><button class="btn quiet" type="button">The clean power credits</button><button class="btn quiet" type="button">About the same</button></div>
+<p class="pl-check em-reveal" hidden><b>The clean power credits</b>: 4.57% against 2.52%. Power plants are a big slice of every state's CO₂, and cheaper clean power cuts that slice directly. EVs are only a slice of transport, and their benefit depends on the grid.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: when does an electric car pay off?</h2>
+<div class="pl-ex" data-answer="50" data-tol="0.04" data-show="50 kg saved per 1,000 passenger-km (before the clean credit, it was 10 kg extra)">
+<h3>How much CO₂ does switching to an EV save, after the grid gets cleaner?</h3>
+<p>Use these <b>illustrative</b> numbers:</p>
+<ul class="prose">
+<li>Petrol car: <b>0.17 kg CO₂</b> per passenger-km.</li>
+<li>Electric car: <b>0.20 kWh</b> per passenger-km.</li>
+<li>Grid today: <b>0.90 kg CO₂ per kWh</b> (mostly coal).</li>
+<li>After clean power credits: the grid falls to <b>0.60 kg CO₂ per kWh</b>.</li>
+</ul>
+<p>How many kg of CO₂ does switching from petrol to electric save per <b>1,000 passenger-km</b>, on the cleaner grid? (Type a negative number if the EV is worse.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="kg, e.g. 30" aria-label="CO2 saved in kg per 1000 passenger-km"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>EV CO₂ per passenger-km = kWh per km × kg per kWh. Saving = petrol CO₂ − EV CO₂. Multiply by 1,000 at the end.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · EV on today's grid</td><td>0.20 × 0.90</td><td>0.18 kg/pkm</td></tr>
+<tr><td>2 · Saving today</td><td>0.17 − 0.18</td><td>−0.01 (EV is worse)</td></tr>
+<tr><td>3 · EV on cleaner grid</td><td>0.20 × 0.60</td><td>0.12 kg/pkm</td></tr>
+<tr><td>4 · Saving on cleaner grid</td><td>0.17 − 0.12</td><td>0.05 kg/pkm</td></tr>
+<tr><td>5 · Per 1,000 pkm</td><td>0.05 × 1,000</td><td><b>50 kg</b></td></tr>
+<tr><td>Break-even grid</td><td>0.17 ÷ 0.20</td><td>0.85 kg/kWh</td></tr></table>
+<p>On the coal grid, each EV <b>adds</b> 10 kg per 1,000 km, so an EV credit alone raises CO₂ (like Montana). The clean credit flips the sign: now every EV saves 50 kg. That is the synergy in miniature: the clean credit makes the EV credit worth much more. Any grid cleaner than 0.85 kg/kWh makes the EV the better choice here.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"How did the paper put the $7,500 EV tax credit into GCAM-USA?","o":["As a fixed number of EVs per state","As a $7,500 cut in the cost of battery electric vehicles, turned into cost per km","As a carbon tax on petrol","As a change in grid emission factors"],"a":1,"e":"The credit lowers the BEV cost. The logit then gives EVs a bigger share, as with the Korean subsidy in study 9."},
+{"q":"Why did the EV credit alone raise CO2 in Montana?","o":["Montana has no roads","EVs were banned there","More EVs meant more power from fossil plants in its grid region, and Montana makes much of that power","Petrol got cheaper"],"a":2,"e":"GCAM-USA gives every state in a grid region the same fuel mix. Montana supplies a lot of fossil power to its region, so extra charging shows up as extra plant CO2 there."},
+{"q":"In California the EV credit cut 4.87%, clean power credits 6.04%, and both together 13.8%. What does this show?","o":["The model has an error","A synergy: together they do more than the sum","The clean credit cancels the EV credit","Only EVs matter"],"a":1,"e":"4.87 + 6.04 = 10.91, which is less than 13.8. A cleaner grid makes each EV save more, and EVs add more kWh for the clean credits to clean."},
+{"q":"On average across states, which order of CO2 cuts did the paper find?","o":["EV 8.3% > clean 4.6% > combined 2.5%","Clean 4.6% > EV 2.5%, and combined 8.3%","All about 5%","EV credits cut most"],"a":1,"e":"Average cuts: EV 2.52%, clean energy 4.57%, combined 8.26%."},
+{"q":"An EV uses 0.2 kWh per passenger-km and a petrol car emits 0.17 kg per passenger-km. Above what grid intensity is the EV worse?","o":["0.034 kg/kWh","0.17 kg/kWh","0.85 kg/kWh","1.7 kg/kWh"],"a":2,"e":"Break-even: 0.17 ÷ 0.2 = 0.85 kg CO2 per kWh. Dirtier grids make the EV worse; cleaner grids make it better."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>One run per case.</b> The analysis is deterministic, with no uncertainty ranges. The authors say this themselves.</li>
+<li><b>No learning.</b> Clean power does not get cheaper as more is built (no learning-by-doing). This may understate the long-run effect of the credits.</li>
+<li><b>Perfect compliance.</b> Everyone who could claim a credit does, with no paperwork or rule problems.</li>
+<li><b>A flat credit.</b> The full $7,500 is applied to every BEV, including trucks and freight. The real IRA credit has price caps, income limits and battery sourcing rules, and is split into two $3,750 parts.</li>
+<li><b>The ITC is indirect.</b> It enters through the fixed charge rate, so the authors used % changes instead of dollars for their effectiveness index.</li>
+<li><b>Grid regions decide state results.</b> GCAM-USA gives every state in a grid region the same fuel mix. This is why exporters like Montana look worse. Who "owns" the emissions is partly a modelling choice.</li>
+<li><b>Thin reporting.</b> The GCAM version is not stated, and national numbers are shown only in a figure.</li>
+<li><b>Open question:</b> how big would the synergy be with clean power learning, or with the real phase-out dates of the credits?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, size classes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">The share equation both credits work through, for cars and for power plants.</span></li>
+<li><a href="../../modules/energy-supply.html">Energy supply</a><span class="why">How GCAM makes electricity from many technologies and sets its CO₂ per kWh.</span></li>
+<li><a href="../../modules/prices-and-choices.html">Prices and choices</a><span class="why">How a cost cut moves shares in linked markets.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Finer and wider</a><span class="why">GCAM-USA, states and grid regions.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">How policies are represented in GCAM: taxes, subsidies, caps.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Designing reference, single-policy and combined-policy cases.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM and its national versions sit among other IAMs.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/gcam-usa.html" target="_blank" rel="noopener">GCAM documentation: GCAM-USA</a><span class="why">The official description of GCAM-USA, its states and grid regions.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: EVs and the US grid (study 4)</h3><p>In Sadavarte et al. (2025), why did US CO₂ fall only about 5% when car CO₂ fell by about half?</p><details><summary>Show answer</summary><div class="pl-sol">Cars are one slice of national emissions, and the power sector emitted about 6% more; other sectors stayed the same. Today's paper asks the next question: what if the power sector gets cleaner at the same time?</div></details></div>
+<div class="pl-ex"><h3>From: ZEV subsidy in Korea (study 9)</h3><p>How does a purchase subsidy change results in a GCAM logit?</p><details><summary>Show answer</summary><div class="pl-sol">It is subtracted from the technology's cost; the lower cost raises its logit score, so its share grows, but no option takes the whole market. The IRA EV credit enters GCAM-USA in exactly this way.</div></details></div>
+<div class="pl-ex"><h3>From: BEVs and the cost of a climate goal (study 11)</h3><p>In Kim, Waldhoff &amp; Edmonds (2023), why did BEVs lower the carbon price under a 2.6 W/m² goal even though the emissions cap stayed the same?</p><details><summary>Show answer</summary><div class="pl-sol">They let road transport be cleaned through electricity, which has many cheap clean options, instead of through costly biofuels; with cheaper tonnes available, the price did not have to climb as high (20–27% lower in 2050). Same idea today: EVs pay off when the power sector can be cleaned cheaply.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Wang, T. &amp; Shittu, E. (2023). Simulating the impact of the U.S. Inflation Reduction Act on state-level CO₂ emissions: an integrated assessment model approach. <i>Sustainability</i> 15(24), 16562. <a href="https://doi.org/10.3390/su152416562" target="_blank" rel="noopener">doi:10.3390/su152416562</a>.</li>
+<li><a href="https://par.nsf.gov/servlets/purl/10492343" target="_blank" rel="noopener">Open-access full text (NSF Public Access Repository)</a>, used to read the article.</li>
+<li><a href="https://www.mdpi.com/2071-1050/15/24/16562" target="_blank" rel="noopener">Publisher page (MDPI)</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report numbers stated in its text and summary table. The explorer is a teaching toy, not GCAM-USA.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Wang &amp; Shittu (2023), Sustainability 15(24), 16562. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, quiz } = window.PL;
+
+  /* ---------- toy state model (all numbers illustrative) ---------- */
+  const D = 40, E_ICE = 0.17, K = 0.2, E0 = 20, OTHER = 14;
+  const STATES = {
+    "Coal-heavy exporter": { gF: 1.15, wR: 0.35, Xn: 0.5, note: "like Montana or Wyoming" },
+    "Average grid": { gF: 0.7, wR: 0.6, Xn: 0, note: "a typical state" },
+    "Clean grid": { gF: 0.5, wR: 1.6, Xn: 0, note: "like the Pacific states" }
+  };
+  const logit = (cA, cB, w, lam) => { const b = w * Math.pow(cB, -lam); return b / (b + Math.pow(cA, -lam)); };
+  function run(p, ev, cl) {
+    const s = logit(40, 47 - ev, 0.6, 6), r = logit(60, 64 * (1 - cl), p.wR, 2), g = (1 - r) * p.gF;
+    const car = D * (1 - s) * E_ICE, power = (E0 + D * s * K * (1 + p.Xn)) * g;
+    return { s, r, g, T: car + power + OTHER };
+  }
+  function cuts(p, ev, cl) {
+    const R = run(p, 0, 0).T, f = (a, b) => 100 * (1 - run(p, a, b).T / R);
+    const e = f(ev, 0), c = f(0, cl), both = f(ev, cl);
+    return { e, c, sum: e + c, both, syn: both - e - c };
+  }
+  window.IR = { run, cuts, STATES };
+
+  const st = { s: "Average grid" };
+  const sEl = document.getElementById("x-state");
+  sEl.innerHTML = Object.keys(STATES).map((k) => `<button class="btn quiet" type="button" aria-pressed="${k === st.s}" data-v="${k}">${k}</button>`).join("");
+  sEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.s = b.dataset.v; sEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === st.s)); draw(); });
+  const R = { ev: document.getElementById("r-ev"), cl: document.getElementById("r-cl") };
+  Object.values(R).forEach((r) => r.addEventListener("input", draw));
+  const f1 = (v) => (v >= 0 ? "" : "−") + Math.abs(v).toFixed(1);
+
+  function draw() {
+    const ev = +R.ev.value, cl = +R.cl.value / 100, p = STATES[st.s];
+    document.getElementById("o-ev").textContent = "$" + ev.toFixed(1) + "k";
+    document.getElementById("o-cl").textContent = Math.round(cl * 100) + "%";
+    const c = cuts(p, ev, cl), r0 = run(p, 0, 0), rE = run(p, ev, 0), rC = run(p, 0, cl), rB = run(p, ev, cl);
+    /* bar chart */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.8 : 0.42);
+    const vals = [["EV credit alone", c.e, "--land"], ["Clean power alone", c.c, "--energy"], ["Sum of the two", c.sum, "--muted"], ["Both together", c.both, "--policy"]];
+    const lo = Math.min(-2, Math.floor(Math.min(...vals.map((v) => v[1])) - 1)), hi = Math.max(6, Math.ceil(Math.max(...vals.map((v) => v[1])) + 2));
+    const box = { x0: 52, y0: 14, x1: w - 12, y1: h - 46 };
+    const { Y } = axes(ctx, box, [0, 4], [lo, hi], { xticks: [], yfmt: (v) => v + "%", ylab: "CO₂ cut vs no credits" });
+    const bw = (box.x1 - box.x0) / 4;
+    ctx.strokeStyle = cv("--ink-soft"); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(box.x0, Y(0)); ctx.lineTo(box.x1, Y(0)); ctx.stroke();
+    vals.forEach(([lab, v, col], i) => {
+      const x = box.x0 + i * bw + bw * 0.18, ww = bw * 0.64, y0 = Y(0), y1 = Y(v);
+      ctx.fillStyle = cv(col); ctx.globalAlpha = i === 2 ? 0.45 : 1;
+      ctx.fillRect(x, Math.min(y0, y1), ww, Math.abs(y1 - y0)); ctx.globalAlpha = 1;
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "center"; ctx.font = "600 13px " + cv("--body");
+      ctx.textBaseline = v >= 0 ? "bottom" : "top"; ctx.fillText(f1(v) + "%", x + ww / 2, v >= 0 ? y1 - 3 : y1 + 3);
+      ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.textBaseline = "top"; ctx.fillStyle = cv("--muted");
+      const words = lab.split(" "), mid = Math.ceil(words.length / 2);
+      ctx.fillText(words.slice(0, mid).join(" "), x + ww / 2, box.y1 + 6); ctx.fillText(words.slice(mid).join(" "), x + ww / 2, box.y1 + 21);
+    });
+    const pc = (v) => Math.round(100 * v) + "%";
+    document.getElementById("s-ev").textContent = pc(r0.s) + " → " + pc(rE.s);
+    document.getElementById("s-re").textContent = pc(r0.r) + " → " + pc(rC.r);
+    document.getElementById("s-g").textContent = r0.g.toFixed(2) + " → " + rC.g.toFixed(2);
+    document.getElementById("s-syn").textContent = (c.syn >= 0 ? "+" : "−") + Math.abs(c.syn).toFixed(1) + " pts";
+    /* per-km bars */
+    const kmRows = [["Petrol car", E_ICE, "--climate"], ["EV, today's grid", K * r0.g, "--water"], ["EV, cleaner grid", K * rC.g, "--land"]];
+    const mx = 0.25;
+    document.getElementById("x-km").innerHTML = kmRows.map(([n, v, col]) => `<div class="ir-bar"><span>${n}</span><span class="ir-track"><i style="width:${Math.min(100, v / mx * 100)}%;background:${cv(col)}"></i><b class="mark" style="left:${E_ICE / mx * 100}%"></b></span><span class="ir-val">${v.toFixed(3)} kg</span></div>`).join("");
+    let t = `${st.s} (${p.note}). `;
+    const evKm = K * r0.g;
+    if (c.e < 0) t += `The EV credit alone RAISES CO₂ by ${Math.abs(c.e).toFixed(1)}%: ${evKm > E_ICE ? "on this grid an EV emits more per km than a petrol car" : "the EV is only a little cleaner per km here"}${p.Xn ? ", and the state also makes power for its neighbours' EVs" : ""}. `;
+    else if (evKm > E_ICE) t += `The EV credit alone cuts ${c.e.toFixed(1)}%, even though an EV here emits a bit more per km than a petrol car (other effects win). `;
+    else t += `The EV credit alone cuts ${c.e.toFixed(1)}%. `;
+    t += `Clean power alone cuts ${c.c.toFixed(1)}%. Together: ${c.both.toFixed(1)}%, which is ${Math.abs(c.syn) < 0.05 ? "the same as" : c.syn > 0 ? "more than" : "less than"} the sum (${c.sum.toFixed(1)}%). `;
+    if (c.e < 0 && c.both > c.c) t += "The cleaner grid flips the EV from a problem into a help.";
+    else if (ev === 0 || cl === 0) t += "Set both sliders above zero to see the synergy.";
+    else t += "The black line on the bars below marks the petrol car: an EV bar left of it is cleaner.";
+    document.getElementById("x-read").textContent = t;
+    setDiagram(r0, rB);
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  function setDiagram(r0, rB) {
+    const wB = 190 * rB.s; document.getElementById("d-shI").setAttribute("width", (190 - wB).toFixed(1));
+    const b = document.getElementById("d-shB"); b.setAttribute("x", (305 + 190 - wB).toFixed(1)); b.setAttribute("width", wB.toFixed(1));
+    document.getElementById("d-shT").textContent = `EV share of new cars: ${Math.round(100 * r0.s)}% → ${Math.round(100 * rB.s)}%`;
+    const wR = 190 * rB.r; document.getElementById("d-gF").setAttribute("width", (190 - wR).toFixed(1));
+    const g = document.getElementById("d-gR"); g.setAttribute("x", (305 + 190 - wR).toFixed(1)); g.setAttribute("width", wR.toFixed(1));
+    document.getElementById("d-gT").textContent = `clean share: ${Math.round(100 * r0.r)}% → ${Math.round(100 * rB.r)}%`;
+    document.getElementById("d-gI").textContent = `toy: ${r0.g.toFixed(2)} → ${rB.g.toFixed(2)} kg CO₂/kWh`;
+  }
+  const SAB = ["WA","OR","CA","NV","ID","MT","WY","UT","AZ","CO","NM","ND","SD","NE","KS","OK","TX","MN","IA","MO","AR","LA","WI","IL","MI","IN","OH","KY","TN","MS","AL","GA","FL","SC","NC","VA","WV","MD","DE","PA","NJ","NY","CT","RI","MA","VT","NH","ME","AK","HI","DC"];
+  const UP = ["MT", "WY", "ND"], TOP = ["ME", "CA", "ID", "OR"];
+  document.getElementById("d-states").innerHTML = SAB.map((s, i) => { const col = i % 17, row = Math.floor(i / 17), x = 22 + col * 28.5, y = 346 + row * 28; const up = UP.includes(s), top = TOP.includes(s); const fill = up ? "var(--climate)" : top ? "var(--land)" : "var(--card)"; return `<rect x="${x}" y="${y}" width="26" height="24" rx="4" fill="${fill}" stroke="var(--ink-soft)" stroke-width=".8"/><text x="${x + 13}" y="${y + 16}" text-anchor="middle" fill="${up || top ? "#fff" : "var(--ink)"}">${s}</text>`; }).join("") + `<text x="260" y="432" text-anchor="middle" font-size="10.5">green: biggest EV-credit cuts · red: CO₂ rose with the EV credit alone</text>`;
+  const TXT = [
+    "1 · EV tax credit. The IRA gives up to $7,500 for a new EV. The paper takes $7,500 off the cost of battery electric vehicles in all transport sectors, turned into a cost per km using car lifetime, distance driven and a discount rate.",
+    "2 · Car technology logit. A cheaper BEV gets a bigger share of new cars, but petrol cars keep some share. The bar shows the toy explorer's share with both credits on.",
+    "3 · More electricity. EVs burn no petrol, so tailpipe CO₂ falls. But they need kWh, so power plants must make more. Whether CO₂ goes down overall depends on how that power is made.",
+    "4 · Clean energy credits. The PTC is modelled as a 30% cut in the production cost of wind, solar, geothermal and biomass power; the ITC as a 30% cut in their investment cost, through the fixed charge rate.",
+    "5 · Power technology logit. Cheaper clean power wins a bigger share of electricity. Coal and gas lose share, but keep some.",
+    "6 · Grid CO₂ per kWh. GCAM-USA has 15 grid regions, and every state in a region gets the same fuel mix. Fewer fossil kWh → lower CO₂ per kWh for every EV in that region.",
+    "7 · State CO₂. Each of the 50 states plus DC adds up tailpipe, power plant and other emissions. Maine, California, Idaho and Oregon gained most from the EV credit; Montana, Wyoming and North Dakota saw CO₂ rise.",
+    "8 · Synergy. The two chains meet at the grid. Cleaner power makes every EV save more; more EVs give clean power more demand to serve. So both together cut more than the sum."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3400);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: EV credit → cheaper EVs → more electricity; clean credits → cheaper clean power → lower CO₂ per kWh; both meet at the grid, and each state adds up its CO₂."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+  /* an electricity dot travels from the power box up to the cars box */
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wire = document.getElementById("d-wire"), dot = document.getElementById("d-elec"), L = wire.getTotalLength ? wire.getTotalLength() : 0;
+  let t0 = null;
+  function flow(ts) { if (t0 === null) t0 = ts; const u = ((ts - t0) / 2200) % 1, pt = wire.getPointAtLength(u * L); dot.setAttribute("cx", pt.x.toFixed(1)); dot.setAttribute("cy", pt.y.toFixed(1)); requestAnimationFrame(flow); }
+  if (!still && L) requestAnimationFrame(flow);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  draw();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>
