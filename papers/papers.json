@@ -500,5 +500,49 @@
     "a": "0.17 / 0.2 = 0.85 kg CO2 per kWh. On grids dirtier than that the EV adds CO2; cleaning the grid lowers the EV's emissions, so the same EV credit saves more CO2 (a synergy between EV and clean power policies)."
    }
   ]
+ },
+ {
+  "slug": "ev-grid-pathways-usa",
+  "date": "2026-12-05",
+  "title": "Same electric cars, four kinds of grid: which one makes EVs pay off?",
+  "citation": "Ou, Y., Kittner, N., Babaee, S., Smith, S. J., Nolte, C. G. & Loughlin, D. H. (2021). Evaluating long-term emission impacts of large-scale electric vehicle deployment in the US using a human-Earth systems model. Applied Energy 300, 117364.",
+  "doi": "10.1016/j.apenergy.2021.117364",
+  "iam": "GCAM-USA (modified v4.3, 50 states + DC)",
+  "topics": [
+   "electric vehicles",
+   "light-duty vehicles",
+   "power-sector pathways",
+   "scenario matrix",
+   "marginal electricity",
+   "air pollutants",
+   "NOx",
+   "SO2",
+   "PM2.5",
+   "co-benefits",
+   "delayed coal retirement",
+   "fuel switching",
+   "RGGI",
+   "CSAPR",
+   "US regions"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "ev-grid-pathways-usa/index.html"
+  ],
+  "takeaways": [
+   "The same EV push (70% vs 12% of new car sales by 2050) cut 2050 US CO2 by about 10% when new power was renewable-only (RNW) or capped to zero (ESD), by 5.5% under business as usual, and by only 1% when every new plant was fossil (FSL).",
+   "NOx fell in every grid pathway (−0.9% to −2.8%), but SO2 rose (+1.3% to +4.4%) and PM2.5 mostly rose 1–2%, because old coal plants retired later and industry and homes switched from electricity to fuels as power got scarcer.",
+   "Transport took 53–88% of the extra electricity; regions under existing caps gained most (BASE: New England −16% CO2, RGGI states −14%, national −5.5%), so EVs pay off best when power and industry are planned with them."
+  ],
+  "review": [
+   {
+    "q": "In Ou et al. (2021), why did the same high-EV path cut 2050 US CO2 by about 10% in one grid pathway but only 1% in another?",
+    "a": "The benefit depends on what makes the extra electricity: renewable-only additions (RNW) or falling state caps (ESD) keep it clean, while fossil-only additions (FSL) emit nearly as much as the petrol saved."
+   },
+   {
+    "q": "Why can more EVs raise SO2 and PM2.5 even while they cut CO2 and NOx (Ou et al. 2021)?",
+    "a": "Cars already emit almost no SO2 (low-sulfur petrol), but extra power demand keeps old coal plants open longer and pushes industry and homes from electricity to fuels such as coal, gas and wood, which emit SO2 and particles."
+   }
+  ]
  }
 ]

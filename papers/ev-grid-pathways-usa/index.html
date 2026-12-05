@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: same EVs, four kinds of grid, in GCAM-USA · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Ou et al. (2021), Applied Energy: GCAM-USA runs low and high electric car adoption under four power-sector pathways and tracks CO2, NOx, SO2 and PM2.5 to 2050.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 240px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.gp-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-wrap: anywhere; }
+.gp-bars { display: grid; gap: 6px; margin-top: 10px; }
+.gp-bar { display: grid; grid-template-columns: 5.5rem 1fr 5rem; align-items: center; gap: 8px; font-size: .9rem; }
+.gp-track { position: relative; height: 22px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.gp-track i { position: absolute; top: 0; height: 100%; transition: left .3s, width .3s; }
+.gp-track b.mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.gp-val { font-family: var(--mono, monospace); text-align: right; }
+.gp-dot { fill: var(--water); stroke: var(--card); stroke-width: 1.5; }
+.gp-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+.gp-tbl th, .gp-tbl td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+.gp-tbl td.n { font-family: var(--mono, monospace); text-align: right; }
+.gp-wrap { overflow-x: auto; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .gp-bar { grid-template-columns: 4.2rem 1fr 4.2rem; font-size: .84rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 14 · Transport · GCAM-USA · EV adoption × four power-sector pathways · CO₂ and air pollutants</p>
+<h1>Same electric cars, four kinds of grid: which one makes EVs pay off?</h1>
+<p>A hands-on companion to <b>Ou et al. (2021)</b>. The authors ran <b>GCAM-USA</b> with a <b>low</b> and a <b>high</b> path for electric cars, and crossed each with <b>four futures for the power sector</b>: business as usual, only renewables built, only fossil plants built, and state caps that push power CO₂ to zero. Then they tracked <b>CO₂</b> and three air pollutants (<b>NOx, SO₂, PM2.5</b>) to 2050. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.apenergy.2021.117364" target="_blank" rel="noopener">Applied Energy 300, 117364 (2021)</a>, open access via PubMed Central. Builds on: <a href="../ev-grid-usa/index.html">study 4</a> (EVs in GCAM-USA need more power), <a href="../zev-subsidy-korea/index.html">study 9</a> (EVs and air pollution) and <a href="../ira-ev-credits-usa/index.html">study 13</a> (a cleaner grid makes EVs worth more). New today: a <b>scenario matrix</b> (2 EV paths × 4 grid paths), and <b>side effects in other sectors</b> that can push some pollutants <b>up</b>.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors compared a US future where electric cars reach 12% of new car sales by 2050 with one where they reach 70%, and ran both under four different plans for building power plants.</li>
+<li>More EVs cut 2050 CO₂ by about 10% when new power was clean or capped, by 5.5% under business as usual, and by only 1% when every new plant burned fossil fuel.</li>
+<li>NOx fell in every case, but SO₂ and fine particles (PM2.5) often rose a little, because coal plants stayed open longer and factories switched from electricity to fuels; so EVs help most when the power sector is planned with them.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain how a <b>scenario matrix</b> works, and why you compare <b>high vs low EVs inside the same grid pathway</b> to find the EV effect.</li>
+<li>…say why the <b>same EVs</b> give a big CO₂ cut on one grid and almost none on another (the <b>marginal</b> kWh matters).</li>
+<li>…explain how EVs can cut <b>CO₂ and NOx</b> but nudge <b>SO₂ and PM2.5</b> up, through <b>delayed coal retirement</b> and <b>fuel switching</b> in industry.</li>
+<li>…read a <b>sector breakdown</b> (transport, fuel supply, power, industry) and add it up to a net change.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM-USA</b><span>A version of GCAM where the US energy system is split into 50 states plus Washington DC. The rest of the world keeps its normal regions.</span></div>
+<div><b>Recursive-dynamic</b><span>GCAM solves one 5-year step at a time. It does not know the future. Each step starts from what was built before.</span></div>
+<div><b>LDV (light-duty vehicle)</b><span>Cars, SUVs and light trucks. The paper looks only at these, not at buses, lorries or planes.</span></div>
+<div><b>EV / BEV</b><span>Electric vehicle. Here it means a battery electric car. Plug-in hybrids are not modelled separately.</span></div>
+<div><b>LO and HI</b><span>The two EV paths. LO: EVs are 12% of new car sales in 2050. HI: 70%. The HI path is extended from a market forecast (BNEF).</span></div>
+<div><b>Sales share vs travel share</b><span>Sales share is the share of new cars. Travel share is the share of all km driven. Old petrol cars stay on the road, so travel share lags behind.</span></div>
+<div><b>Power-sector pathway</b><span>A rule for how the electricity system grows. The paper has four: BASE, RNW, FSL and ESD.</span></div>
+<div><b>BASE</b><span>No new rules beyond the policies that already exist.</span></div>
+<div><b>RNW (renewable)</b><span>From 2025, every new power plant is wind, solar, geothermal or hydro. Old fossil plants can still run.</span></div>
+<div><b>FSL (fossil)</b><span>From 2025, every new power plant is gas, oil or coal.</span></div>
+<div><b>ESD (electric-sector decarbonisation)</b><span>Each state's power CO₂ is capped, and the cap falls in a straight line to zero by 2050.</span></div>
+<div><b>Scenario matrix</b><span>Every combination of two choices. Here: 2 EV paths × 4 grid paths = 8 runs.</span></div>
+<div><b>Marginal electricity</b><span>The extra kWh made because of a new demand. Its CO₂ depends on which plants step up, not on the average mix.</span></div>
+<div><b>NOx</b><span>Nitrogen oxides. Gases from burning fuel at high heat (engines, power plants). They form smog and fine particles.</span></div>
+<div><b>SO₂</b><span>Sulfur dioxide. Mostly from burning coal and other fuels with sulfur. Causes acid rain and particles.</span></div>
+<div><b>PM2.5</b><span>Fine particles smaller than 2.5 micrometres. They get deep into the lungs. The paper counts particles emitted directly.</span></div>
+<div><b>Co-benefit / disbenefit</b><span>A side effect that is good (co-benefit) or bad (disbenefit), on top of the main goal.</span></div>
+<div><b>Delayed retirement</b><span>An old plant (here, coal) keeps running for longer than planned because demand is higher.</span></div>
+<div><b>Fuel switching</b><span>A user changes from one energy carrier to another. Here, some factories and homes use less electricity and more gas, coal or wood when power gets pricier.</span></div>
+<div><b>Industry-Fuels</b><span>The paper's name for making and refining fuels (refineries and similar). Fewer petrol cars → less refining.</span></div>
+<div><b>RGGI</b><span>Regional Greenhouse Gas Initiative. A CO₂ cap on power plants in 11 north-eastern states.</span></div>
+<div><b>CSAPR</b><span>Cross-State Air Pollution Rule. Caps power plant NOx and SO₂ in 23 states.</span></div>
+<div><b>Tier 3</b><span>US rules for cleaner cars and very low-sulfur petrol. Because of them, cars emit almost no SO₂ already.</span></div>
+<div><b>EJ (exajoule)</b><span>A unit for very large amounts of energy. 1 EJ ≈ 278 TWh, roughly the yearly power use of a mid-size European country.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if many more Americans drive electric cars, what happens to CO₂ <b>and</b> to air pollutants across the whole energy system up to 2050, and how much does it depend on the way the power sector grows?</p>
+<p class="lead"><b>Why it matters:</b> people often say "EVs are zero emission". That is true at the tailpipe, but the electricity has to come from somewhere. The answer also differs by pollutant and by region. Planners who push EVs and planners who build power plants are often different people. This paper shows what happens when their choices do or do not line up.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <b>study 4</b>, more EVs in GCAM-USA raised power CO₂ a little, so the national cut was smaller than the car cut. In <b>study 13</b>, a cleaner grid made each EV save more. Today's paper turns that idea into a clean experiment: <b>hold the EV path fixed and change only the grid</b>. It also adds the pollutants from <b>study 9</b> (Korea).</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The blue dot is extra electricity flowing from the grid to the cars. The grid mix bar and the results box follow the pathway you pick in the explorer below.</p>
+<div class="gp-eq" aria-label="EV effect equals the HI run minus the LO run, inside the same grid pathway">EV effect = (run with HI EVs) − (run with LO EVs), <b>same grid pathway</b> · net change = transport + fuel supply + power + industry</div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: an EV path (LO or HI) changes the car fleet through the technology logit; fewer petrol cars cut tailpipe emissions and refining; more electricity is needed; the power-sector pathway decides which plants make it; a tighter power market raises electricity prices; industry and buildings switch some use from electricity to fuels; air rules (RGGI and CSAPR caps) shape what plants may emit; the result is the change in CO2, NOx, SO2 and PM2.5 between the HI and LO runs.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="220" height="110" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="120" y="44" text-anchor="middle" font-weight="700">1 · EV path</text><text x="120" y="66" text-anchor="middle" font-size="11">share of new car sales, 2050</text><text x="120" y="86" text-anchor="middle" font-size="12" font-weight="700">LO 12%  ·  HI 70%</text><text x="120" y="106" text-anchor="middle" font-size="11">set by the modellers,</text><text x="120" y="121" text-anchor="middle" font-size="11">same in all 4 grid pathways</text></g>
+<g class="em-step" data-i="1"><rect x="290" y="20" width="220" height="110" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Car fleet</text><g font-size="11"><rect x="305" y="56" width="190" height="18" rx="3" fill="var(--paper-2)"/><rect id="d-shI" x="305" y="56" width="66" height="18" rx="3" fill="var(--climate)"/><rect id="d-shB" x="371" y="56" width="124" height="18" fill="var(--land)"/><text x="400" y="92" text-anchor="middle" id="d-shT">EV share of car km: –</text><text x="400" y="110" text-anchor="middle">less petrol → less tailpipe CO₂, NOx</text><text x="400" y="124" text-anchor="middle">and less refining</text></g></g>
+<g class="em-step" data-i="2"><rect x="570" y="20" width="220" height="110" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="680" y="44" text-anchor="middle" font-weight="700">3 · More electricity</text><text x="680" y="66" text-anchor="middle" font-size="11">transport takes 53–88% of</text><text x="680" y="82" text-anchor="middle" font-size="11">the extra power by 2050</text><text x="680" y="102" text-anchor="middle" font-size="11">cars use 17–19% of all</text><text x="680" y="118" text-anchor="middle" font-size="11">US electricity in 2050</text></g>
+<g class="em-step" data-i="3"><rect x="570" y="170" width="220" height="110" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="680" y="194" text-anchor="middle" font-weight="700">4 · Grid pathway</text><g font-size="11"><rect x="585" y="206" width="190" height="18" rx="3" fill="var(--paper-2)"/><rect id="d-gF" x="585" y="206" width="95" height="18" rx="3" fill="var(--climate)"/><rect id="d-gR" x="680" y="206" width="95" height="18" fill="var(--land)"/><text x="680" y="242" text-anchor="middle" id="d-gN">BASE</text><text x="680" y="260" text-anchor="middle" id="d-gT">extra kWh: fossil (dark) vs clean (green)</text></g></g>
+<g class="em-step" data-i="4"><rect x="290" y="170" width="220" height="110" rx="10" fill="var(--economy-t, var(--paper-2))" stroke="var(--economy, var(--ink-soft))"/><text x="400" y="194" text-anchor="middle" font-weight="700">5 · Power market</text><text x="400" y="216" text-anchor="middle" font-size="11">more demand, limited</text><text x="400" y="232" text-anchor="middle" font-size="11">clean supply → higher price</text><text x="400" y="252" text-anchor="middle" font-size="11">old coal plants retire later</text><text x="400" y="268" text-anchor="middle" font-size="11">(BASE: no new coal is built)</text></g>
+<g class="em-step" data-i="5"><rect x="10" y="170" width="220" height="110" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="120" y="194" text-anchor="middle" font-weight="700">6 · Fuel switching</text><text x="120" y="216" text-anchor="middle" font-size="11">industry and homes use</text><text x="120" y="232" text-anchor="middle" font-size="11">less electricity, more gas,</text><text x="120" y="248" text-anchor="middle" font-size="11">coal, biomass or wood</text><text x="120" y="268" text-anchor="middle" font-size="11">→ more SO₂ and PM2.5</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="310" width="360" height="128" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="190" y="334" text-anchor="middle" font-weight="700">7 · Air rules already in place</text><text x="190" y="358" text-anchor="middle" font-size="11">RGGI: CO₂ cap on power in 11 north-eastern states</text><text x="190" y="376" text-anchor="middle" font-size="11">CSAPR: NOx and SO₂ caps on power in 23 states</text><text x="190" y="394" text-anchor="middle" font-size="11">Tier 3: low-sulfur petrol (cars emit little SO₂)</text><text x="190" y="418" text-anchor="middle" font-size="11">under a cap, extra demand must be met cleanly,</text><text x="190" y="432" text-anchor="middle" font-size="11">so capped regions gain the most from EVs</text></g>
+<g class="em-step" data-i="7"><rect x="430" y="310" width="360" height="128" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="610" y="334" text-anchor="middle" font-weight="700">8 · Result: HI minus LO, 2050</text><g font-size="12" id="d-res"></g><text x="610" y="430" text-anchor="middle" font-size="10.5" id="d-resN">toy model numbers (see explorer)</text></g>
+<path class="pl-flow" d="M230 75 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M510 75 H566" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M680 130 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M570 225 H514" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M290 225 H234" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M680 280 V306" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M200 280 C 260 300, 380 300, 440 312" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M370 374 H426" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" id="d-wire" d="M600 172 C 560 150, 520 140, 470 133" stroke="var(--water)" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<circle class="gp-dot" id="d-elec" r="5" cx="600" cy="172"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>The EV path is <b>set from outside</b> (the modellers choose 12% or 70%), so the paper is not asking "will people buy EVs?". It asks "<b>if</b> they do, what does the rest of the system do?". The trick is the matrix: by comparing HI and LO inside one grid pathway, everything except the EVs is held the same. The paper does not say exactly which GCAM setting it changed to hit the EV paths; in GCAM this is usually done by adjusting the logit share weights or costs.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: one toy USA, four grids</h2>
+<p class="lead">Pick a grid pathway and a pollutant, then move the slider for how many car km are electric in 2050 in the high case. The low case is fixed at 9% of car km (about what 12% of sales gives). The waterfall shows <b>where</b> the change comes from; the bars below show the <b>net % change</b> for all four pollutants.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All emission factors, totals and switching shares are made up for teaching. They are tuned so that at 65% EV km the toy roughly echoes the paper's pattern (CO₂ about −10% in RNW and ESD, −5.5% in BASE, −1% in FSL; NOx down; SO₂ and PM2.5 slightly up). They are <b>not</b> GCAM-USA's inputs or results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls"><label>Grid pathway<span class="em-seg" id="x-path"></span></label></div>
+<div class="pl-ctrls"><label>Pollutant for the waterfall<span class="em-seg" id="x-pol"></span></label></div>
+<div class="pl-ctrls"><label>EV share of car km in 2050, high case: <output id="o-s"></output><input type="range" id="r-s" min="9" max="90" step="1" value="65"></label></div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Waterfall chart of the change between high and low EV runs, by sector: transport, fuel supply, power plants, industry fuel switching, and the net total"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-e">–</b><span>extra electricity for EVs, TWh</span></div>
+<div class="pl-stat"><b id="s-g">–</b><span>CO₂ of the extra kWh, kg per kWh</span></div>
+<div class="pl-stat"><b id="s-f">–</b><span>share of that power taken from industry</span></div>
+<div class="pl-stat"><b id="s-be">–</b><span>break-even grid: EVs cut CO₂ below this</span></div>
+</div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">Net change, high vs low EVs (left = down, right = up)</h3>
+<div class="gp-bars" id="x-net"></div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Car travel in 2050: 10 trillion passenger-km. The EV effect is Δs = (high EV share − 9%).</li>
+<li>For each 1.00 of Δs (all travel switched): tailpipe CO₂ −893 Mt, NOx −250 kt, SO₂ −5 kt, PM2.5 −20 kt (brakes and tyres stay). Fuel supply (refining): CO₂ −89 Mt, NOx −25, SO₂ −40, PM2.5 −5 kt. Electricity needed: 1,800 TWh (0.18 kWh per passenger-km).</li>
+<li>Extra electricity E = 1,800 × Δs TWh. A share <i>f</i> of it is "freed up" by industry switching to fuels; power plants make the rest, E × (1 − <i>f</i>).</li>
+<li>Power emissions = E × (1 − <i>f</i>) × the pathway's marginal factor. CO₂ (kg/kWh): BASE 0.29, RNW 0.10 (old fossil plants run more), FSL 0.50, ESD 0 (the cap holds). NOx, SO₂ and PM2.5 factors follow the same order, with SO₂ highest where old coal runs longer.</li>
+<li>Industry emissions = E × <i>f</i> × fuel factor (CO₂ 0.30 kg, NOx 0.12 g, SO₂ 0.12 g, PM2.5 0.08 g per kWh replaced). <i>f</i>: BASE 3%, RNW 20%, FSL 0%, ESD 65%. Tighter clean supply → higher price → more switching.</li>
+<li>Net % = (sum of the four parts) ÷ the pathway's 2050 total in the low-EV run (CO₂: BASE 4,500 Mt, RNW 3,800, FSL 5,300, ESD 3,400).</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<div class="pl-cards">
+<div class="pl-card"><h4>The model</h4><p>GCAM-USA (a modified version 4.3, with updated emission factors and air rules), 50 states plus DC, 5-year steps. Results are reported for 2020–2050. Cars come in four size classes, with petrol, gas, hybrid, battery and fuel cell options.</p></div>
+<div class="pl-card"><h4>The eight runs</h4><p>LO (12% EV sales in 2050) and HI (70%), each under BASE, RNW, FSL and ESD. RGGI and CSAPR caps are in every run, and coal use follows an EPA projection to 2050.</p></div>
+<div class="pl-card"><h4>EVs and the grid</h4><p>By 2050 EVs give 65% of car km in HI, about seven times LO. HI needs about 16% more electricity than LO. Transport takes 53% (BASE) to 88% (ESD) of all the extra power.</p></div>
+<div class="pl-card"><h4>CO₂: the grid decides</h4><p>2050 CO₂, HI vs LO: <b>−10%</b> in RNW and ESD, <b>−5.5%</b> in BASE, <b>−1.0%</b> in FSL. Over 2020–2050 added up, the cuts are smaller (−4% to −0.1%), because EVs take years to fill the fleet.</p></div>
+<div class="pl-card"><h4>Why FSL fails</h4><p>When every new plant is fossil, the extra power plant CO₂ nearly cancels the saving from cars and refining.</p></div>
+<div class="pl-card"><h4>BASE: old coal lives longer</h4><p>About half of the extra power in BASE-HI came from coal and gas, the rest mostly wind and solar. The extra coal came from <b>later retirement</b> of old plants, not from new ones.</p></div>
+<div class="pl-card"><h4>NOx: down everywhere</h4><p>2050 NOx, HI vs LO: −2.8% (BASE), −1.8% (RNW), −1.7% (ESD), −0.86% (FSL). Less refining added about a third more to the car NOx cut.</p></div>
+<div class="pl-card"><h4>SO₂ and PM2.5: small rises</h4><p>SO₂ <b>rose</b> in all four: +1.3% to +4.4%. PM2.5 rose about 1–2% in RNW, FSL and ESD. Causes: delayed coal retirement, and industry and homes switching to fuels (including wood). Cars emit almost no SO₂, so there was little to save there.</p></div>
+<div class="pl-card"><h4>Industry pushes back</h4><p>Under RNW and ESD, industry CO₂ <b>rose</b>: with clean power scarce, factories used less electricity and more fuel. In ESD, industry used even less electricity than in 2020.</p></div>
+<div class="pl-card"><h4>Regions differ</h4><p>BASE, 2050 CO₂: New England −16%, South Atlantic −8.8%, Pacific −7.9%, down to −3.0% in the East North Central states. RGGI states as a group: −14%, helped by faster coal retirement under their cap.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The authors call the CO₂ and NOx gains <b>modest</b>. Electric cars alone will not fix climate or air quality, but they help, and they help most when power and industry are planned together with them. The small SO₂ and PM2.5 rises are much smaller than the falls expected from other changes by 2050.</p>
+<p class="pl-note">One mismatch in the paper: its national PM2.5 change for BASE is −1.3% in one table and +1.3% in another. We do not use that number.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>In the FSL pathway every new power plant burns gas, oil or coal. How much did the HI EV path cut 2050 US CO₂ compared with LO?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">About 10%</button><button class="btn quiet" type="button">About 5%</button><button class="btn quiet" type="button">About 1%</button></div>
+<p class="pl-check em-reveal" hidden><b>About 1% (−1.0%).</b> The extra fossil power almost cancels the saving at the tailpipe and the refinery. In the explorer, pick FSL and CO₂: the power bar nearly matches the two green bars.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>Which pollutant went <b>up</b> with more EVs in all four grid pathways?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">NOx</button><button class="btn quiet" type="button">SO₂</button><button class="btn quiet" type="button">CO₂</button></div>
+<p class="pl-check em-reveal" hidden><b>SO₂</b>, by +1.3% to +4.4%. Cars already burn low-sulfur petrol, so EVs save little SO₂. But old coal plants run longer and industry burns more fuel, and both emit SO₂.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>In BASE, which US region had the biggest CO₂ cut from more EVs?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">New England</button><button class="btn quiet" type="button">Mountain states</button><button class="btn quiet" type="button">East North Central (Great Lakes)</button></div>
+<p class="pl-check em-reveal" hidden><b>New England, −16%</b> (Great Lakes states: −3.0%). New England is inside the RGGI cap, so the extra power has to come from clean sources, and coal retires faster.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: add up the sectors</h2>
+<div class="pl-ex" data-answer="260" data-tol="0.04" data-show="a 260 Mt cut (about 5.8% of 4,500 Mt)">
+<h3>How much does national CO₂ fall when the EVs arrive?</h3>
+<p>Use these <b>illustrative</b> numbers for one grid pathway in 2050 (high minus low EVs):</p>
+<ul class="prose">
+<li>Car tailpipes: <b>−500 Mt CO₂</b>. Less refining: <b>−50 Mt</b>.</li>
+<li>The EVs need <b>1,000 TWh</b> of extra electricity. Power plants make it at <b>0.25 kg CO₂ per kWh</b>.</li>
+<li>Factories switch some use from electricity to fuel: <b>+40 Mt</b>.</li>
+<li>Total US CO₂ in the low-EV run: <b>4,500 Mt</b>.</li>
+</ul>
+<p>By how many Mt does national CO₂ <b>fall</b>? (Type a positive number for a fall.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="Mt, e.g. 300" aria-label="CO2 fall in Mt"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Turn the electricity into CO₂ first: TWh × kg per kWh gives Mt (because 1 TWh = 1 billion kWh, and 1 billion kg = 1 Mt). Then add all four parts with their signs.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Saving from cars and fuel</td><td>−500 + (−50)</td><td>−550 Mt</td></tr>
+<tr><td>2 · Extra power plant CO₂</td><td>1,000 TWh × 0.25 kg/kWh</td><td>+250 Mt</td></tr>
+<tr><td>3 · Industry fuel switching</td><td>given</td><td>+40 Mt</td></tr>
+<tr><td>4 · Net change</td><td>−550 + 250 + 40</td><td><b>−260 Mt</b></td></tr>
+<tr><td>5 · As a share</td><td>260 ÷ 4,500</td><td>5.8% cut</td></tr>
+<tr><td>Break-even grid</td><td>(550 − 40) ÷ 1,000</td><td>0.51 kg/kWh</td></tr></table>
+<p>The power and industry parts eat up about half of the car saving. That is close to the BASE story in the paper (−5.5%). If the extra kWh came at 0.51 kg/kWh or more (a fossil-only build, like FSL), the EVs would cut almost nothing. At 0 kg/kWh (a cap, like ESD) the cut would be 510 Mt, about 11%.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"Why does the paper compare HI and LO EV runs inside the same power-sector pathway?","o":["To make the model run faster","So that everything except the EVs stays the same, and the difference is the EV effect","Because GCAM can only run two scenarios","To test four different car models"],"a":1,"e":"Each pathway gets a LO and a HI run. HI minus LO isolates what the extra EVs do, given that grid future."},
+{"q":"In the FSL pathway, why did more EVs cut 2050 CO2 by only about 1%?","o":["Every new plant burned fossil fuel, so the extra power plant CO2 nearly cancelled the car saving","People drove less","EVs were banned after 2030","Refineries emitted more"],"a":0,"e":"The CO2 an EV causes is the kWh it uses times the CO2 of the extra kWh. Fossil-only additions make that close to a petrol car."},
+{"q":"Why did SO2 go up a little with more EVs?","o":["EVs emit SO2 from their batteries","SO2 rules were removed","Cars already emit almost no SO2, while longer-running coal plants and industry fuel switching add SO2","Tyres emit SO2"],"a":2,"e":"Low-sulfur petrol (Tier 3) means there is little car SO2 to save. Delayed coal retirement and more fuel use in industry add some."},
+{"q":"In ESD, state power CO2 is capped and falls to zero by 2050. Why is the EV CO2 cut still not equal to the whole tailpipe saving?","o":["The cap does not cover EVs","EVs need petrol to start","Fuel cell cars take over","Clean power gets scarce and pricier, so industry switches from electricity to fossil fuels and its CO2 rises"],"a":3,"e":"Under a cap, the extra demand for clean power competes with other users. Industry gives some up and burns fuel instead: a leak into another sector."},
+{"q":"In BASE, New England cut CO2 by 16% with more EVs, the country by 5.5%. What best explains the gap?","o":["New England has no cars","New England is in the RGGI CO2 cap, so extra power must be clean and coal retires faster","New England imports all its petrol","The model does not cover other regions"],"a":1,"e":"Existing caps shape the marginal kWh. Inside RGGI, the extra demand cannot add CO2 to power plants, so the car saving mostly stays."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>No hours or seasons.</b> GCAM-USA does not model when in the day cars charge. Real dispatch might retire coal faster, which would lower the SO₂ and PM2.5 rises.</li>
+<li><b>Simple transmission.</b> No grid bottlenecks, no detailed trade of power between regions, and no cars feeding power back to the grid.</li>
+<li><b>Industry is lumped together.</b> The authors think its fuel-switching response is probably too strong.</li>
+<li><b>Fuels simplified.</b> Petrol and diesel are not split, some fuels (coal-to-liquids, cellulosic ethanol) are left out, and gas cars are capped at about 2%.</li>
+<li><b>Only cars.</b> Buses, lorries, planes and ships are not part of the EV change.</li>
+<li><b>EV paths are set, not chosen.</b> The model is told how many EVs there are; it does not say whether people would buy them.</li>
+<li><b>Older model and policy.</b> A modified GCAM 4.3, and car efficiency rules that predate later US changes.</li>
+<li><b>Open question:</b> what happens with hourly charging and smart charging, or if lorries and buses go electric too?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, size classes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How shares are split by cost, for cars, for power plants and for fuels in industry.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Building a scenario matrix and comparing runs fairly.</span></li>
+<li><a href="../../modules/energy-supply.html">Energy supply</a><span class="why">How GCAM makes electricity and which plants step up when demand grows.</span></li>
+<li><a href="../../modules/markets-and-solving.html">Markets and solving</a><span class="why">Why a tighter power market raises the price and pushes other users away.</span></li>
+<li><a href="../../modules/stocks-flows-feedbacks.html">Stocks, flows and feedbacks</a><span class="why">Vintages: why old coal plants and old petrol cars linger.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">How caps on CO₂ and air pollutants enter GCAM.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Finer and wider</a><span class="why">GCAM-USA and its states.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM and its national versions sit among other IAMs.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/gcam-usa.html" target="_blank" rel="noopener">GCAM documentation: GCAM-USA</a><span class="why">The official description of GCAM-USA.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: EVs and the US grid (study 4)</h3><p>How do you work out a BEV's carbon breakeven time?</p><details><summary>Show answer</summary><div class="pl-sol">Divide the extra CO₂ from making the battery by the CO₂ the BEV saves each year compared with a petrol car. Today's link: the yearly saving depends on the grid pathway, so the breakeven time does too. On an FSL-type grid it could take much longer.</div></details></div>
+<div class="pl-ex"><h3>From: ZEV subsidy in Korea (study 9)</h3><p>In Roh et al. (2020), why did road PM2.5 in Korea fall only about 1–4% even with up to 14% electric cars?</p><details><summary>Show answer</summary><div class="pl-sol">Cars are only part of road PM2.5; diesel trucks, a major source, were not reached by the car subsidy, and the car stock changes slowly. Today's paper adds a third reason: the power and industry sectors can add particles back.</div></details></div>
+<div class="pl-ex"><h3>From: IRA EV credits in GCAM-USA (study 13)</h3><p>In Wang &amp; Shittu (2023), why did the EV tax credit alone raise CO₂ in Montana in GCAM-USA?</p><details><summary>Show answer</summary><div class="pl-sol">Extra EV charging was met by fossil power in its grid region, and GCAM-USA gives every state in a grid region the same fuel mix; Montana makes much of that power for its neighbours, so its power plant CO₂ rose more than its tailpipe CO₂ fell. That is the FSL story at the state level.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Ou, Y., Kittner, N., Babaee, S., Smith, S. J., Nolte, C. G. &amp; Loughlin, D. H. (2021). Evaluating long-term emission impacts of large-scale electric vehicle deployment in the US using a human-Earth systems model. <i>Applied Energy</i> 300, 117364. <a href="https://doi.org/10.1016/j.apenergy.2021.117364" target="_blank" rel="noopener">doi:10.1016/j.apenergy.2021.117364</a>.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8576614" target="_blank" rel="noopener">Open-access full text (PubMed Central, PMC8576614)</a>, used to read the article.</li>
+<li><a href="https://www.pnnl.gov/publications/evaluating-long-term-emission-impacts-large-scale-electric-vehicle-deployment-us-using" target="_blank" rel="noopener">PNNL publication page</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the cards above report numbers stated in its text and tables. The explorer is a teaching toy, not GCAM-USA.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Ou et al. (2021), Applied Energy 300, 117364. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, quiz } = window.PL;
+
+  /* ---------- toy USA model (all numbers illustrative) ---------- */
+  const S_LO = 0.09, ELEC = 1800;               /* TWh per 1.00 of travel share switched */
+  const CAR = { CO2: -893, NOx: -250, SO2: -5, PM: -20 };   /* tailpipe, per 1.00 share */
+  const REF = { CO2: -89, NOx: -25, SO2: -40, PM: -5 };     /* fuel supply, per 1.00 share */
+  const IND = { CO2: 0.30, NOx: 0.12, SO2: 0.12, PM: 0.08 }; /* per TWh switched to fuel */
+  const PATHS = {
+    BASE: { name: "BASE: business as usual", f: 0.03, g: { CO2: 0.29, NOx: 0.015, SO2: 0.05, PM: 0.02 }, tot: { CO2: 4500, NOx: 5000, SO2: 1500, PM: 2500 }, clean: 0.5 },
+    RNW: { name: "RNW: only renewables built", f: 0.20, g: { CO2: 0.10, NOx: 0.04, SO2: 0.06, PM: 0.02 }, tot: { CO2: 3800, NOx: 4950, SO2: 1400, PM: 2450 }, clean: 0.85 },
+    FSL: { name: "FSL: only fossil plants built", f: 0, g: { CO2: 0.50, NOx: 0.10, SO2: 0.09, PM: 0.045 }, tot: { CO2: 5300, NOx: 5200, SO2: 1650, PM: 2600 }, clean: 0.1 },
+    ESD: { name: "ESD: state caps to zero by 2050", f: 0.65, g: { CO2: 0, NOx: 0, SO2: 0, PM: 0 }, tot: { CO2: 3400, NOx: 5100, SO2: 1700, PM: 2350 }, clean: 1 }
+  };
+  const POLS = { CO2: ["CO₂", "Mt"], NOx: ["NOx", "kt"], SO2: ["SO₂", "kt"], PM: ["PM2.5", "kt"] };
+  function run(pk, sHi) {
+    const p = PATHS[pk], ds = Math.max(0, sHi - S_LO), E = ELEC * ds, out = {};
+    for (const k of Object.keys(POLS)) {
+      const parts = [CAR[k] * ds, REF[k] * ds, p.g[k] * E * (1 - p.f), IND[k] * E * p.f];
+      const net = parts.reduce((a, b) => a + b, 0);
+      out[k] = { parts, net, pct: 100 * net / p.tot[k] };
+    }
+    const be = (-(CAR.CO2 + REF.CO2) * ds - IND.CO2 * E * p.f) / (E * (1 - p.f) || 1);
+    return { E, ds, p, out, be };
+  }
+  window.GP = { run, PATHS };
+
+  const st = { p: "BASE", pol: "CO2" };
+  function seg(id, keys, key, lab) {
+    const el = document.getElementById(id);
+    el.innerHTML = keys.map((k) => `<button class="btn quiet" type="button" aria-pressed="${k === st[key]}" data-v="${k}">${lab(k)}</button>`).join("");
+    el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st[key] = b.dataset.v; el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === st[key])); draw(); });
+  }
+  seg("x-path", Object.keys(PATHS), "p", (k) => k);
+  seg("x-pol", Object.keys(POLS), "pol", (k) => POLS[k][0]);
+  const rS = document.getElementById("r-s"); rS.addEventListener("input", draw);
+  const sg = (v, d) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+
+  function draw() {
+    const sHi = +rS.value / 100, R = run(st.p, sHi), o = R.out[st.pol], [pn, unit] = POLS[st.pol];
+    document.getElementById("o-s").textContent = Math.round(sHi * 100) + "%" + (Math.round(sHi * 100) === 65 ? " (paper's HI)" : "");
+    /* waterfall */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.85 : 0.44);
+    const labs = ["Car tailpipes", "Fuel supply", "Power plants", "Industry switching", "Net change"];
+    let run0 = 0; const segs = o.parts.map((v) => { const a = run0; run0 += v; return [a, run0]; }); segs.push([0, o.net]);
+    const all = segs.flat(), lo0 = Math.min(0, ...all), hi0 = Math.max(0, ...all), pad = (hi0 - lo0) * 0.12 || 1;
+    const box = { x0: 60, y0: 16, x1: w - 10, y1: h - 46 };
+    const { Y } = axes(ctx, box, [0, 5], [lo0 - pad, hi0 + pad], { xticks: [], yfmt: (v) => Math.round(v), ylab: pn + " change, " + unit });
+    const bw = (box.x1 - box.x0) / 5;
+    ctx.strokeStyle = cv("--ink-soft"); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(box.x0, Y(0)); ctx.lineTo(box.x1, Y(0)); ctx.stroke();
+    segs.forEach(([a, b], i) => {
+      const v = b - a, x = box.x0 + i * bw + bw * 0.16, ww = bw * 0.68, net = i === 4;
+      ctx.fillStyle = cv(net ? "--policy" : v <= 0 ? "--land" : "--climate");
+      ctx.fillRect(x, Math.min(Y(a), Y(b)), ww, Math.max(1.5, Math.abs(Y(b) - Y(a))));
+      if (i < 4) { ctx.strokeStyle = cv("--muted"); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x + ww, Y(b)); ctx.lineTo(x + bw, Y(b)); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "center"; ctx.font = "600 " + (narrow ? 11 : 13) + "px " + cv("--body");
+      const top = Math.min(Y(a), Y(b)), bot = Math.max(Y(a), Y(b));
+      if (v >= 0) { ctx.textBaseline = "bottom"; ctx.fillText(sg(v, 0), x + ww / 2, top - 3); } else { ctx.textBaseline = "top"; ctx.fillText(sg(v, 0), x + ww / 2, Math.min(bot + 3, box.y1 - 14)); }
+      ctx.font = (narrow ? "10.5px " : "12px ") + cv("--body"); ctx.textBaseline = "top"; ctx.fillStyle = cv("--muted");
+      const words = labs[i].split(" ");
+      ctx.fillText(words[0], x + ww / 2, box.y1 + 6); if (words[1]) ctx.fillText(words[1], x + ww / 2, box.y1 + 21);
+    });
+    /* stats */
+    document.getElementById("s-e").textContent = Math.round(R.E).toLocaleString("en-US");
+    document.getElementById("s-g").textContent = R.p.g.CO2.toFixed(2);
+    document.getElementById("s-f").textContent = Math.round(100 * R.p.f) + "%";
+    document.getElementById("s-be").textContent = R.ds > 0 ? R.be.toFixed(2) + " kg/kWh" : "–";
+    /* net bars for all pollutants */
+    const M = 12;
+    document.getElementById("x-net").innerHTML = Object.keys(POLS).map((k) => {
+      const v = R.out[k].pct, wd = Math.min(50, Math.abs(v) / M * 50), left = v < 0 ? 50 - wd : 50;
+      return `<div class="gp-bar"><span>${POLS[k][0]}</span><span class="gp-track"><i style="left:${left}%;width:${wd}%;background:${cv(v < 0 ? "--land" : "--climate")}"></i><b class="mid"></b></span><span class="gp-val">${sg(v, 1)}%</span></div>`;
+    }).join("");
+    /* readout */
+    const c = R.out.CO2;
+    let t = `${R.p.name}. `;
+    if (R.ds <= 0) t = "Move the slider above 9%: at 9% the high case equals the low case, so there is no EV effect.";
+    else {
+      t += `The EVs save ${Math.round(-(c.parts[0] + c.parts[1]))} Mt CO₂ at the tailpipe and refinery. `;
+      if (st.p === "ESD") t += `The cap keeps extra power plant CO₂ at zero, but industry gives up ${Math.round(100 * R.p.f)}% of the power and burns fuel instead (+${Math.round(c.parts[3])} Mt). `;
+      else if (st.p === "FSL") t += `New fossil plants add back ${Math.round(c.parts[2])} Mt, so almost nothing is left. `;
+      else t += `Power plants add back ${Math.round(c.parts[2])} Mt${c.parts[3] > 1 ? " and industry switching " + Math.round(c.parts[3]) + " Mt" : ""}. `;
+      t += `Net CO₂: ${sg(c.pct, 1)}%. `;
+      const up = Object.keys(POLS).filter((k) => R.out[k].pct > 0.05).map((k) => POLS[k][0]);
+      t += up.length ? `Rising: ${up.join(" and ")}, from ${st.p === "ESD" ? "industry fuel use" : "power plants and industry"}.` : "Every pollutant falls.";
+    }
+    document.getElementById("x-read").textContent = t;
+    setDiagram(R, sHi);
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  function setDiagram(R, sHi) {
+    const wB = 190 * sHi; document.getElementById("d-shI").setAttribute("width", (190 - wB).toFixed(1));
+    const b = document.getElementById("d-shB"); b.setAttribute("x", (305 + 190 - wB).toFixed(1)); b.setAttribute("width", wB.toFixed(1));
+    document.getElementById("d-shT").textContent = `EV share of car km: 9% → ${Math.round(100 * sHi)}%`;
+    const wR = 190 * R.p.clean; document.getElementById("d-gF").setAttribute("width", (190 - wR).toFixed(1));
+    const g = document.getElementById("d-gR"); g.setAttribute("x", (585 + 190 - wR).toFixed(1)); g.setAttribute("width", wR.toFixed(1));
+    document.getElementById("d-gN").textContent = R.p.name;
+    document.getElementById("d-res").innerHTML = Object.keys(POLS).map((k, i) => {
+      const v = R.out[k].pct, col = v < 0 ? "var(--land)" : "var(--climate)", y = 358 + i * 17;
+      return `<text x="520" y="${y}" font-weight="700">${POLS[k][0]}</text><text x="700" y="${y}" text-anchor="end" fill="${col}" font-weight="700">${sg(v, 1)}% ${v < 0 ? "▼" : "▲"}</text>`;
+    }).join("");
+    document.getElementById("d-resN").textContent = `toy model, ${st.p}, ${Math.round(100 * sHi)}% EV km`;
+  }
+  const TXT = [
+    "1 · EV path. The modellers set two paths for new car sales: 12% electric in 2050 (LO, like a government outlook) and 70% (HI, extended from a market forecast). Both paths are run under every grid pathway.",
+    "2 · Car fleet. New cars replace old ones slowly, so in HI about 65% of car km are electric by 2050. Fewer petrol cars means less tailpipe CO₂ and NOx, and less refining.",
+    "3 · More electricity. HI needs about 16% more power than LO in 2050. Transport takes most of the extra: 53% in BASE, up to 88% in ESD.",
+    "4 · Grid pathway. Which plants make the extra kWh? BASE: about half coal and gas, half wind and solar. RNW: only renewables are built, but old fossil plants can run more. FSL: only fossil plants are built. ESD: a falling CO₂ cap per state.",
+    "5 · Power market. More demand for limited clean supply raises the electricity price. In BASE, old coal plants stay open longer instead of retiring; no new coal is built.",
+    "6 · Fuel switching. Factories and homes respond to the higher price by using less electricity and more gas, coal, biomass or wood. Their CO₂, SO₂ and PM2.5 go up. This is strongest under RNW and ESD.",
+    "7 · Air rules. RGGI caps power CO₂ in 11 north-eastern states, and CSAPR caps power NOx and SO₂ in 23 states. Inside a cap, extra demand must be met cleanly, so those regions gain most.",
+    "8 · Result. Subtract the LO run from the HI run in the same pathway. CO₂ and NOx fall in all four pathways, by very different amounts; SO₂ and PM2.5 often rise a little."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: more EVs → less petrol and more electricity; the grid pathway decides how clean that electricity is; a tighter power market keeps old coal running and pushes industry to fuels; air caps shape each region; HI minus LO gives the EV effect."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wire = document.getElementById("d-wire"), dot = document.getElementById("d-elec"), L = wire.getTotalLength ? wire.getTotalLength() : 0;
+  let t0 = null;
+  function flow(ts) { if (t0 === null) t0 = ts; const u = ((ts - t0) / 2000) % 1, pt = wire.getPointAtLength(u * L); dot.setAttribute("cx", pt.x.toFixed(1)); dot.setAttribute("cy", pt.y.toFixed(1)); requestAnimationFrame(flow); }
+  if (!still && L) requestAnimationFrame(flow);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  draw();
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>
