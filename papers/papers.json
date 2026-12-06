@@ -544,5 +544,50 @@
     "a": "Cars already emit almost no SO2 (low-sulfur petrol), but extra power demand keeps old coal plants open longer and pushes industry and homes from electricity to fuels such as coal, gas and wood, which emit SO2 and particles."
    }
   ]
+ },
+ {
+  "slug": "netzero-transport-usa",
+  "date": "2026-12-06",
+  "title": "When the whole US economy goes net zero by 2050, how much does transport have to do?",
+  "citation": "Hoehne, C., Muratori, M., Bistline, J., Lenox, C., McCollum, D. L., Browning, M., Podkaminer, K., Beach, R. H., Orvis, R., Ou, S., Kyle, P., et al. (2025). Transportation in net-zero emissions futures: Insights from the EMF-37 model intercomparison study. Energy and Climate Change 6, 100211.",
+  "doi": "10.1016/j.egycc.2025.100211",
+  "iam": "GCAM and GCAM-USA among 12 models (EMF-37 transportation study group)",
+  "topics": [
+   "net zero",
+   "economy-wide target",
+   "model intercomparison",
+   "EMF-37",
+   "USA",
+   "electric vehicles",
+   "biofuels",
+   "hydrogen",
+   "aviation",
+   "residual emissions",
+   "carbon dioxide removal",
+   "mode shift",
+   "behaviour",
+   "technology",
+   "policy scenarios",
+   "ranges and medians"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "netzero-transport-usa/index.html"
+  ],
+  "takeaways": [
+   "Under an economy-wide US net-zero CO2 target for 2050, transport CO2 fell 22–87% from 2020 across 12 models (median 44%), against 1–40% (median 30%) with no new policy; transport was often the largest single source of cuts in tonnes.",
+   "Models agree that cars go electric (road passenger CO2 cut 93–100% in five of six models), but disagree on heavy transport fuels: in 2050 electricity 1.9–6.4 EJ, biofuels 0.1–4.8 EJ, hydrogen 0–2.9 EJ; GCAM-USA used more biofuel than electricity.",
+   "Little mode shift appeared, partly because economy-wide models lack transit and micromobility detail; planes grow from about 10% of transport CO2 today to 25–50% of the 2050 leftover, which carbon removal must balance."
+  ],
+  "review": [
+   {
+    "q": "In Hoehne et al. (2025, EMF-37), why did an economy-wide net-zero target not drive US transport CO2 to zero in most models?",
+    "a": "The target is one budget for all sectors and models cut where it is cheapest; hard-to-abate transport (mainly planes and ships) keeps some CO2, balanced by deeper cuts in power and by carbon removal such as BECCS or direct air capture."
+   },
+   {
+    "q": "Twelve models give a 22–87% range for the net-zero transport cut. How should you read such a range, and which finding was most robust?",
+    "a": "Inputs were not harmonised, so the range reflects real uncertainty in costs, fuels and choice rules, not error; the median (44%) is the middle model. The most robust finding is the one all models share: road passenger travel moves mostly to electric vehicles."
+   }
+  ]
  }
 ]

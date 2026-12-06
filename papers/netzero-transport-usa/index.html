@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: US transport in net-zero futures, 12 models (EMF-37) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Hoehne et al. (2025), Energy and Climate Change: twelve models, including GCAM and GCAM-USA, ask how much US transport must cut when the whole economy reaches net-zero CO2 by 2050.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.pl-ctrls input[type=range] { width: 100%; }
+.pl-ctrls label:has(input[type=range]) { flex: 1 1 220px; }
+.pl-ctrls output { font-family: var(--mono, monospace); font-weight: 600; }
+.nz-eq { font-family: var(--mono, monospace); font-size: 1rem; background: var(--paper-2); border-radius: var(--r-s); padding: 10px 12px; overflow-wrap: anywhere; }
+.nz-mix { display: flex; height: 30px; border-radius: 6px; overflow: hidden; margin-top: 6px; background: var(--paper-2); }
+.nz-mix i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .78rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; transition: width .3s; }
+.pl-ctrls label.nz-toggle { flex-direction: row; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.nz-range { display: grid; gap: 8px; margin: 10px 0; }
+.nz-rrow { display: grid; grid-template-columns: 9.5rem 1fr 6.5rem; gap: 8px; align-items: center; font-size: .9rem; }
+.nz-rtrack { position: relative; height: 20px; background: var(--paper-2); border-radius: 4px; }
+.nz-rtrack i { position: absolute; top: 3px; height: 14px; border-radius: 3px; }
+.nz-rtrack b { position: absolute; top: -2px; width: 3px; height: 24px; background: var(--ink); border-radius: 2px; }
+.nz-rval { font-family: var(--mono, monospace); font-size: .85rem; text-align: right; }
+.nz-axis { display: grid; grid-template-columns: 9.5rem 1fr 6.5rem; gap: 8px; font-size: .78rem; color: var(--muted); }
+.nz-axis span:nth-child(2) { display: flex; justify-content: space-between; }
+.nz-dot { fill: var(--policy); stroke: var(--card); stroke-width: 1.5; }
+@media (max-width: 520px) { .pl-ctrls label { width: 100%; } .nz-rrow, .nz-axis { grid-template-columns: 6.2rem 1fr 4.8rem; font-size: .8rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 15 · Transport · GCAM, GCAM-USA and 10 other models · US net-zero CO₂ by 2050 · model intercomparison</p>
+<h1>When the whole US economy goes net zero by 2050, how much does transport have to do?</h1>
+<p>A hands-on companion to <b>Hoehne et al. (2025)</b>. Twelve teams, two of them running <b>GCAM</b> and <b>GCAM-USA</b>, were given the same task: get US CO₂ from the <b>whole economy</b> to <b>net zero by 2050</b> at the lowest cost, and report what happens to <b>transport</b>. Some teams also tested extra levers: travel behaviour, faster technology and transport policies. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.egycc.2025.100211" target="_blank" rel="noopener">Energy and Climate Change 6, 100211 (2025)</a>, open access (author manuscript in PubMed Central). Builds on: <a href="../transport-models-compare/index.html">study 12</a> (why transport models disagree), <a href="../rail-shift-global/index.html">study 10</a> (mode shift is hard in GCAM) and <a href="../biojet-aviation/index.html">study 7</a> (planes need liquid fuel). New today: a <b>net-zero target for the whole economy</b>, a <b>large model comparison</b> where results come as <b>ranges</b>, and <b>residual emissions</b> balanced by carbon removal.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Twelve energy models, including GCAM and GCAM-USA, each found a cheapest way for the whole US economy to reach net-zero CO₂ by 2050, and the authors compared what each one did with transport.</li>
+<li>Transport became the biggest source of cuts on the demand side, mostly by swapping technology: cars go electric, while trucks, planes and ships lean on biofuels, hydrogen and some electricity.</li>
+<li>The models disagree a lot on how far transport falls (22% to 87% below 2020 in the net-zero run), they find little shift away from cars, and planes become 25–50% of what is left in 2050.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what a <b>model intercomparison</b> is, and why its answer is a <b>range</b> with a <b>median</b>, not one number.</li>
+<li>…say why an <b>economy-wide</b> net-zero target does not force transport to exactly zero, and where <b>carbon removal</b> fits in.</li>
+<li>…explain why <b>cars clean up first</b> and <b>planes last</b>, using costs and options in a <b>logit</b> choice.</li>
+<li>…tell apart the four levers that teams tested: <b>carbon price</b>, <b>technology</b>, <b>policy</b> and <b>behaviour</b>, and say which ones the models leaned on.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>Net-zero CO₂</b><span>The CO₂ put into the air equals the CO₂ taken out. Some emissions can stay, if the same amount is removed.</span></div>
+<div><b>Economy-wide</b><span>The target covers all sectors together: power, industry, buildings, transport. It does not set a target for each one.</span></div>
+<div><b>EMF-37</b><span>Round 37 of the Energy Modeling Forum at Stanford. Many modelling teams run the same scenarios on one topic, here US net zero.</span></div>
+<div><b>Model intercomparison</b><span>Several models get the same scenario rules. Comparing their answers shows what they agree on and where they differ.</span></div>
+<div><b>Transportation study group (TSG)</b><span>The 12 models in EMF-37 that reported transport in detail. This paper is their report.</span></div>
+<div><b>Harmonised</b><span>Made the same across models on purpose. Here only the targets were shared; costs and other inputs were each model's own.</span></div>
+<div><b>Median and range</b><span>The range runs from the lowest to the highest model. The median is the middle model. Half are above it, half below.</span></div>
+<div><b>Reference scenario</b><span>Each model's "no new climate policy" future. Existing rules, such as US fuel economy standards (CAFE), stay in.</span></div>
+<div><b>Carbon price (shadow price)</b><span>The cost of one more tonne of CO₂ that a model needs to hit its cap. It makes high-CO₂ options cost more everywhere at once.</span></div>
+<div><b>Least cost</b><span>The model picks the cheapest mix of cuts across all sectors that meets the target.</span></div>
+<div><b>Demand side / supply side</b><span>Demand side: sectors that use energy (transport, buildings, industry). Supply side: making energy (power plants, fuel production).</span></div>
+<div><b>Technology substitution</b><span>Same trip, new machine or fuel: an electric car instead of a petrol car.</span></div>
+<div><b>Mode shift</b><span>Same trip, different way of travelling: train, bus, bike or walking instead of the car.</span></div>
+<div><b>Service demand</b><span>How much travel people and goods need: passenger-km (pkm) and tonne-km (tkm).</span></div>
+<div><b>LDV / MHDV</b><span>Light-duty vehicles: cars, SUVs, pick-ups. Medium- and heavy-duty vehicles: delivery vans, buses and lorries.</span></div>
+<div><b>BEV / FCEV / ICE</b><span>Battery electric vehicle; fuel cell electric vehicle (runs on hydrogen); internal combustion engine (burns petrol, diesel or biofuel).</span></div>
+<div><b>Biofuel</b><span>Liquid fuel made from plants or waste. It can go into normal engines and jet planes. Supply is limited by land and feedstock.</span></div>
+<div><b>Hydrogen (H₂)</b><span>A gas fuel. Clean at the tailpipe; how clean overall depends on how it is made. Made by electrolysis it needs a lot of electricity.</span></div>
+<div><b>Residual emissions</b><span>CO₂ that is still emitted in 2050 because cutting it is too hard or too costly.</span></div>
+<div><b>CDR (carbon dioxide removal)</b><span>Taking CO₂ out of the air and storing it: for example direct air capture, or bioenergy with carbon capture (BECCS).</span></div>
+<div><b>Endogenous / exogenous</b><span>Endogenous: the model works it out (for example mode choice from costs). Exogenous: the modeller types it in.</span></div>
+<div><b>Logit choice</b><span>A rule that gives cheaper options bigger shares, but never all of it. GCAM uses it for modes and vehicle types.</span></div>
+<div><b>EJ and TWh</b><span>Energy units. 1 EJ (exajoule) ≈ 278 TWh. US transport used about 22–27 EJ of oil in 2020; the US uses about 4,000 TWh of electricity a year.</span></div>
+<div><b>Foresight</b><span>Perfect foresight: the model plans all years at once, knowing the future. Myopic (like GCAM): it solves one step at a time.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if the US sets one goal, net-zero CO₂ for the whole economy by 2050, how much should transport cut, with which fuels and vehicles, and how sure can we be when twelve different models answer?</p>
+<p class="lead"><b>Why it matters:</b> transport is the largest source of US CO₂, about 35% in 2022. Governments plan charging networks, hydrogen hubs and biofuel plants now, for decades ahead. If every model agrees on something (cars go electric), planners can act with confidence. Where models disagree (trucks, planes), the money should be spread across options, and research is needed.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <b>study 12</b> four models disagreed about transport, and you learned why: IAMs like GCAM pick cuts by cost across the whole economy, while transport-only models use expert judgement. Today the same idea runs at a much bigger scale: <b>12 models</b>, one target. And in <b>study 10</b> a carbon tax barely moved people from cars to trains in GCAM. Watch for that again here.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The moving dot is the <b>carbon price</b> signal running from the net-zero cap into transport. The fuel bar and the leftover CO₂ follow the explorer below. This is the GCAM-style chain; the other 11 models do the same job with different machinery.</p>
+<div class="nz-eq" aria-label="Transport CO2 equals travel times energy per km times CO2 per unit of energy; economy-wide net zero means all emissions minus carbon removal equals zero">transport CO₂ = travel × energy per km × CO₂ per unit of fuel · net zero: (all sectors' CO₂) − (carbon removal) = 0</div>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 470" role="img" aria-label="Diagram: a shared scenario protocol goes to 12 models; an economy-wide net-zero cap creates a carbon price; the price reaches all sectors; in transport, service demand for passenger-km and tonne-km feeds a mode choice (car, bus, rail, air, walk and bike), then a technology choice (ICE, hybrid, BEV, fuel cell), then fuels (petroleum, biofuel, electricity, hydrogen); leftover transport CO2 joins other sectors and is balanced by carbon removal; comparing the 12 models gives a range.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="230" height="110" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="125" y="44" text-anchor="middle" font-weight="700">1 · Shared rules</text><text x="125" y="66" text-anchor="middle" font-size="11">same scenarios sent to 12 models:</text><text x="125" y="84" text-anchor="middle" font-size="11">Reference · Net-Zero · Behavior</text><text x="125" y="100" text-anchor="middle" font-size="11">Technology · Policy · All Advanced</text><text x="125" y="118" text-anchor="middle" font-size="11">(inputs not harmonised)</text></g>
+<g class="em-step" data-i="1"><rect x="285" y="20" width="230" height="110" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="400" y="44" text-anchor="middle" font-weight="700">2 · Net-zero cap → price</text><text x="400" y="66" text-anchor="middle" font-size="11">US CO₂, all sectors, = 0 in 2050</text><text x="400" y="86" text-anchor="middle" font-size="11">the model raises a carbon price</text><text x="400" y="102" text-anchor="middle" font-size="11">until the cap is met</text><text x="400" y="120" text-anchor="middle" font-size="12" font-weight="700" id="d-price">toy price: –</text></g>
+<g class="em-step" data-i="2"><rect x="560" y="20" width="230" height="110" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="675" y="44" text-anchor="middle" font-weight="700">3 · Service demand</text><text x="675" y="66" text-anchor="middle" font-size="11">passenger-km and tonne-km</text><text x="675" y="84" text-anchor="middle" font-size="11">grow with people and income</text><text x="675" y="102" text-anchor="middle" font-size="11">in GCAM, a higher travel cost</text><text x="675" y="118" text-anchor="middle" font-size="11">trims demand a little</text></g>
+<g class="em-step" data-i="3"><rect x="560" y="170" width="230" height="110" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="675" y="194" text-anchor="middle" font-weight="700">4 · Mode choice (logit)</text><text x="675" y="216" text-anchor="middle" font-size="11">car · bus · rail · air · walk · bike</text><text x="675" y="236" text-anchor="middle" font-size="11">cost includes time, valued at</text><text x="675" y="252" text-anchor="middle" font-size="11">the wage → cars stay popular</text><text x="675" y="270" text-anchor="middle" font-size="11">little mode shift in most models</text></g>
+<g class="em-step" data-i="4"><rect x="285" y="170" width="230" height="110" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="400" y="194" text-anchor="middle" font-weight="700">5 · Technology choice (logit)</text><text x="400" y="216" text-anchor="middle" font-size="11">ICE · hybrid · BEV · fuel cell</text><text x="400" y="236" text-anchor="middle" font-size="11">carbon price makes oil pricier;</text><text x="400" y="252" text-anchor="middle" font-size="11">BEVs use 2–4× less energy</text><text x="400" y="270" text-anchor="middle" font-size="12" font-weight="700" id="d-ev">cars electric: –</text></g>
+<g class="em-step" data-i="5"><rect x="10" y="170" width="230" height="110" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="125" y="194" text-anchor="middle" font-weight="700">6 · Fuels</text><g font-size="11"><rect x="25" y="206" width="200" height="18" rx="3" fill="var(--paper-2)"/><g id="d-mix"></g><text x="125" y="244" text-anchor="middle">petroleum · biofuel ·</text><text x="125" y="260" text-anchor="middle">electricity · hydrogen</text><text x="125" y="274" text-anchor="middle" font-size="10">(share of 2050 transport energy)</text></g></g>
+<g class="em-step" data-i="6"><rect x="10" y="320" width="370" height="130" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="195" y="344" text-anchor="middle" font-weight="700">7 · Leftover CO₂ and removal</text><text x="195" y="368" text-anchor="middle" font-size="11">transport keeps some CO₂ in 2050,</text><text x="195" y="384" text-anchor="middle" font-size="11">mostly planes and ships</text><text x="195" y="404" text-anchor="middle" font-size="11">carbon removal (BECCS, direct air</text><text x="195" y="420" text-anchor="middle" font-size="11">capture) balances it to net zero</text><text x="195" y="440" text-anchor="middle" font-size="12" font-weight="700" id="d-left">toy leftover: –</text></g>
+<g class="em-step" data-i="7"><rect x="420" y="320" width="370" height="130" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="605" y="344" text-anchor="middle" font-weight="700">8 · Compare the 12 models</text><g font-size="11"><text x="605" y="366" text-anchor="middle">transport CO₂ cut, 2020 → 2050</text><rect x="450" y="378" width="310" height="14" rx="3" fill="var(--card)" stroke="var(--line)"/><rect x="450" y="378" width="0" height="14" rx="3" fill="var(--data)" id="d-rg"/><rect x="0" y="374" width="3" height="22" fill="var(--ink)" id="d-med"/><text x="450" y="410">0%</text><text x="760" y="410" text-anchor="end">100%</text><text x="605" y="430" text-anchor="middle" id="d-rgt">Net-Zero: 22–87%, median 44%</text></g></g>
+<path class="pl-flow" d="M240 75 H281" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M515 75 H556" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M675 130 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M560 225 H519" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M285 225 H244" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M125 280 V316" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 385 H416" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" id="d-wire" d="M420 130 C 440 150, 430 160, 410 168" stroke="var(--policy)" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<circle class="nz-dot" id="d-sig" r="5" cx="420" cy="130"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>It is not one model run but a <b>comparison</b>. The teams agreed on the targets and the scenario stories, but not on the inputs: each used its own costs, its own fuels and its own way of choosing. That is on purpose. Where models built in very different ways still agree, we can trust the finding more. GCAM and GCAM-USA are two of the few models where <b>mode choice is worked out inside the model</b> (endogenous), and GCAM is one of only two that report walking and cycling.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: one toy USA, four levers</h2>
+<p class="lead">Pick a scenario preset, or move the levers yourself. The chart shows transport CO₂ by segment in 2020, in the 2050 Reference run, and in 2050 with your settings. Watch which bars shrink first, and what is left.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All costs, demands and fuel factors are made up for teaching. They are tuned so the toy shows the paper's patterns: about a 30% cut in Reference, cars electrify first, and planes become a large part of what is left. The toy's net-zero cuts sit inside the paper's 22–87% range, but they are <b>not</b> the results of GCAM or any EMF-37 model.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls"><label>Scenario preset<span class="em-seg" id="x-pre"></span></label></div>
+<div class="pl-ctrls">
+<label>Carbon price in 2050: <output id="o-p"></output><input type="range" id="r-p" min="0" max="300" step="10" value="100"></label>
+<label>Clean-tech cost fall (Technology): <output id="o-t"></output><input type="range" id="r-t" min="0" max="100" step="5" value="0"></label>
+</div>
+<div class="pl-ctrls">
+<label>Less car and air travel (Behavior): <output id="o-b"></output><input type="range" id="r-b" min="0" max="30" step="1" value="0"></label>
+<label>Biofuel supply limit: <output id="o-s"></output><input type="range" id="r-s" min="1" max="5" step="0.5" value="3"></label>
+</div>
+<div class="pl-ctrls"><label class="nz-toggle"><input type="checkbox" id="r-ban"> Policy: no new petrol or diesel cars and trucks sold from 2035</label></div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Stacked bar chart of transport CO2 by segment: cars, trucks, aviation, ships and rail, for 2020, 2050 Reference and 2050 with the chosen settings"></canvas>
+<div class="pl-legend" id="x-leg"></div>
+<h3 style="margin:14px 0 2px;font-size:1.02rem">2050 transport energy by fuel (your settings)</h3>
+<div class="nz-mix" id="x-mix"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-cut">–</b><span>transport CO₂ cut, 2020 → 2050</span></div>
+<div class="pl-stat"><b id="s-air">–</b><span>planes' share of the 2050 leftover</span></div>
+<div class="pl-stat"><b id="s-ev">–</b><span>car travel that is electric</span></div>
+<div class="pl-stat"><b id="s-el">–</b><span>electricity for transport, TWh</span></div>
+<div class="pl-stat"><b id="s-left">–</b><span>leftover to balance with removal, Mt</span></div>
+</div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Four segments with 2020 oil use (EJ): cars 13, trucks 6, aviation 2.5, ships and rail 2.3. 2020 CO₂ = oil × 95% fossil × 72 Mt per EJ ≈ 1,630 Mt.</li>
+<li>2050 demand grows (cars ×1.15, trucks ×1.40, planes ×1.50, ships and rail ×1.20) and petrol engines get more efficient (×0.75 to ×0.85). The Behavior lever cuts car and plane travel by its full amount, trucks by half, ships and rail by 30% of it.</li>
+<li>In each segment a <b>logit</b> splits travel between three options: liquid fuel, electric and hydrogen, with cost weight 12. Liquid fuel costs 1.00 plus the carbon price × a segment factor. Electric costs 1.02 (cars), 1.15 (trucks), 1.25 (ships and rail); planes have no electric option. Hydrogen costs 1.40, 1.18, 1.60 and 1.30. The Technology lever shrinks the electric premium by up to 60% and the hydrogen premium by up to 40%.</li>
+<li>Biofuel share of liquid fuel = 5% + carbon price ÷ 400, but no more than the supply limit (EJ). Biofuel CO₂ is counted as zero here, a simplification. Biofuel costs a little more than oil.</li>
+<li>The Policy switch caps liquid-fuel cars at 10% and trucks at 25% of 2050 travel (older vehicles still on the road).</li>
+<li>Electric vehicles use 1/3 (cars), 1/2.5 (trucks) or 1/2 (ships and rail) of the energy; 1 EJ = 278 TWh. Transport CO₂ = fossil liquid fuel × 72.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">The bars show the <b>range across models</b> (from the lowest to the highest), with a black tick for the <b>median</b> where the paper gives one. Numbers are from the paper's text; the bars are drawn here.</p>
+<div class="pl-box">
+<div class="nz-range" id="f-range"></div>
+<div class="nz-axis"><span></span><span><i>0%</i><i>50%</i><i>100%</i></span><span></span></div>
+</div>
+<div class="pl-cards">
+<div class="pl-card"><h4>The models</h4><p>Twelve: ADAGE, EPA-TIMES, EPS, FARM, GCAM, GCAM-USA, gTech, MA3T, MARKAL-NETL, NATEM, TEMPO and USREP-ReEDS. Ten cover the whole economy; TEMPO covers transport only, MA3T only cars and road passengers.</p></div>
+<div class="pl-card"><h4>The scenarios</h4><p>Reference and Net-Zero for all. Then transport extras: Behavior (less travel, more transit), Technology (cheaper, better vehicles and charging), Policy (e.g. no new petrol cars and trucks from 2035), Tech &amp; Policy, and All Advanced (everything).</p></div>
+<div class="pl-card"><h4>Reference: already falling</h4><p>Even with no new climate policy, transport CO₂ falls 1–40% from 2020 to 2050 (median 30%), mostly from existing fuel economy rules and cheaper EVs.</p></div>
+<div class="pl-card"><h4>Net-Zero: a wide range</h4><p>Transport CO₂ falls 22–87% from 2020 (median 44%), or 27–97% below 2005. Electricity (75–102%) and industry (68–100%) cut more in percent terms.</p></div>
+<div class="pl-card"><h4>Biggest cutter on the demand side</h4><p>In tonnes, transport is often the single largest source of cuts in the net-zero run, as big as or bigger than power plants or carbon removal.</p></div>
+<div class="pl-card"><h4>All Advanced</h4><p>With every extra lever, transport falls 53–100% below 2005. Ten cases reach at least 80%. Only one model (EPS) takes transport all the way to zero.</p></div>
+<div class="pl-card"><h4>Oil fades, not vanishes</h4><p>Petroleum is 90–99% of transport energy in 2020 (22–27 EJ). In 2050 Net-Zero it ranges from almost nothing (0.03 EJ) to 17 EJ, depending on the model.</p></div>
+<div class="pl-card"><h4>New fuels</h4><p>2050 Net-Zero: electricity 1.9–6.4 EJ (about 530–1,800 TWh, against about 4,000 TWh of US power use today); biofuels 0.1–4.8 EJ; hydrogen 0–2.9 EJ.</p></div>
+<div class="pl-card"><h4>GCAM-USA's twist</h4><p>In GCAM-USA, MARKAL-NETL and gTech, transport uses <b>more biofuel than electricity</b> in 2050 under Net-Zero. Model choices about biomass matter a lot.</p></div>
+<div class="pl-card"><h4>Cars: models agree</h4><p>Road passenger travel moves mostly to EVs. Five of six models that split it out cut its CO₂ by 93–100%. For trucks, planes and ships, answers are much more mixed.</p></div>
+<div class="pl-card"><h4>Planes are the hard bit</h4><p>Aviation is about 10% of transport CO₂ today but 25–50% of what is left in 2050. Air travel ranges from 68% growth to a 30% drop across models.</p></div>
+<div class="pl-card"><h4>Little mode shift</h4><p>The models find a limited role for moving people out of cars. The authors think this is partly because economy-wide models lack detail on transit, micromobility and walking.</p></div>
+</div>
+<p class="lead" style="margin-top:12px">The authors' overall message: transport can do the most of any sector to cut US CO₂ in the coming decades, mainly by <b>switching fuels</b> away from petroleum. But the fuel mix for heavy vehicles and planes is very uncertain, and national transport models are needed to study mode shift and travel demand.</p>
+<p class="pl-note">The paper reports results as ranges across models and mostly in percent; it gives few numbers for single models. GCAM includes international flights and shipping in its base year, so its starting emissions are higher than other models'.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>In the net-zero run, by how much did transport CO₂ fall from 2020 to 2050 in the <b>middle</b> (median) model?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">About 100% (to zero)</button><button class="btn quiet" type="button">About 44%</button><button class="btn quiet" type="button">About 10%</button></div>
+<p class="pl-check em-reveal" hidden><b>About 44%</b> (range 22–87%). The target is net zero for the <b>whole economy</b>, so transport can keep some CO₂ if power, industry and carbon removal do more. Remember that the Reference run already falls about 30%.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>What share of the <b>leftover</b> transport CO₂ in 2050 comes from planes?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">About 5%</button><button class="btn quiet" type="button">About 10%, as today</button><button class="btn quiet" type="button">25–50%</button></div>
+<p class="pl-check em-reveal" hidden><b>25–50%.</b> Cars have a cheap clean option (batteries); planes do not. So the car slice shrinks fast and the plane slice becomes a much bigger part of a smaller total. Try the explorer: move the carbon price up and watch the planes' share climb.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>In <b>GCAM-USA</b>'s net-zero run, which fuel did transport use more of in 2050?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">Biofuel</button><button class="btn quiet" type="button">Electricity</button><button class="btn quiet" type="button">Hydrogen</button></div>
+<p class="pl-check em-reveal" hidden><b>Biofuel.</b> GCAM-USA was one of three models where biofuels beat electricity. Biofuels can go into existing trucks, ships and planes, and GCAM links them to its land model. Other models chose more electricity. In the explorer, raise the biofuel supply limit to see the same tilt.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: how much power do electric cars need?</h2>
+<div class="pl-ex" data-answer="900" data-tol="0.04" data-show="900 TWh (about 22% more than today's 4,000 TWh)">
+<h3>Electric cars in 2050: how many TWh?</h3>
+<p>Use these <b>illustrative</b> numbers for the US in 2050:</p>
+<ul class="prose">
+<li>Cars and light trucks drive <b>5 trillion vehicle-km</b> a year.</li>
+<li><b>90%</b> of those km are electric.</li>
+<li>An electric car uses <b>0.2 kWh per km</b> (charging losses included).</li>
+<li>The US uses about <b>4,000 TWh</b> of electricity a year today.</li>
+</ul>
+<p>How many <b>TWh</b> do the electric cars need in 2050?</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="TWh, e.g. 500" aria-label="Electricity in TWh"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>First find the electric km, then multiply by kWh per km. Then turn kWh into TWh: 1 TWh = 1 billion kWh (10⁹ kWh).</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Electric km</td><td>5 × 10¹² km × 0.90</td><td>4.5 × 10¹² km</td></tr>
+<tr><td>2 · Electricity</td><td>4.5 × 10¹² km × 0.2 kWh/km</td><td>9 × 10¹¹ kWh</td></tr>
+<tr><td>3 · In TWh</td><td>9 × 10¹¹ ÷ 10⁹</td><td><b>900 TWh</b></td></tr>
+<tr><td>4 · Against today</td><td>900 ÷ 4,000</td><td>+22% on today's use</td></tr>
+<tr><td>5 · In EJ</td><td>900 ÷ 278</td><td>about 3.2 EJ</td></tr></table>
+<p>900 TWh sits inside the paper's 530–1,800 TWh range for all of transport in 2050 Net-Zero. A petrol car would use about 2.2 MJ per km, so the same km would burn about 10 EJ of fuel: the electric car needs roughly a third of the energy. That is the "2–4 times more efficient" point from the paper. If hydrogen made by electrolysis replaced batteries, the electricity need would be roughly twice as high.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What is a model intercomparison such as EMF-37?","o":["One model run many times with random inputs","Several different models run the same scenario rules, so their answers can be compared","A survey of transport experts","A test of whether models match the past"],"a":1,"e":"The teams share targets and scenario stories, but each uses its own model and inputs. Agreement across very different models makes a finding more robust."},
+{"q":"The target was net-zero CO2 for the whole US economy. Why did most models not take transport to zero?","o":["Transport was left out of the target","The models ran out of time","Least-cost: some transport CO2 (like planes) is costly to cut, so other sectors and carbon removal make up the difference","Transport has no clean options at all"],"a":2,"e":"Economy-wide means one budget for all sectors. The model cuts where it is cheapest and balances hard leftovers with carbon removal."},
+{"q":"Why does aviation grow from about 10% to 25–50% of leftover transport CO2 in 2050?","o":["Cars electrify cheaply and shrink fast, while planes have few clean options and keep burning liquid fuel","Planes become less efficient","Aviation demand is set to zero","Electric planes emit more"],"a":0,"e":"A slice that shrinks slowly becomes a big share of a much smaller total. Planes rely on biofuels or other liquid fuels, which are limited and costly."},
+{"q":"Why did the models find little shift from cars to transit, walking or cycling?","o":["Buses are banned in the scenarios","Trains use more energy than cars","Mode shift is always more expensive than fuel switching","Partly because economy-wide models lack detail on transit and micromobility, and value travel time, so cars stay attractive"],"a":3,"e":"The authors say mode shift may truly be limited, or the models may not capture it. GCAM values travel time at the wage, which favours fast modes (study 10)."},
+{"q":"Net-Zero transport cuts range from 22% to 87% across models. What is the best reading of that?","o":["The models are broken","Each model made its own assumptions on costs, fuels and choice, so the range shows real uncertainty; findings shared by all (cars go electric) are the most solid","Only the median matters","The highest number is the right one"],"a":1,"e":"Inputs were not harmonised. A wide range is a signal of uncertainty, not of error. Look for what the models agree on."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Inputs not harmonised.</b> Each team used its own costs and technology assumptions, even in the Technology scenario. That shows real uncertainty, but it makes it hard to say <i>why</i> two models differ.</li>
+<li><b>Gaps in reporting.</b> Some models reported only total transport CO₂, or no mitigation detail at all, so some comparisons rest on fewer than 12 models.</li>
+<li><b>Different starting points.</b> GCAM counts international flights and shipping; other models count only domestic travel, and two report much lower 2020 emissions.</li>
+<li><b>Mode shift and behaviour are thin.</b> Few models can shift travel between modes on their own, and only GCAM and TEMPO reported walking and cycling.</li>
+<li><b>Aviation is a big unknown.</b> Air travel ranges from strong growth to a fall, and its fuels are uncertain.</li>
+<li><b>Things left out.</b> Self-driving cars, induced travel, congestion and how charging fits the power grid could all change electricity demand.</li>
+<li><b>Only the US, only CO₂.</b> Other greenhouse gases and land effects of biofuels are outside the transport results.</li>
+<li><b>Open questions:</b> how far will trucks electrify? Biofuel or hydrogen for heavy transport and planes? Can better transit and planning cut car travel enough to ease the strain on clean power?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The transport tree: service demand, modes, size classes, technologies and fuels.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How a carbon price shifts shares between petrol, electric and hydrogen vehicles.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Reference versus policy runs, and building a set of scenario variants.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Optimisation, general equilibrium and recursive models: why 12 models answer differently.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">How an emissions cap becomes a carbon price in GCAM.</span></li>
+<li><a href="../../modules/uncertainty-and-ensembles.html">Uncertainty and ensembles</a><span class="why">Reading ranges and medians across many runs or models.</span></li>
+<li><a href="../../modules/transport-literature.html">Transport literature</a><span class="why">Where model comparisons like EMF-37 sit in the transport research.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">How to set up Behavior, Technology and Policy variants yourself in GCAM.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Finer and wider</a><span class="why">GCAM-USA and its states.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/gcam-usa.html" target="_blank" rel="noopener">GCAM documentation: GCAM-USA</a><span class="why">The official description of GCAM-USA.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: four transport models compared (study 12)</h3><p>In Yeh et al. (2017), why do GCAM and MESSAGE lean on cleaner fuels while MoMo and Roadmap lean on efficiency and mode shift?</p><details><summary>Show answer</summary><div class="pl-sol">IAMs compare cuts across the whole economy by cost, and cleaning fuels is often cheap while mode shift is costly (in GCAM, travel time is valued at the wage); transport-only models use expert judgement about what vehicles and travel habits could do, with no price feedback from the wider energy system. Today's link: the EMF-37 models, mostly economy-wide, again relied on technology and fuel switching rather than mode shift.</div></details></div>
+<div class="pl-ex"><h3>From: half of travel by electric train (study 10)</h3><p>Why did a strong carbon tax alone hardly raise the rail share in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed. Today's link: under a net-zero carbon price, the 12 models also found little mode shift.</div></details></div>
+<div class="pl-ex"><h3>From: biojet fuel for aviation (study 7)</h3><p>In Wise et al. (2017), why did a carbon price cut aviation CO₂ so little when only fossil jet fuel was available?</p><details><summary>Show answer</summary><div class="pl-sol">Planes had no clean fuel to switch to, so the only response was flying less; CO₂ per litre stayed the same. Today's link: that is why planes become 25–50% of leftover US transport CO₂ in 2050 in EMF-37.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Hoehne, C., Muratori, M., Bistline, J., Lenox, C., McCollum, D. L., Browning, M., Podkaminer, K., Beach, R. H., Orvis, R., Ou, S., Kyle, P., et al. (2025). Transportation in net-zero emissions futures: Insights from the EMF-37 model intercomparison study. <i>Energy and Climate Change</i> 6, 100211. <a href="https://doi.org/10.1016/j.egycc.2025.100211" target="_blank" rel="noopener">doi:10.1016/j.egycc.2025.100211</a>.</li>
+<li><a href="https://web.stanford.edu/group/emf-research/docs/emf37/Transportation%20in%20net-zero%20emissions.pdf" target="_blank" rel="noopener">Full manuscript on the Energy Modeling Forum site (Stanford)</a>, used to read the article.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12774389/" target="_blank" rel="noopener">PubMed Central record (PMC12774389)</a>.</li>
+<li><a href="https://www.pnnl.gov/publications/transportation-net-zero-emissions-futures-insights-emf-37-model-intercomparison-study" target="_blank" rel="noopener">PNNL publication page</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the range bars and cards report numbers stated in its text. The explorer is a teaching toy, not GCAM or any EMF-37 model.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Hoehne et al. (2025), Energy and Climate Change 6, 100211. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, legend, quiz } = window.PL;
+
+  /* ---------- toy USA transport model (all numbers illustrative) ---------- */
+  const SEG = [
+    { k: "car", name: "Cars", col: "--water", e20: 13.0, grow: 1.15, eff: 0.75, ce: 1.02, ch: 1.40, cf: 0.0010, ek: 1 / 3, hk: 0.55, bw: 1.0, ban: 0.10 },
+    { k: "truck", name: "Trucks", col: "--energy", e20: 6.0, grow: 1.40, eff: 0.85, ce: 1.15, ch: 1.18, cf: 0.0012, ek: 1 / 2.5, hk: 0.60, bw: 0.5, ban: 0.25 },
+    { k: "air", name: "Planes", col: "--climate", e20: 2.5, grow: 1.50, eff: 0.80, ce: null, ch: 1.60, cf: 0.0015, ek: null, hk: 0.90, bw: 1.0, ban: null },
+    { k: "ship", name: "Ships & rail", col: "--data", e20: 2.3, grow: 1.20, eff: 0.85, ce: 1.25, ch: 1.30, cf: 0.0015, ek: 1 / 2, hk: 0.70, bw: 0.3, ban: null }
+  ];
+  const LAM = 12, EF = 72, B20 = 0.05, TWH = 278;
+  function run(x) {
+    const m = 1 - 0.6 * x.t, mh = 1 - 0.4 * x.t, want = Math.min(0.9, 0.05 + x.p / 400);
+    let b = want, out = [];
+    for (let it = 0; it < 3; it++) {
+      out = SEG.map((s) => {
+        const E = s.e20 * s.grow * s.eff * (1 - x.bd * s.bw);
+        const c = [1 + s.cf * x.p * (1 - b) + 0.12 * b, s.ce ? 1 + (s.ce - 1) * m : Infinity, 1 + (s.ch - 1) * mh];
+        const mn = Math.min(...c), w = c.map((v) => (isFinite(v) ? Math.exp(-LAM * (v - mn)) : 0)), W = w.reduce((a, v) => a + v, 0);
+        let sh = w.map((v) => v / W);
+        if (x.ban && s.ban != null && sh[0] > s.ban) { const ex = sh[0] - s.ban, r = sh[1] + sh[2]; sh = [s.ban, sh[1] + ex * sh[1] / r, sh[2] + ex * sh[2] / r]; }
+        return { s, E, sh, liq: E * sh[0], el: s.ek ? E * sh[1] * s.ek : 0, h2: E * sh[2] * s.hk };
+      });
+      const liq = out.reduce((a, o) => a + o.liq, 0);
+      b = Math.min(want, x.bio / Math.max(liq, 1e-6));
+    }
+    const liq = out.reduce((a, o) => a + o.liq, 0), co2 = out.map((o) => o.liq * (1 - b) * EF), tot = co2.reduce((a, v) => a + v, 0);
+    const c20 = SEG.map((s) => s.e20 * (1 - B20) * EF);
+    return { b, out, co2, tot, c20, t20: c20.reduce((a, v) => a + v, 0), fos: liq * (1 - b), bio: liq * b, el: out.reduce((a, o) => a + o.el, 0), h2: out.reduce((a, o) => a + o.h2, 0) };
+  }
+  window.NZ = { run };
+
+  const PRE = {
+    "Reference": { p: 0, t: 0, bd: 0, ban: false, bio: 3 },
+    "Net-Zero": { p: 100, t: 0, bd: 0, ban: false, bio: 3 },
+    "Behavior": { p: 100, t: 0, bd: 0.15, ban: false, bio: 3 },
+    "Technology": { p: 100, t: 0.7, bd: 0, ban: false, bio: 3 },
+    "Policy": { p: 100, t: 0, bd: 0, ban: true, bio: 3 },
+    "All Advanced": { p: 100, t: 0.7, bd: 0.15, ban: true, bio: 3 }
+  };
+  const REF = run(PRE["Reference"]);
+  const rP = document.getElementById("r-p"), rT = document.getElementById("r-t"), rB = document.getElementById("r-b"), rS = document.getElementById("r-s"), rBan = document.getElementById("r-ban");
+  const preEl = document.getElementById("x-pre");
+  let preName = "Net-Zero";
+  preEl.innerHTML = Object.keys(PRE).map((k) => `<button class="btn quiet" type="button" data-v="${k}" aria-pressed="${k === preName}">${k}</button>`).join("");
+  function setPre(k) {
+    const x = PRE[k]; preName = k;
+    rP.value = x.p; rT.value = Math.round(x.t * 100); rB.value = Math.round(x.bd * 100); rS.value = x.bio; rBan.checked = x.ban;
+    draw();
+  }
+  preEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setPre(b.dataset.v); });
+  [rP, rT, rB, rS].forEach((r) => r.addEventListener("input", () => { preName = null; draw(); }));
+  rBan.addEventListener("change", () => { preName = null; draw(); });
+  legend(document.getElementById("x-leg"), SEG.map((s) => [s.name, s.col]));
+
+  function state() { return { p: +rP.value, t: +rT.value / 100, bd: +rB.value / 100, bio: +rS.value, ban: rBan.checked }; }
+
+  function draw() {
+    const x = state(), R = run(x);
+    preEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === preName));
+    document.getElementById("o-p").textContent = "$" + x.p + " per t CO₂";
+    document.getElementById("o-t").textContent = Math.round(x.t * 100) + "%";
+    document.getElementById("o-b").textContent = Math.round(x.bd * 100) + "%";
+    document.getElementById("o-s").textContent = x.bio.toFixed(1) + " EJ";
+
+    /* stacked bars */
+    const cnv = document.getElementById("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.8 : 0.42);
+    const box = { x0: 62, y0: 14, x1: w - 10, y1: h - 40 };
+    const cols = [["2020", R.c20], ["2050 Reference", REF.co2], ["2050 your settings", R.co2]];
+    const { Y } = axes(ctx, box, [0, 3], [0, 1800], { xticks: [], yfmt: (v) => Math.round(v), ylab: "transport CO₂, Mt" });
+    const bw = (box.x1 - box.x0) / 3;
+    cols.forEach(([lab, arr], i) => {
+      const x0 = box.x0 + i * bw + bw * 0.22, ww = bw * 0.56; let acc = 0;
+      arr.forEach((v, j) => { ctx.fillStyle = cv(SEG[j].col); ctx.fillRect(x0, Y(acc + v), ww, Math.max(0, Y(acc) - Y(acc + v))); acc += v; });
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "600 " + (narrow ? 12 : 13) + "px " + cv("--body");
+      ctx.fillText(Math.round(acc).toLocaleString("en-US") + " Mt", x0 + ww / 2, Y(acc) - 3);
+      ctx.fillStyle = cv("--muted"); ctx.textBaseline = "top"; ctx.font = (narrow ? "11px " : "12px ") + cv("--body");
+      const parts = lab.split(" "); ctx.fillText(parts[0], x0 + ww / 2, box.y1 + 6); if (parts[1]) ctx.fillText(parts.slice(1).join(" "), x0 + ww / 2, box.y1 + 21);
+    });
+
+    /* fuel mix */
+    const F = [["Petroleum", R.fos, "--climate"], ["Biofuel", R.bio, "--land"], ["Electricity", R.el, "--water"], ["Hydrogen", R.h2, "--economy"]], FT = F.reduce((a, f) => a + f[1], 0);
+    document.getElementById("x-mix").innerHTML = F.map(([n, v, c]) => { const pc = 100 * v / FT; return `<i style="width:${pc}%;background:${cv(c)}" title="${n}: ${v.toFixed(1)} EJ">${pc > 11 ? n + " " + v.toFixed(1) : pc > 5 ? v.toFixed(1) : ""}</i>`; }).join("");
+
+    /* stats */
+    const cut = 1 - R.tot / R.t20, air = R.co2[2] / R.tot, ev = R.out[0].sh[1], twh = R.el * TWH;
+    document.getElementById("s-cut").textContent = "−" + Math.round(100 * cut) + "%";
+    document.getElementById("s-air").textContent = Math.round(100 * air) + "%";
+    document.getElementById("s-ev").textContent = Math.round(100 * ev) + "%";
+    document.getElementById("s-el").textContent = Math.round(twh).toLocaleString("en-US");
+    document.getElementById("s-left").textContent = Math.round(R.tot).toLocaleString("en-US");
+
+    /* readout */
+    let t;
+    if (x.p === 0 && !x.ban && x.t === 0 && x.bd === 0) t = `Reference: no carbon price. Transport CO₂ still falls ${Math.round(100 * cut)}%, because engines get more efficient and some EVs win on cost. The paper's Reference range: 1–40%, median 30%.`;
+    else {
+      const inRange = cut >= 0.22 && cut <= 0.87;
+      t = `Transport CO₂ falls ${Math.round(100 * cut)}% from 2020${inRange ? ", inside the paper's Net-Zero range of 22–87%" : cut > 0.87 ? ", deeper than any model in the paper's Net-Zero run (some reach this only in All Advanced)" : ", less than every model in the paper's Net-Zero run"}. `;
+      t += `${Math.round(100 * ev)}% of car travel is electric, but planes keep burning liquid fuel, so they are ${Math.round(100 * air)}% of what is left. `;
+      if (R.bio > R.el) t += "Biofuel tops electricity here, like GCAM-USA in the paper. ";
+      if (x.ban) t += "The sales ban pushes cars and trucks off liquid fuel faster than the price alone. ";
+      t += `The ${Math.round(R.tot)} Mt left must be balanced by carbon removal or deeper cuts elsewhere.`;
+    }
+    document.getElementById("x-read").textContent = t;
+    setDiagram(x, R, cut, ev, F, FT);
+  }
+  let rsT; window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(draw, 150); });
+
+  /* ---------- findings range bars (numbers from the paper's text) ---------- */
+  const RG = [
+    ["Transport, Reference (vs 2020)", 1, 40, 30, "--muted"],
+    ["Transport, Net-Zero (vs 2020)", 22, 87, 44, "--data"],
+    ["Transport, Net-Zero (vs 2005)", 27, 97, null, "--data"],
+    ["Transport, All Advanced (vs 2005)", 53, 100, null, "--land"],
+    ["Electricity, Net-Zero (vs 2005)", 75, 100, null, "--water"],
+    ["Industry, Net-Zero (vs 2005)", 68, 100, null, "--energy"],
+    ["Buildings, Net-Zero (vs 2005)", 34, 100, null, "--economy"]
+  ];
+  document.getElementById("f-range").innerHTML = RG.map(([n, lo, hi, md, c]) => `<div class="nz-rrow"><span>${n}</span><span class="nz-rtrack"><i style="left:${lo}%;width:${hi - lo}%;background:${cv(c)}"></i>${md != null ? `<b style="left:calc(${md}% - 1px)"></b>` : ""}</span><span class="nz-rval">${lo}–${n.startsWith("Electricity") ? "102" : hi}%${md != null ? " · " + md : ""}</span></div>`).join("");
+
+  /* ---------- animated diagram ---------- */
+  function setDiagram(x, R, cut, ev, F, FT) {
+    document.getElementById("d-price").textContent = "toy price: $" + x.p + " per t CO₂";
+    document.getElementById("d-ev").textContent = "toy: cars " + Math.round(100 * ev) + "% electric";
+    let acc = 25;
+    document.getElementById("d-mix").innerHTML = F.map(([n, v, c]) => { const ww = 200 * v / FT, s = `<rect x="${acc.toFixed(1)}" y="206" width="${ww.toFixed(1)}" height="18" fill="${cv(c)}"/>`; acc += ww; return s; }).join("");
+    document.getElementById("d-left").textContent = "toy leftover: " + Math.round(R.tot) + " Mt (cut " + Math.round(100 * cut) + "%)";
+    const rg = document.getElementById("d-rg"), md = document.getElementById("d-med"), refOnly = x.p === 0 && !x.ban && x.t === 0 && x.bd === 0;
+    const lo = refOnly ? 1 : 22, hi = refOnly ? 40 : 87, med = refOnly ? 30 : 44;
+    rg.setAttribute("x", (450 + 3.1 * lo).toFixed(1)); rg.setAttribute("width", (3.1 * (hi - lo)).toFixed(1)); md.setAttribute("x", (450 + 3.1 * med - 1.5).toFixed(1));
+    document.getElementById("d-rgt").textContent = refOnly ? "Reference: 1–40%, median 30% (12 models)" : "Net-Zero: 22–87%, median 44% (12 models)";
+  }
+  const TXT = [
+    "1 · Shared rules. EMF-37 gave every team the same scenarios: Reference, Net-Zero, and transport variants (Behavior, Technology, Policy, Tech & Policy, All Advanced). Inputs such as costs were not made the same.",
+    "2 · Net-zero cap → price. The cap says US CO₂ from all sectors must reach net zero by 2050. In GCAM this appears as a carbon price that rises until the cap holds. Every sector feels the same price.",
+    "3 · Service demand. Passenger-km and tonne-km grow with population and income. In GCAM, a higher cost of travel trims demand a little; the Behavior scenario cuts it on purpose.",
+    "4 · Mode choice. A logit splits travel between car, bus, rail, air, walking and cycling. Travel time counts as a cost, valued at the wage, so fast cars and planes stay popular. GCAM and GCAM-USA work out mode shift inside the model, but most models found little of it.",
+    "5 · Technology choice. Within each mode, a second logit picks ICE, hybrid, battery or fuel cell vehicles. The carbon price makes oil options dearer. Battery and fuel cell vehicles need 2–4 times less energy per km.",
+    "6 · Fuels. The vehicles draw on petroleum, biofuel, electricity or hydrogen. These link to the power sector, the land model (biofuel) and hydrogen production, so transport choices shift prices elsewhere.",
+    "7 · Leftover and removal. Some transport CO₂ stays in 2050, mostly planes and ships. Because the target is economy-wide, carbon removal (BECCS, direct air capture) and deeper cuts in power can balance it.",
+    "8 · Compare the models. Twelve answers give a range. In the Net-Zero run, transport CO₂ falls 22–87% from 2020, median 44%. All models agree that cars go electric; they disagree on trucks, planes and fuels."
+  ];
+  const svg = document.getElementById("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = document.getElementById("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; document.getElementById("d-play").textContent = "Play"; }
+  document.getElementById("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); document.getElementById("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3800);
+  });
+  document.getElementById("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  document.getElementById("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: one net-zero cap → one carbon price → transport demand, mode and technology choices → fuels → leftover CO₂ balanced by removal; twelve models doing this differently give a range of answers."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wire = document.getElementById("d-wire"), dot = document.getElementById("d-sig"), L = wire.getTotalLength ? wire.getTotalLength() : 0;
+  let t0 = null;
+  function flow(ts) { if (t0 === null) t0 = ts; const u = ((ts - t0) / 1800) % 1, pt = wire.getPointAtLength(u * L); dot.setAttribute("cx", pt.x.toFixed(1)); dot.setAttribute("cy", pt.y.toFixed(1)); requestAnimationFrame(flow); }
+  if (!still && L) requestAnimationFrame(flow);
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  setPre("Net-Zero");
+  quiz(document.getElementById("qz"));
+})();
+</script>
+</body></html>
