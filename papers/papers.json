@@ -589,5 +589,46 @@
     "a": "Inputs were not harmonised, so the range reflects real uncertainty in costs, fuels and choice rules, not error; the median (44%) is the middle model. The most robust finding is the one all models share: road passenger travel moves mostly to electric vehicles."
    }
   ]
+ },
+ {
+  "slug": "ethanol-freight-links",
+  "date": "2026-12-07",
+  "title": "Fuel has to be grown, dug up and shipped: does counting that change what more corn ethanol does?",
+  "citation": "Sampedro, J., Kyle, P., Ramig, C. W., Tanner, D., Huster, J. E. & Wise, M. A. (2021). Dynamic linking of upstream energy and freight demands for bio and fossil energy pathways in the Global Change Analysis Model. Applied Energy 302, 117580.",
+  "doi": "10.1016/j.apenergy.2021.117580",
+  "iam": "GCAM-T-2020 (modified GCAM 5.1, global with US detail)",
+  "topics": [
+   "freight",
+   "upstream linkages",
+   "tonne-km",
+   "corn ethanol",
+   "biofuels",
+   "oil and gas extraction energy",
+   "agricultural energy",
+   "international shipping",
+   "USA",
+   "partial equilibrium",
+   "model development",
+   "sensitivity analysis"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "ethanol-freight-links/index.html"
+  ],
+  "takeaways": [
+   "The authors added three links to GCAM: farm energy per tonne of crop, energy to extract oil and gas, and freight tonne-km per unit of crude, fuel or crop, so freight now responds to what is moved, not only to GDP.",
+   "Raising US corn ethanol from about 53 to 72 billion litres a year (2020–2030, flat to 2060; about 14 EJ extra) cut world crude output by about 16,200 PJ and raised gas by about 3,700 PJ; extra farm energy (+620 PJ) slightly outweighed the extraction energy saved (−520 PJ).",
+   "International shipping fell about 1.1% and US domestic freight about 0.7% (crude oil is shipping-heavy; fewer corn exports); the links roughly doubled the drop in US final energy (−570 vs −270 PJ) but barely changed world totals."
+  ],
+  "review": [
+   {
+    "q": "In Sampedro et al. (2021), why did more US corn ethanol reduce international shipping even though corn must be trucked to biorefineries?",
+    "a": "Ethanol replaced petrol made from crude oil, which needs far more tonne-km per unit of energy (roughly 18 times more than ethanol or refined fuels), and the USA exported less corn; biorefineries sit near cornfields, so ethanol travels short distances."
+   },
+   {
+    "q": "Two of the new links nearly cancelled in the corn ethanol shock. Which ones, and which was larger?",
+    "a": "Extra farm energy for growing corn (about +620 PJ over 2020–2060) and the energy saved by extracting less oil (about −520 PJ); farm energy was slightly larger. Freight pointed one way: fewer tonne-km."
+   }
+  ]
  }
 ]

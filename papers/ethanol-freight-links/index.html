@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: fuel has to be grown, dug up and shipped (GCAM-T, corn ethanol) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Sampedro et al. (2021), Applied Energy: adding farm energy, oil and gas extraction energy and freight tonne-km to GCAM, tested with more US corn ethanol.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.et-tog { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.pl-ctrls.et-tog label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
+.et-range { display: flex; flex-direction: column; gap: 4px; min-width: 220px; flex: 1; }
+.et-range input[type=range] { width: 100%; }
+.et-range output { font-family: var(--mono, monospace); font-weight: 600; }
+.tscroll { overflow-x: auto; }
+@media (max-width: 520px) { .pl-ctrls label, .et-range { width: 100%; min-width: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 16 · Transport fuels · Freight · GCAM-T (GCAM 5.1) · USA and world</p>
+<h1>Fuel has to be grown, dug up and shipped: does counting that change what more corn ethanol does?</h1>
+<p>A hands-on companion to <b>Sampedro et al. (2021)</b>. The authors add three "hidden" energy and freight links to GCAM: energy used on <b>farms</b>, energy used to <b>pump oil and gas</b>, and the <b>tonne-km of freight</b> needed to move fuels and crops. Then they test the new links with one simple shock: the USA blends more <b>corn ethanol</b> into car fuel. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.apenergy.2021.117580" target="_blank" rel="noopener">Applied Energy 302, 117580 (2021)</a>, free full text on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9447409/" target="_blank" rel="noopener">PubMed Central</a>. Builds on: <a href="../freight-global/index.html">study 6</a> (freight grows with GDP) and <a href="../biojet-aviation/index.html">study 7</a> (biofuel for planes). New idea today: in older GCAM, freight demand ignored how much fuel and food has to be moved. This paper makes it respond.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Standard GCAM left out three things: the fuel that farms burn, the energy used to extract oil and gas, and the freight needed to move fuels and crops, so the authors built a version (GCAM-T) where these grow and shrink with the goods themselves.</li>
+<li>They tested it by raising US corn ethanol from about 53 to about 72 billion litres a year between 2020 and 2030, then holding it there to 2060, and compared runs with and without the new links.</li>
+<li>Less crude oil meant less energy for extraction and less shipping, but extra corn meant more farm energy; overall the links changed world energy totals very little, yet they roughly doubled the drop in US final energy and showed shipping falling by about 1%.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what an <b>upstream linkage</b> is, and name the three the paper adds to GCAM.</li>
+<li>…explain why replacing petrol with corn ethanol <b>cuts international shipping</b> even though corn must be trucked to biorefineries.</li>
+<li>…add up a simple <b>energy ledger</b> (oil saved, gas used, farm energy, extraction energy, freight energy) and say which items nearly cancel.</li>
+<li>…tell the difference between a <b>small effect on world totals</b> and a <b>big effect on one sector or country</b>, and why both matter.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model. It links energy, land, water and climate for 32 world regions (and hundreds of land areas) in 5-year steps.</span></div>
+<div><b>GCAM-T</b><span>The authors' modified GCAM 5.1, with the new links added. "T" hints at transport and trade.</span></div>
+<div><b>Partial equilibrium model</b><span>A model that balances supply and demand in some markets (energy, land, crops) but not the whole economy. GCAM is one.</span></div>
+<div><b>Upstream</b><span>Everything that happens before a product reaches you: growing, mining, refining, moving it.</span></div>
+<div><b>Linkage</b><span>A rule that says "each unit of this good needs so much of that input". Here: farm energy per tonne of crop, extraction energy per unit of oil or gas, tonne-km per unit of fuel.</span></div>
+<div><b>Coefficient</b><span>The fixed number inside a linkage, for example 0.61 GJ of farm energy per tonne of corn.</span></div>
+<div><b>Corn ethanol</b><span>An alcohol made by fermenting corn. In the USA it is blended into petrol for cars.</span></div>
+<div><b>Biorefinery</b><span>The plant that turns corn into ethanol. It burns natural gas for heat and to dry leftovers.</span></div>
+<div><b>DDGS</b><span>Dried distillers' grains with solubles: the protein-rich leftover from ethanol plants, sold as animal feed.</span></div>
+<div><b>Crude oil</b><span>Oil as it comes out of the ground, before refining. It is shipped long distances around the world.</span></div>
+<div><b>Refined liquids</b><span>Petrol, diesel and jet fuel made from crude oil at a refinery.</span></div>
+<div><b>Extraction energy</b><span>Energy used to get oil and gas out of the ground, for example gas burned to run pumps.</span></div>
+<div><b>Farm (agricultural) energy</b><span>Diesel and other fuel used on farms: tractors, harvesters, drying grain.</span></div>
+<div><b>Freight</b><span>Moving goods, not people: trucks, trains, barges, ships.</span></div>
+<div><b>Tonne-km</b><span>One tonne of goods moved one kilometre. The unit of freight service.</span></div>
+<div><b>Domestic vs international freight</b><span>Domestic: inside the USA (trucks, trains, barges). International: between regions, mostly ocean ships.</span></div>
+<div><b>Final energy</b><span>Energy delivered to users: fuel at the pump, power at the plug, diesel on the farm.</span></div>
+<div><b>Shock</b><span>A change the modellers force into the model to see how the system reacts. Here: more corn ethanol.</span></div>
+<div><b>Baseline</b><span>The run without the shock, used as the yardstick.</span></div>
+<div><b>withLink / noLink</b><span>The paper's names for runs with and without the three new linkages.</span></div>
+<div><b>Cumulative</b><span>Added up over all years, here 2020–2060.</span></div>
+<div><b>SSP2</b><span>"Middle of the road" future for population and GDP. All runs use it.</span></div>
+<div><b>PJ and EJ</b><span>Energy units. 1 EJ (exajoule) = 1,000 PJ (petajoules). The world uses roughly 600 EJ a year.</span></div>
+<div><b>Life cycle assessment (LCA)</b><span>Counting all the energy and emissions of one product from cradle to grave. Static: it does not let markets react.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> if GCAM also counts the energy for farming and for pumping oil and gas, and the freight for moving fuels and crops, does a bioenergy policy (more US corn ethanol) look different?</p>
+<p class="lead"><b>Why it matters:</b> in older GCAM, freight was a <b>final demand</b> driven by GDP. Ship less crude oil, and freight did not notice. Grow more corn, and farm diesel did not change. Life cycle studies do count such things, but they freeze the world and cannot show markets reacting. These links bring the two views together, which matters most when biofuels or other fuels grow very large.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../freight-global/index.html">study 6</a>, freight tonne-km followed GDP, whatever was being shipped. Today's paper adds a second driver: <b>what</b> is shipped. Crude oil travels far by sea; ethanol made near cornfields travels short distances. In <a href="../biojet-aviation/index.html">study 7</a>, biofuel cleaned up planes; here you see the extra farm and freight energy that biofuels bring with them.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. Grey dashed arrows are links GCAM already had. <b>Red</b> text marks the three new links; <b>red</b> arrows show goods (corn, ethanol, crude oil) that now create freight demand.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 410" role="img" aria-label="Diagram: an ethanol shock raises demand for corn ethanol; corn farms grow more corn and use more farm energy (new link); biorefineries use natural gas; ethanol replaces petrol, so less crude oil is refined and extracted; extraction energy falls (new link); freight tonne-km follows the amounts of crude, fuels and crops moved (new link); final energy and markets rebalance; withLink and noLink runs are compared.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--climate)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="160" height="100" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="90" y="44" text-anchor="middle" font-weight="700">Ethanol shock</text><text x="90" y="64" text-anchor="middle" font-size="11">US corn ethanol</text><text x="90" y="80" text-anchor="middle" font-size="11">≈53 → ≈72 billion L/yr</text><text x="90" y="96" text-anchor="middle" font-size="11">2020–2030, then flat</text><text x="90" y="112" text-anchor="middle" font-size="11">to 2060</text></g>
+<g class="em-step" data-i="1"><rect x="200" y="20" width="170" height="100" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="285" y="44" text-anchor="middle" font-weight="700">Corn farms</text><text x="285" y="64" text-anchor="middle" font-size="11">more corn, a bit less</text><text x="285" y="80" text-anchor="middle" font-size="11">soy and other crops</text><text x="285" y="100" text-anchor="middle" font-size="11" fill="var(--climate)" font-weight="700">NEW: farm energy</text><text x="285" y="114" text-anchor="middle" font-size="11" fill="var(--climate)">per tonne of crop</text></g>
+<g class="em-step" data-i="2"><rect x="400" y="20" width="170" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="485" y="44" text-anchor="middle" font-weight="700">Biorefinery</text><text x="485" y="64" text-anchor="middle" font-size="11">corn → ethanol + DDGS</text><text x="485" y="80" text-anchor="middle" font-size="11">burns natural gas</text><text x="485" y="96" text-anchor="middle" font-size="11">for heat and drying</text><text x="485" y="112" text-anchor="middle" font-size="11">(already in GCAM)</text></g>
+<g class="em-step" data-i="3"><rect x="600" y="20" width="190" height="100" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="695" y="44" text-anchor="middle" font-weight="700">Car fuel</text><text x="695" y="64" text-anchor="middle" font-size="11">ethanol replaces</text><text x="695" y="80" text-anchor="middle" font-size="11">some petrol, so</text><text x="695" y="96" text-anchor="middle" font-size="11">refineries need</text><text x="695" y="112" text-anchor="middle" font-size="11">less crude oil</text></g>
+<g class="em-step" data-i="4"><rect x="600" y="180" width="190" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="695" y="204" text-anchor="middle" font-weight="700">Oil and gas fields</text><text x="695" y="224" text-anchor="middle" font-size="11">less crude, more gas</text><text x="695" y="240" text-anchor="middle" font-size="11">(for biorefineries)</text><text x="695" y="260" text-anchor="middle" font-size="11" fill="var(--climate)" font-weight="700">NEW: extraction energy</text><text x="695" y="274" text-anchor="middle" font-size="11" fill="var(--climate)">per unit of oil or gas</text></g>
+<g class="em-step" data-i="5"><rect x="330" y="180" width="240" height="100" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="450" y="204" text-anchor="middle" font-weight="700">Freight</text><text x="450" y="224" text-anchor="middle" font-size="11">trucks, trains, barges (domestic)</text><text x="450" y="240" text-anchor="middle" font-size="11">ocean ships (international)</text><text x="450" y="260" text-anchor="middle" font-size="11" fill="var(--climate)" font-weight="700">NEW: tonne-km per unit</text><text x="450" y="274" text-anchor="middle" font-size="11" fill="var(--climate)">of crude, fuels and crops</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="180" width="290" height="100" rx="10" fill="var(--card)" stroke="var(--ink)"/><text x="155" y="204" text-anchor="middle" font-weight="700">Markets rebalance</text><text x="155" y="224" text-anchor="middle" font-size="11">prices of oil, gas, crops and freight</text><text x="155" y="240" text-anchor="middle" font-size="11">shift; other regions react (less corn</text><text x="155" y="256" text-anchor="middle" font-size="11">imported, more crops grown abroad)</text><text x="155" y="272" text-anchor="middle" font-size="11">→ final energy by region and fuel</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="318" width="780" height="80" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="400" y="342" text-anchor="middle" font-weight="700">Four runs: Baseline or CornShock, each withLink or noLink</text><text x="400" y="362" text-anchor="middle" font-size="11">The effect of the shock = CornShock − Baseline. The effect of the new links = (withLink result) − (noLink result).</text><text x="400" y="380" text-anchor="middle" font-size="11">A sensitivity test tries ten shock sizes, from half to one and a half times the central shock.</text></g>
+<path class="pl-flow" d="M170 70 H196" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M370 70 H396" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M570 70 H596" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M695 120 V176" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M600 230 H574" stroke="var(--climate)" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<path class="pl-flow slow" d="M285 120 V150 H420 V176" stroke="var(--climate)" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path class="pl-flow slow" d="M485 120 V176" stroke="var(--climate)" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path class="pl-flow" d="M330 230 H304" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M155 280 V314" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>What is special in this paper</h4><p>Each new link is just a <b>coefficient</b> that multiplies an amount of goods. Two examples from the paper: about 0.61 GJ of farm energy per tonne of corn, and crude oil needing far more tonne-km per unit of energy than refined fuels or ethanol (about 50,000 against 2,800 in the paper's units, so roughly 18 times more). Because the coefficients sit <b>inside</b> GCAM, freight and farm energy now move whenever prices change what is grown, pumped or shipped. Pipelines are left out.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: an energy ledger for extra ethanol</h2>
+<p class="lead">Set how much <b>extra ethanol</b> a country makes each year and how much <b>oil</b> each unit replaces. Then switch the three new links on and off. The bars show what changes in one year. Green bars save energy, red bars use more. The two grey bars at the bottom compare the total <b>without</b> and <b>with</b> the links.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>All coefficients here are made up for teaching. They are tuned so the <b>pattern</b> looks like the paper's (farm energy a bit larger than the extraction saving, shipping falling more than domestic freight, links changing the total only a little). It is <b>not</b> GCAM data, and it has no prices or market reactions.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls">
+<label class="et-range">Extra ethanol: <output id="o-e">1.0 EJ per year</output><input type="range" id="x-e" min="0.2" max="2" step="0.1" value="1"></label>
+<label class="et-range">Oil replaced per unit of ethanol: <output id="o-d">1.10</output><input type="range" id="x-d" min="0.8" max="1.3" step="0.05" value="1.1"></label>
+</div>
+<div class="pl-ctrls et-tog">
+<label><input type="checkbox" id="x-l1" checked> Link 1: farm energy</label>
+<label><input type="checkbox" id="x-l2" checked> Link 2: extraction energy</label>
+<label><input type="checkbox" id="x-l3" checked> Link 3: freight</label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Bar chart of energy changes from extra ethanol: oil not used, gas for biorefineries, farm energy, extraction energy, freight energy, and totals without and with links"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-int">–</b><span>international tonne-km (ships), billion per year</span></div>
+<div class="pl-stat"><b id="s-dom">–</b><span>domestic tonne-km (trucks, trains, barges), billion per year</span></div>
+<div class="pl-stat"><b id="s-ratio">–</b><span>extra farm energy ÷ extraction energy saved</span></div>
+<div class="pl-stat"><b id="s-diff">–</b><span>how much the links change the net saving</span></div>
+</div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li><b>Oil not used</b> = extra ethanol × oil replaced per unit. Above 1 means each unit of ethanol also saves some refinery energy.</li>
+<li><b>Gas for biorefineries</b> = 0.26 × extra ethanol. Always counted (GCAM had this before).</li>
+<li><b>Link 1, farm energy</b> = 0.045 × extra ethanol (more corn grown, a little less of other crops).</li>
+<li><b>Link 2, extraction energy</b> = 0.045 × change in oil + 0.05 × change in gas. Less oil saves pump energy; more gas costs a little.</li>
+<li><b>Link 3, freight.</b> International: −330 billion tonne-km per EJ of oil replaced (crude not shipped) and −57 per EJ of ethanol (fewer corn exports). Domestic: +60 per EJ of ethanol (corn trucked to plants) and −118 per EJ of oil replaced (less crude and petrol moved inland). Freight energy: 0.06 PJ per billion tonne-km by ship, 0.4 by truck, train and barge.</li>
+<li><b>Totals.</b> Without links = oil + biorefinery gas. With links = that plus whichever links are switched on.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers are cumulative changes over 2020–2060, CornShock minus Baseline, with the links switched on. The extra ethanol adds up to about 14 EJ.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>Less crude, more gas</h4><p>World crude oil output fell by about 16,200 PJ. Natural gas output rose by about 3,700 PJ, mostly because biorefineries burn gas. Net fossil output fell by about 12,500 PJ.</p></div>
+<div class="pl-card"><h4>Pumping saves a little</h4><p>Less oil to pump saved about 520 PJ of extraction energy, roughly 4% of the drop in fossil output.</p></div>
+<div class="pl-card"><h4>Farming costs a little more</h4><p>US corn farms used about 670 PJ more energy, while soy and other US crops used about 160 PJ less. Other regions used about 110 PJ more. World farm energy rose about 620 PJ.</p></div>
+<div class="pl-card"><h4>Farm beats pump</h4><p>So the extra farm energy (about 620 PJ) was <b>larger</b> than the extraction energy saved (about 520 PJ). The two nearly cancel.</p></div>
+<div class="pl-card"><h4>Less shipping</h4><p>International shipping fell by about 6,000 billion tonne-km (1.1%). Crude oil needs a lot of shipping, and the USA exported less corn.</p></div>
+<div class="pl-card"><h4>Less domestic freight too</h4><p>US domestic freight fell by about 1,000 billion tonne-km (0.7%). Biorefineries sit near cornfields, so ethanol and DDGS travel short distances.</p></div>
+<div class="pl-card"><h4>US energy: links double the drop</h4><p>US final energy fell about 570 PJ with the links but only about 270 PJ without them. Outside the USA, the change was about +270 PJ either way.</p></div>
+<div class="pl-card"><h4>Small for the world</h4><p>The difference the links make is tiny compared with world energy use over 40 years. The authors expect it to matter more for much larger shocks.</p></div>
+<div class="pl-card"><h4>Scales smoothly</h4><p>Across ten shock sizes (half to one and a half times), the effects per unit of ethanol stayed fairly steady, so the results scale roughly in proportion.</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Cumulative change, 2020–2060 (rounded)</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>World crude oil output</td><td>about −16,200 PJ</td></tr>
+<tr><td>World natural gas output</td><td>about +3,700 PJ</td></tr>
+<tr><td>Energy to extract oil and gas (new link)</td><td>about −520 PJ</td></tr>
+<tr><td>World farm energy (new link)</td><td>about +620 PJ</td></tr>
+<tr><td>International shipping (new link)</td><td>about −6,000 billion tonne-km (−1.1%)</td></tr>
+<tr><td>US domestic freight (new link)</td><td>about −1,000 billion tonne-km (−0.7%)</td></tr>
+<tr><td>US final energy: withLink vs noLink</td><td>−570 PJ vs −270 PJ</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: the "hidden" energy around a biofuel partly cancels out (more farming, less pumping), while the freight effect points one way: <b>fewer tonne-km</b>, because crude oil is so shipping-heavy. For one shock this size the world barely notices. For a future with very large biofuel or hydrogen trade, these links could change which fuels look best.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex" id="p1">
+<h3>Prediction 1</h3>
+<p>More corn ethanol means more farm energy, but less oil means less energy for pumping. Over 2020–2060, which was bigger?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">Extra farm energy</button><button class="btn quiet" type="button">Extraction energy saved</button><button class="btn quiet" type="button">Both were zero</button></div>
+<p class="pl-check em-reveal" hidden><b>Extra farm energy</b>, about 620 PJ against about 520 PJ saved at oil and gas fields. They nearly cancel. In the explorer, look at the "farm ÷ extraction" number: it stays a little above 1 at the default settings.</p>
+</div>
+<div class="pl-ex" id="p2">
+<h3>Prediction 2</h3>
+<p>Corn has to be trucked to biorefineries. What happened to <b>international shipping</b>?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">It rose</button><button class="btn quiet" type="button">It fell</button><button class="btn quiet" type="button">No change</button></div>
+<p class="pl-check em-reveal" hidden><b>It fell</b>, by about 1.1%. Ships carry crude oil across oceans; less oil means fewer tanker trips. The USA also exported less corn. Corn trucking happens inside the country, and biorefineries are close to the fields. Try the explorer: switch Link 3 off and on and watch the freight bar.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: do the two energy links cancel?</h2>
+<div class="pl-ex" data-answer="85" data-tol="0.06" data-show="+85 PJ (the saving shrinks by 85 PJ)">
+<h3>How much do farm and extraction energy change the saving?</h3>
+<p>Use these <b>illustrative</b> numbers for one year. A country makes <b>10 EJ</b> of extra ethanol.</p>
+<ul class="prose">
+<li>Each unit of ethanol replaces 1.1 units of oil, so oil use falls by 11 EJ.</li>
+<li>Biorefineries burn 2.6 EJ more natural gas.</li>
+<li>Farm energy: 0.045 per unit of ethanol.</li>
+<li>Extraction energy: 0.045 per unit of oil, 0.05 per unit of gas.</li>
+</ul>
+<p>Leave freight out. What is the <b>net change</b> from links 1 and 2 together, in PJ? (Positive means they use more energy and shrink the saving.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="PJ, e.g. 120" aria-label="Your answer in PJ"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Work in PJ (1 EJ = 1,000 PJ). Farm energy goes up. For extraction, oil goes <i>down</i> (a saving) and gas goes <i>up</i> (a cost). Add the three pieces with their signs.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Piece</th><th>Working</th><th>Change (PJ)</th></tr>
+<tr><td>Farm energy</td><td>0.045 × 10,000</td><td>+450</td></tr>
+<tr><td>Extraction, less oil</td><td>0.045 × (−11,000)</td><td>−495</td></tr>
+<tr><td>Extraction, more gas</td><td>0.05 × 2,600</td><td>+130</td></tr>
+<tr><td>Net of links 1 and 2</td><td>450 − 495 + 130</td><td><b>+85</b></td></tr></table>
+<p>The two links nearly cancel: +85 PJ is under 1% of the 8,400 PJ net saving (11,000 − 2,600). Same story as the paper, where farm energy (about +620 PJ) slightly beat the extraction saving (about −520 PJ). Freight, link 3, then pushes the other way and adds a saving.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What is an \"upstream linkage\" in this paper?","o":["A pipeline that carries ethanol uphill","A rule linking the amount of a good to the energy or freight needed to supply it","A link between GCAM and a climate model","A trade agreement between regions"],"a":1,"e":"Each linkage is a coefficient: farm energy per tonne of crop, extraction energy per unit of oil or gas, or tonne-km per unit of a fuel or crop."},
+{"q":"Before this paper, how was freight demand set in GCAM?","o":["By the amount of oil and crops shipped","Mostly by GDP and population, as a final demand","It was not in GCAM at all","By a fixed number of ships"],"a":1,"e":"Freight was a final demand driven by the economy (as in study 6). The new link makes it respond to how much crude, fuel and crops must be moved."},
+{"q":"Why did international shipping fall when the USA made more corn ethanol?","o":["Ethanol is shipped by plane","Less crude oil was shipped, and the USA exported less corn","Ships switched to ethanol","GCAM banned tankers"],"a":1,"e":"Crude oil needs far more tonne-km per unit of energy than ethanol, which is made near cornfields. Fewer corn exports also cut shipping."},
+{"q":"Why did natural gas output rise in the ethanol shock?","o":["Cars burn gas instead of petrol","Biorefineries burn natural gas for heat and drying","Gas fields replaced oil fields for no reason","Ships run on gas"],"a":1,"e":"Making ethanol needs process heat and drying of the leftovers (DDGS), mostly from natural gas. World gas output rose about 3,700 PJ over 2020–2060."},
+{"q":"What did the links do to the drop in US final energy from the ethanol shock?","o":["Nothing at all","Roughly doubled it (about −570 PJ vs −270 PJ)","Turned it into a rise","Made it ten times bigger"],"a":1,"e":"With the links, the US drop was about 570 PJ; without, about 270 PJ. For the whole world, though, the difference is tiny compared with total energy use."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Rough freight data.</b> Distances and modes for each commodity are estimates built from limited data, so the tonne-km coefficients are uncertain.</li>
+<li><b>Same numbers everywhere.</b> Every region gets the same energy needed to extract oil and gas. In reality, oil sands and deep offshore fields need much more than easy onshore wells.</li>
+<li><b>No pipelines.</b> Energy used to push oil and gas through pipelines is left out.</li>
+<li><b>Too flexible supply.</b> GCAM-T has no capital stocks or reserves for fossil fuels, so production can shift between regions more easily than in real life.</li>
+<li><b>A small shock.</b> The ethanol increase is small next to world energy use, so the links barely show in global totals. The scenarios are illustrations, not forecasts.</li>
+<li><b>Energy, not emissions.</b> The paper reports energy and freight, not detailed CO₂ results or land-use emissions from growing more corn.</li>
+<li><b>Open question:</b> how much would these links matter for a really big change, such as a world trading large amounts of biomass, hydrogen or ammonia by ship?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The freight branch (trucks, rail, ships) whose demand this paper links to goods moved.</span></li>
+<li><a href="../../modules/land-food-bioenergy.html">Land, food and bioenergy</a><span class="why">Where corn for ethanol is grown, and how crops compete for land.</span></li>
+<li><a href="../../modules/energy-supply.html">Energy supply</a><span class="why">Oil, gas and refining: the supply side that loses crude and gains gas in this shock.</span></li>
+<li><a href="../../modules/markets-and-solving.html">Markets and solving</a><span class="why">How GCAM finds prices so that every market, freight included, balances.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How fuels and crops share markets when prices change.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Shock vs baseline, and "with links" vs "without links" as paired runs.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Partial equilibrium, general equilibrium and life cycle tools, and what each one misses.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: why freight is hard to clean up (study 6)</h3><p>In Muratori et al. (2017), which lever cut freight CO₂ most under a strict carbon price?</p><details><summary>Show answer</summary><div class="pl-sol">Lower carbon intensity of liquid fuel, especially biofuels made with CCS. Price-driven drops in freight came second, and mode shift was small. Today's paper reminds you that biofuels also bring extra farm energy and freight with them.</div></details></div>
+<div class="pl-ex"><h3>From: biojet fuel for planes (study 7)</h3><p>In Wise et al. (2017), why did a carbon price cut aviation CO₂ so little when only fossil jet fuel was available?</p><details><summary>Show answer</summary><div class="pl-sol">Planes had no clean fuel to switch to, so the only response was flying less; CO₂ per litre stayed the same.</div></details></div>
+<div class="pl-ex"><h3>From: same EVs, four grids (study 14)</h3><p>In Ou et al. (2021), why did the same high-EV path cut 2050 US CO₂ by about 10% in one grid pathway but only 1% in another?</p><details><summary>Show answer</summary><div class="pl-sol">The benefit depends on what makes the extra electricity: renewable-only additions or falling state caps keep it clean, while fossil-only additions emit nearly as much as the petrol saved. Same lesson today: what happens upstream decides the real effect of a fuel switch.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Sampedro, J., Kyle, P., Ramig, C. W., Tanner, D., Huster, J. E. &amp; Wise, M. A. (2021). Dynamic linking of upstream energy and freight demands for bio and fossil energy pathways in the Global Change Analysis Model. <i>Applied Energy</i> 302, 117580. <a href="https://doi.org/10.1016/j.apenergy.2021.117580" target="_blank" rel="noopener">doi:10.1016/j.apenergy.2021.117580</a>.</li>
+<li>Free full text: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9447409/" target="_blank" rel="noopener">PubMed Central, PMC9447409</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above lists a few rounded numbers reported in the text. The explorer is a teaching toy, not the paper's model.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Sampedro et al. (2021), Applied Energy 302, 117580. Charts use an illustrative toy model, not the paper's data. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz } = window.PL;
+  /* ---------- toy model (all numbers illustrative) ---------- */
+  function model(o) {
+    const E = o.E * 1000, oil = -o.d * E, gas = 0.26 * E;
+    const farm = o.l1 ? 0.045 * E : 0;
+    const extr = o.l2 ? 0.045 * oil + 0.05 * gas : 0;
+    const tInt = o.l3 ? -330 * o.d * o.E - 57 * o.E : 0, tDom = o.l3 ? 60 * o.E - 118 * o.d * o.E : 0;
+    const frE = 0.06 * tInt + 0.4 * tDom;
+    const without = oil + gas, withL = without + farm + extr + frE;
+    return { oil, gas, farm, extr, frE, tInt, tDom, without, withL, farmFull: 0.045 * E, extrFull: 0.045 * oil + 0.05 * gas };
+  }
+  window.ET = { model };
+
+  const st = { E: 1, d: 1.1, l1: true, l2: true, l3: true };
+  const $ = (id) => document.getElementById(id);
+  $("x-e").addEventListener("input", (e) => { st.E = +e.target.value; draw(); });
+  $("x-d").addEventListener("input", (e) => { st.d = +e.target.value; draw(); });
+  ["l1", "l2", "l3"].forEach((k) => $("x-" + k).addEventListener("change", (e) => { st[k] = e.target.checked; draw(); }));
+  const f0 = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString("en-US");
+
+  function draw() {
+    const r = model(st);
+    $("o-e").textContent = st.E.toFixed(1) + " EJ per year";
+    $("o-d").textContent = st.d.toFixed(2);
+    const rows = [
+      ["Oil not used", r.oil, true], ["Gas for biorefineries", r.gas, true],
+      ["Link 1: farm energy", r.farm, st.l1], ["Link 2: extraction energy", r.extr, st.l2], ["Link 3: freight energy", r.frE, st.l3],
+      ["Total without links", r.without, true, "tot"], ["Total with links on", r.withL, true, "tot"]
+    ];
+    const cnv = $("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.95 : 0.5);
+    const labW = narrow ? 128 : 190, x0 = labW + 8, x1 = w - (narrow ? 58 : 80), top = 16, bot = h - 34;
+    const vmin = -2700, vmax = 600;
+    const X = (v) => x0 + (v - vmin) / (vmax - vmin) * (x1 - x0);
+    const rh = (bot - top) / rows.length;
+    ctx.font = (narrow ? "11px " : "12px ") + cv("--body");
+    // grid
+    ctx.strokeStyle = cv("--grid"); ctx.fillStyle = cv("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineWidth = 1;
+    for (const v of (narrow ? [-2000, 0] : [-2500, -2000, -1500, -1000, -500, 0, 500])) { ctx.beginPath(); ctx.moveTo(X(v), top); ctx.lineTo(X(v), bot); ctx.stroke(); ctx.fillText(f0(v), X(v), bot + 4); }
+    ctx.fillText("change in energy, PJ per year (toy)", (x0 + x1) / 2, bot + 18);
+    ctx.strokeStyle = cv("--ink"); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), top - 4); ctx.lineTo(X(0), bot); ctx.stroke();
+    rows.forEach(([lab, v, on, kind], i) => {
+      const y = top + i * rh + rh * 0.18, bh = rh * 0.64;
+      if (kind === "tot" && i === 5) { ctx.strokeStyle = cv("--line"); ctx.beginPath(); ctx.moveTo(4, top + i * rh); ctx.lineTo(w - 4, top + i * rh); ctx.stroke(); }
+      ctx.fillStyle = on ? cv("--ink") : cv("--muted"); ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.font = (kind ? "700 " : "") + (narrow ? "11px " : "12.5px ") + cv("--body");
+      ctx.fillText(lab, labW, y + bh / 2);
+      const vc = Math.max(vmin, Math.min(vmax, v));
+      ctx.fillStyle = kind ? cv("--ink-soft") : v < 0 ? cv("--land") : cv("--climate");
+      if (!on) ctx.globalAlpha = 0.25;
+      const xa = X(Math.min(0, vc)), xb = X(Math.max(0, vc));
+      ctx.fillRect(xa, y, Math.max(xb - xa, on ? 1.5 : 0), bh); ctx.globalAlpha = 1;
+      ctx.fillStyle = on ? cv("--ink") : cv("--muted"); ctx.font = (narrow ? "11px " : "12px ") + cv("--body");
+      const txt = on ? f0(v) + " PJ" : "off";
+      if (v < 0 && xa - x0 > 70) { ctx.textAlign = "right"; ctx.fillText(txt, xa - 4, y + bh / 2); }
+      else { ctx.textAlign = "left"; ctx.fillText(txt, xb + 4, y + bh / 2); }
+    });
+    $("s-int").textContent = st.l3 ? f0(r.tInt) : "link off";
+    $("s-dom").textContent = st.l3 ? f0(r.tDom) : "link off";
+    $("s-ratio").textContent = (r.farmFull / -r.extrFull).toFixed(2);
+    const diff = (r.withL - r.without) / Math.abs(r.without) * 100;
+    $("s-diff").textContent = Math.abs(diff) < 0.05 ? "0%" : (diff > 0 ? "saving −" : "saving +") + Math.abs(diff).toFixed(1) + "%";
+    let txt = `${st.E.toFixed(1)} EJ of extra ethanol replaces ${(st.E * st.d).toFixed(2)} EJ of oil. Without the links, energy use falls by ${Math.abs(Math.round(r.without)).toLocaleString("en-US")} PJ; with the links switched on, by ${Math.abs(Math.round(r.withL)).toLocaleString("en-US")} PJ. `;
+    if (!st.l1 && !st.l2 && !st.l3) txt += "All links are off: this is how older GCAM saw it.";
+    else if (st.l1 && st.l2 && !st.l3) txt += "Farm energy and extraction energy nearly cancel, so the total hardly moves.";
+    else if (st.l3) txt += "The freight link adds a saving, mostly because crude oil no longer has to cross the ocean.";
+    else txt += "With only one energy link on, the total moves a little one way. Switch both on to see them nearly cancel.";
+    if (st.d < 0.95) txt += " With less oil replaced per unit, extraction and shipping savings shrink, and farm energy wins more clearly.";
+    $("x-read").textContent = txt;
+  }
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+  draw();
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · The shock. The modellers force US corn ethanol up from about 53 to about 72 billion litres a year between 2020 and 2030, then keep it flat to 2060. About 14 EJ extra in total.",
+    "2 · Corn farms. More corn is grown, partly in place of soy and other crops. NEW link: every tonne of crop needs farm energy (about 0.61 GJ per tonne of corn), so farm diesel now rises with corn.",
+    "3 · Biorefinery. Corn becomes ethanol plus DDGS, a feed. The plant burns natural gas for heat and drying. GCAM already counted this.",
+    "4 · Car fuel. Ethanol is blended into petrol, so refineries need less crude oil.",
+    "5 · Oil and gas fields. Less crude is pumped, a bit more gas. NEW link: each unit of oil or gas takes some energy to extract, so less oil saves pump energy.",
+    "6 · Freight. NEW link: each unit of crude, fuel or crop needs tonne-km. Crude crosses oceans; ethanol and corn mostly stay near the farms. So freight now depends on what is moved, not only on GDP.",
+    "7 · Markets rebalance. GCAM adjusts prices so every market clears. Other regions import less US corn and grow more themselves. The result is final energy by region and fuel.",
+    "8 · Four runs. Baseline or CornShock, each with or without the links. Comparing them shows the shock's effect and how much the new links change it."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3400);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole chain: ethanol shock → corn farms (farm energy) → biorefinery (gas) → less petrol and crude → oil and gas fields (extraction energy) → freight (tonne-km per good) → markets rebalance → withLink vs noLink."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>
