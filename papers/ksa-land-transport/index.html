@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: cutting land-transport CO2 in Saudi Arabia (GCAM-KSA) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Kamboj et al. (2026), Energy and Climate Change: four policy scenarios for Saudi Arabia's road and rail transport to 2060 in GCAM-KSA, with fuel price reform, public transport, clean vehicles and scrappage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.et-tog { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.pl-ctrls.et-tog label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
+.et-range { display: flex; flex-direction: column; gap: 4px; min-width: 220px; flex: 1; }
+.et-range input[type=range] { width: 100%; }
+.et-range output { font-family: var(--mono, monospace); font-weight: 600; }
+.tscroll { overflow-x: auto; }
+@media (max-width: 520px) { .pl-ctrls label, .et-range { width: 100%; min-width: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 17 · Policy packages · Mode shift · Clean vehicles · GCAM-KSA · Saudi Arabia</p>
+<h1>Cheap fuel, big cars, long roads: how far can policy cut Saudi Arabia's road and rail CO₂ by 2060?</h1>
+<p>A hands-on companion to <b>Kamboj et al. (2026)</b>. The authors use <b>GCAM-KSA</b>, a version of GCAM with Saudi Arabia as its own region, to test four policy futures for <b>land transport</b> (cars, buses, trucks and trains). The policies are: higher fuel prices, efficiency standards, more buses and trains, cleaner vehicles, and scrapping old cars. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.egycc.2026.100245" target="_blank" rel="noopener">Energy and Climate Change 7, 100245 (2026)</a>, open access. Builds on: <a href="../rail-shift-global/index.html">study 10</a> (shifting travel to rail), <a href="../zev-subsidy-korea/index.html">study 9</a> (a national clean-car policy in a country GCAM) and <a href="../decompose-passenger/index.html">study 8</a> (splitting a CO₂ cut into pieces). New idea today: a <b>package</b> of policies, and why the pieces do not simply add up.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Saudi Arabia's road and rail transport runs almost entirely on oil, so the authors used GCAM-KSA to compare four futures to 2060: no policy, today's policies, an "Ambition" package and a stronger "Ambition+" package.</li>
+<li>Today's policies (efficiency standards and the fuel price reforms of 2016–2018) already keep land-transport CO₂ about 15% below the no-policy path in 2025 and about 35% below it in 2060, but emissions still creep upward.</li>
+<li>Only Ambition+ (deregulated fuel prices, many more buses and trains, clean cars and trucks with barriers removed, and scrapping cars older than 15 years) bends CO₂ down steeply, to about 36 Mt in 2060, roughly 80% below the today's-policies path.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain how a <b>fuel price</b> works on transport in GCAM in three ways at once: less travel, other modes, and other vehicle technologies.</li>
+<li>…name the four scenarios in the paper and say what each one adds.</li>
+<li>…read a <b>wedge chart</b> (a waterfall from a no-policy level down to what is left) and say which measures cut most.</li>
+<li>…explain why the cuts from separate measures <b>overlap</b>, so the package cuts less than the sum of its parts.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model. It links energy, land, water and climate for world regions in 5-year steps, and balances supply and demand in each market.</span></div>
+<div><b>GCAM-KSA</b><span>A version of GCAM where Saudi Arabia (KSA, the Kingdom of Saudi Arabia) is split out of the Middle East region and given its own data and policies. The authors' companion paper says it is built on GCAM 6.0.</span></div>
+<div><b>Land transport</b><span>Moving people and goods on the ground: cars, two- and three-wheelers, buses, trucks and trains. Planes and ships are not included in this paper.</span></div>
+<div><b>Passenger-km (pkm)</b><span>One person carried one kilometre. The unit of passenger travel.</span></div>
+<div><b>Tonne-km (tkm)</b><span>One tonne of goods carried one kilometre. The unit of freight.</span></div>
+<div><b>Service demand</b><span>How much travel or freight people want, in pkm or tkm. In GCAM it grows with income and population and shrinks a little when travel gets more expensive.</span></div>
+<div><b>Mode</b><span>The way you travel: car, bus, train, truck.</span></div>
+<div><b>Mode shift</b><span>Moving travel from one mode to another, for example from cars to buses and metro trains.</span></div>
+<div><b>Public transport</b><span>Buses, metro and trains that anyone can ride. Riyadh opened its metro in late 2024.</span></div>
+<div><b>Logit choice</b><span>GCAM's rule for sharing a market. Cheaper options get bigger shares, but no option takes everything.</span></div>
+<div><b>LDV</b><span>Light-duty vehicle: cars, SUVs and pick-ups for personal use.</span></div>
+<div><b>HDV, HDT</b><span>Heavy-duty vehicle or heavy-duty truck: big lorries and buses.</span></div>
+<div><b>ICE</b><span>Internal combustion engine: a vehicle that burns petrol or diesel.</span></div>
+<div><b>Hybrid</b><span>A petrol or diesel vehicle with a small battery that saves fuel. It still burns oil.</span></div>
+<div><b>BEV</b><span>Battery electric vehicle. No tailpipe CO₂.</span></div>
+<div><b>FCEV</b><span>Fuel cell electric vehicle. Runs on hydrogen. No tailpipe CO₂.</span></div>
+<div><b>Clean vehicle</b><span>Here: BEVs and FCEVs.</span></div>
+<div><b>Tailpipe (direct) CO₂</b><span>CO₂ coming out of vehicles. This paper counts only this, not CO₂ from power plants or hydrogen plants.</span></div>
+<div><b>Fuel subsidy</b><span>When the government keeps fuel prices below market prices. Saudi petrol was very cheap until reforms in 2016 and 2018.</span></div>
+<div><b>Price deregulation</b><span>Letting fuel prices follow the market instead of fixing them. In Ambition+ this is complete by 2030.</span></div>
+<div><b>CAFE standard</b><span>Corporate Average Fuel Economy: a rule that the average new car sold must use less than a set amount of fuel per km. Saudi Arabia has one.</span></div>
+<div><b>Scrappage rule</b><span>A rule that takes old vehicles off the road. In Ambition+, combustion vehicles older than 15 years must be scrapped from 2030.</span></div>
+<div><b>Vehicle stock and turnover</b><span>The stock is all vehicles on the road. Turnover is how fast old ones are replaced by new ones. Slow turnover means new sales take years to change the stock.</span></div>
+<div><b>Barrier removal</b><span>Fixing what holds clean vehicles back besides price: chargers, rules, dealers, servicing. The paper times this by 2035 for cars and 2040–2045 for heavy vehicles.</span></div>
+<div><b>Scenario</b><span>A consistent "what if" story run through the model. Not a forecast.</span></div>
+<div><b>Wedge (waterfall) chart</b><span>A chart that starts at one level and shows how much each measure removes, step by step, until only the remainder is left.</span></div>
+<div><b>Interaction (overlap)</b><span>When two measures act on the same emissions, the second one has less left to cut. So their joint effect is smaller than the sum of their separate effects.</span></div>
+<div><b>Mt CO₂</b><span>Million tonnes of carbon dioxide.</span></div>
+<div><b>Mboe</b><span>Million barrels of oil equivalent: an energy unit. One barrel of oil holds about 6.1 GJ.</span></div>
+<div><b>Net zero 2060</b><span>Saudi Arabia's national goal of net-zero greenhouse gas emissions by 2060.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> how much can Saudi Arabia cut tailpipe CO₂ from cars, buses, trucks and trains by 2060, and which policies do most of the work?</p>
+<p class="lead"><b>Why it matters:</b> in Saudi Arabia, transport uses about a quarter of final energy and gives about a quarter of energy CO₂, nearly all from oil on the roads. Fuel was very cheap for decades, cities were built around cars, and almost no freight went by rail. The country has a net-zero goal for 2060, a new Riyadh metro, freight rail lines and a target for clean cars in Riyadh. The paper asks whether these are enough, and what a stronger package would look like. Many other car-heavy, oil-rich countries face the same puzzle.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../rail-shift-global/index.html">study 10</a>, a carbon tax alone hardly moved people from cars to trains; a targeted rail policy was needed. Here the authors use <b>targets</b> for public transport, just like that. In <a href="../zev-subsidy-korea/index.html">study 9</a>, a purchase subsidy lowered the cost of electric cars inside the logit. Here, "removing barriers" plays a similar role. In <a href="../decompose-passenger/index.html">study 8</a>, you split a CO₂ cut into factors and met the <b>residual</b>. Today's <b>interaction</b> term is the same idea.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The bold <b>POLICY</b> lines show where each policy enters the model.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 420" role="img" aria-label="Diagram: population, income and fuel prices drive passenger and freight demand; a nested logit shares travel among cars, buses and trains, and freight among trucks and rail, with public transport targets; a technology logit shares new vehicles among combustion, hybrid, battery and fuel cell, with barrier removal; the vehicle stock turns over, faster with scrappage; fuels and efficiency standards set fuel use; tailpipe CO2 results; four scenarios are compared.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="170" height="100" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="95" y="44" text-anchor="middle" font-weight="700">Drivers</text><text x="95" y="64" text-anchor="middle" font-size="11">population, income</text><text x="95" y="82" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: fuel prices</text><text x="95" y="98" text-anchor="middle" font-size="11">subsidised → reformed</text><text x="95" y="112" text-anchor="middle" font-size="11">→ deregulated</text></g>
+<g class="em-step" data-i="1"><rect x="210" y="20" width="170" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="295" y="44" text-anchor="middle" font-weight="700">Service demand</text><text x="295" y="64" text-anchor="middle" font-size="11">passenger-km</text><text x="295" y="80" text-anchor="middle" font-size="11">tonne-km</text><text x="295" y="98" text-anchor="middle" font-size="11">grow with income,</text><text x="295" y="112" text-anchor="middle" font-size="11">dip a bit if travel costs more</text></g>
+<g class="em-step" data-i="2"><rect x="410" y="20" width="180" height="100" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="500" y="44" text-anchor="middle" font-weight="700">Mode choice (logit)</text><text x="500" y="64" text-anchor="middle" font-size="11">car vs bus vs train</text><text x="500" y="80" text-anchor="middle" font-size="11">truck vs freight rail</text><text x="500" y="100" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: public</text><text x="500" y="114" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">transport targets</text></g>
+<g class="em-step" data-i="3"><rect x="620" y="20" width="170" height="100" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="705" y="44" text-anchor="middle" font-weight="700">Technology (logit)</text><text x="705" y="64" text-anchor="middle" font-size="11">ICE, hybrid, BEV, FCEV</text><text x="705" y="80" text-anchor="middle" font-size="11">by cost per km</text><text x="705" y="100" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: clean-car</text><text x="705" y="114" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">target, barriers removed</text></g>
+<g class="em-step" data-i="4"><rect x="620" y="180" width="170" height="100" rx="10" fill="var(--card)" stroke="var(--ink)"/><text x="705" y="204" text-anchor="middle" font-weight="700">Vehicle stock</text><text x="705" y="224" text-anchor="middle" font-size="11">old vehicles retire</text><text x="705" y="240" text-anchor="middle" font-size="11">slowly (an S-curve)</text><text x="705" y="260" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: scrap ICE</text><text x="705" y="274" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">older than 15 years</text></g>
+<g class="em-step" data-i="5"><rect x="410" y="180" width="180" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="500" y="204" text-anchor="middle" font-weight="700">Fuel use</text><text x="500" y="224" text-anchor="middle" font-size="11">petrol, diesel,</text><text x="500" y="240" text-anchor="middle" font-size="11">electricity, hydrogen</text><text x="500" y="260" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: CAFE</text><text x="500" y="274" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">efficiency standards</text></g>
+<g class="em-step" data-i="6"><rect x="210" y="180" width="170" height="100" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="295" y="204" text-anchor="middle" font-weight="700">Tailpipe CO₂</text><text x="295" y="224" text-anchor="middle" font-size="11">oil burned × CO₂ per</text><text x="295" y="240" text-anchor="middle" font-size="11">unit; electricity and</text><text x="295" y="256" text-anchor="middle" font-size="11">hydrogen count zero</text><text x="295" y="272" text-anchor="middle" font-size="11">here (direct only)</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="318" width="780" height="88" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="400" y="342" text-anchor="middle" font-weight="700">Four scenarios, 2015–2060: No Policy → Baseline → Ambition → Ambition+</text><text x="400" y="362" text-anchor="middle" font-size="11">Each one keeps everything in the one before and adds more. Extra runs add one Ambition+ measure at a time to Ambition,</text><text x="400" y="380" text-anchor="middle" font-size="11">to see what each measure does alone and how much the measures overlap.</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="180" width="170" height="100" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="95" y="204" text-anchor="middle" font-weight="700">Feedback</text><text x="95" y="224" text-anchor="middle" font-size="11">cost per km of each</text><text x="95" y="240" text-anchor="middle" font-size="11">mode feeds back into</text><text x="95" y="256" text-anchor="middle" font-size="11">demand and mode</text><text x="95" y="272" text-anchor="middle" font-size="11">choice</text></g>
+<path class="pl-flow" d="M180 70 H206" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 70 H406" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M590 70 H616" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M705 120 V176" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M620 230 H594" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M410 230 H384" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M210 230 H184" stroke="var(--policy)" stroke-width="2.2" fill="none" marker-end="url(#arp)"/>
+<path class="pl-flow slow" d="M95 180 V124" stroke="var(--policy)" stroke-width="2.2" fill="none" marker-end="url(#arp)"/>
+<path class="pl-flow" d="M295 280 V314" stroke="var(--ink-soft)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>Why fuel price is such a strong lever</h4><p>In GCAM, the fuel price sits inside the <b>cost per km</b> of every combustion vehicle. Raise it, and three things happen together: total travel dips a little (service demand), buses and trains look relatively cheaper (mode logit), and electric vehicles look relatively cheaper (technology logit). One policy pulls three levers. That is why, in the paper, deregulating fuel prices was the single biggest add-on measure.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: build your own 2060 policy package</h2>
+<p class="lead">Start from a preset, then move the sliders. The coloured bar shows the toy model's land-transport CO₂ in 2060, split into <b>cars</b>, <b>buses and trains</b>, and <b>trucks</b>. The grey bars below show the paper's own GCAM-KSA results for the four scenarios, for comparison.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>The coloured bar comes from a made-up teaching model, tuned so its <b>pattern</b> looks like the paper's (No Policy near 280 Mt, the strongest package near 40 Mt, fuel price and clean vehicles as big levers, scrappage and extra public transport as smaller add-ons). It is <b>not</b> GCAM-KSA. Only the grey bars are the paper's results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls em-seg" id="x-pre" aria-label="Scenario presets"><button class="btn quiet" type="button" data-k="np">No Policy</button><button class="btn quiet" type="button" data-k="bl">Baseline</button><button class="btn quiet" type="button" data-k="am">Ambition</button><button class="btn quiet" type="button" data-k="ap">Ambition+</button></div>
+<div class="pl-ctrls">
+<label class="et-range">Fuel price (1 = old subsidised price): <output id="o-p">2.2×</output><input type="range" id="x-p" min="1" max="4" step="0.1" value="2.2"></label>
+<label class="et-range">Bus + rail share of passenger-km: <output id="o-s">25%</output><input type="range" id="x-s" min="0.05" max="0.5" step="0.01" value="0.25"></label>
+</div>
+<div class="pl-ctrls">
+<label class="et-range">Clean car extra cost (barriers): <output id="o-pc">60%</output><input type="range" id="x-pc" min="0" max="0.8" step="0.05" value="0.6"></label>
+<label class="et-range">Clean truck extra cost (barriers): <output id="o-pt">90%</output><input type="range" id="x-pt" min="0" max="1" step="0.05" value="0.9"></label>
+</div>
+<div class="pl-ctrls et-tog">
+<label><input type="checkbox" id="x-cafe" checked> Efficiency standards (CAFE)</label>
+<label><input type="checkbox" id="x-scrap"> Scrap combustion vehicles older than 15 years</label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Bar chart: toy model 2060 land-transport CO2 split into cars, buses and trains, and trucks, compared with the paper's four scenario results"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-car">–</b><span>clean share of new car sales (toy)</span></div>
+<div class="pl-stat"><b id="s-tr">–</b><span>clean share of new truck sales (toy)</span></div>
+<div class="pl-stat"><b id="s-pkm">–</b><span>passenger travel, billion pkm (toy)</span></div>
+<div class="pl-stat"><b id="s-cut">–</b><span>CO₂ below toy No Policy</span></div>
+</div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li><b>Demand.</b> Passenger travel = 1,250 × price<sup>−0.15</sup> billion pkm. Freight = 1,550 × price<sup>−0.08</sup> billion tkm. Higher fuel prices trim travel a little.</li>
+<li><b>Mode.</b> The slider sets the bus + rail share of passenger-km directly, like the paper's public transport targets. (The paper's 20% and 30% targets are defined in its own way; our slider is just a toy share.)</li>
+<li><b>Car technology logit.</b> Cost per pkm: combustion = 0.20 + 0.045 × price × efficiency; clean = 0.20 × (1 + extra cost) + 0.02. Clean share of sales = e<sup>−32·clean</sup> ÷ (e<sup>−32·clean</sup> + e<sup>−32·combustion</sup>). Efficiency = 0.72 with CAFE, 1 without.</li>
+<li><b>Truck technology logit.</b> Same idea per tkm: combustion = 0.05 + 0.016 × price × efficiency; clean = 0.05 × (1 + extra cost) + 0.008; logit exponent 70. Truck efficiency = 0.85 with CAFE.</li>
+<li><b>Stock.</b> Share of clean vehicles on the road in 2060 = sales share × 0.75, or × 0.95 with scrappage (old combustion vehicles leave faster).</li>
+<li><b>CO₂ (Mt).</b> Cars = car pkm × (1 − clean fleet) × 0.14 × efficiency. Buses and trains = bus-rail pkm × 0.035 × (1 − 0.6 × clean truck fleet) × truck efficiency. Trucks = freight × 0.85 × (1 − clean truck fleet) × 0.095 × truck efficiency.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">Numbers are for land transport only (road and rail), tailpipe CO₂, rounded. They come from the article and from the values in the authors' published figure data.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>No policy: almost doubles</h4><p>Without policy, land-transport CO₂ grows from about 140 Mt in 2015 to about 288 Mt in 2060. Energy use roughly doubles too, from about 333 to 684 Mboe.</p></div>
+<div class="pl-card"><h4>Today's policies help</h4><p>Efficiency standards and the fuel price reforms keep CO₂ about 15% below the no-policy path in 2025 (about 162 vs 190 Mt) and about 35% below in 2060 (187 vs 288 Mt).</p></div>
+<div class="pl-card"><h4>But still rising</h4><p>Under Baseline, CO₂ stays roughly flat from 2030 and then creeps up again, to about 187 Mt in 2060. Travel keeps growing faster than vehicles get cleaner.</p></div>
+<div class="pl-card"><h4>Ambition: a peak</h4><p>Adding a clean-car target in Riyadh and more public transport makes CO₂ fall slowly after 2025, to about 120 Mt in 2060.</p></div>
+<div class="pl-card"><h4>Ambition+: deep cut</h4><p>The full package brings CO₂ down to about 36 Mt in 2060, about 80% below Baseline. Energy use falls to about 217 Mboe, less than half of Baseline (458).</p></div>
+<div class="pl-card"><h4>Four big wedges</h4><p>From 288 Mt (no policy) to 36 Mt (Ambition+) in 2060: efficiency and fuel price reform cut about 71 Mt, public transport about 84, battery vehicles about 81 and fuel cell vehicles about 16.</p></div>
+<div class="pl-card"><h4>Price beats the rest</h4><p>Added one at a time to Ambition, fuel price deregulation cut most (about 43 Mt in 2060), then barrier removal for clean vehicles (about 38), scrappage (about 10) and the extra public transport (about 6).</p></div>
+<div class="pl-card"><h4>Overlap of about 12 Mt</h4><p>The four add-ons cut about 97 Mt when run one by one, but only about 84 Mt together. They act on the same cars and trucks, so they share some of the same cut.</p></div>
+<div class="pl-card"><h4>Cars switch first, trucks later</h4><p>In Ambition+, BEVs are about 55% of new car sales in 2030 and about 77% in 2040. Heavy trucks barely change before 2040, then reach about 62% BEV sales in 2050 and 77% in 2060.</p></div>
+<div class="pl-card"><h4>More rail, fewer car-km</h4><p>Passenger travel more than doubles from 2015 in every scenario. In 2060, Ambition+ has about 226 billion pkm by rail (Baseline about 95) and about 684 by car (Baseline about 840). Freight rail reaches about 400 billion tkm (Baseline about 220).</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Land-transport CO₂ (Mt, rounded)</th><th>2025</th><th>2040</th><th>2060</th></tr></thead>
+<tbody>
+<tr><td>No Policy</td><td>190</td><td>243</td><td>288</td></tr>
+<tr><td>Baseline (current policies)</td><td>162</td><td>170</td><td>187</td></tr>
+<tr><td>Ambition</td><td>162</td><td>134</td><td>120</td></tr>
+<tr><td>Ambition+</td><td>162</td><td>84</td><td>36</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: today's policies stop the doubling but not the growth. To cut deeply, the country would need to pull every lever at once: market fuel prices, a big shift to buses and trains, clean cars and trucks that are easy to buy and charge, and faster retirement of old vehicles. Cars can change quickly; heavy trucks are the slow part.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex" id="p1">
+<h3>Prediction 1</h3>
+<p>The authors take the Ambition scenario and add <b>one</b> extra measure at a time. Which single add-on cuts 2060 CO₂ the most?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">More public transport (20% → 30%)</button><button class="btn quiet" type="button">Scrapping old cars</button><button class="btn quiet" type="button">Deregulating fuel prices</button></div>
+<p class="pl-check em-reveal" hidden><b>Deregulating fuel prices</b>, about 43 Mt. Removing barriers to clean vehicles is close behind (about 38 Mt). Scrappage (about 10 Mt) and the extra public transport (about 6 Mt) are much smaller, because Ambition already has a lot of public transport, and scrappage only speeds up a switch that has to happen anyway. Fuel price works on demand, mode and technology at once. Try it in the explorer: from the Ambition preset, move only the fuel price slider.</p>
+</div>
+<div class="pl-ex" id="p2">
+<h3>Prediction 2</h3>
+<p>Run alone, the four add-ons cut about 97 Mt in total. When all four are added together (that is Ambition+), the cut is…</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">smaller than 97 Mt</button><button class="btn quiet" type="button">exactly 97 Mt</button><button class="btn quiet" type="button">bigger than 97 Mt</button></div>
+<p class="pl-check em-reveal" hidden><b>Smaller</b>: about 84 Mt (from 120 down to 36). Once fuel prices push people into electric cars, removing barriers for electric cars has fewer combustion cars left to replace. Measures that act on the same vehicles overlap. The gap, about 12 Mt, is the <b>interaction</b> term.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: find the overlap</h2>
+<div class="pl-ex" data-answer="24" data-tol="0.05" data-show="about 24 Mt (and the overlap is then 36.3 − 24.0 ≈ 12 Mt)">
+<h3>If the four add-ons simply added up, what would 2060 CO₂ be?</h3>
+<p>These numbers are the paper's 2060 results for land-transport CO₂ (rounded to one decimal):</p>
+<ul class="prose">
+<li>Ambition: <b>120.5 Mt</b>.</li>
+<li>Cut from each add-on run alone: fuel price deregulation <b>42.8</b>, clean-vehicle barrier removal <b>37.7</b>, scrappage <b>9.8</b>, more public transport <b>6.2</b> (all Mt).</li>
+<li>Ambition+ (all four together): <b>36.3 Mt</b>.</li>
+</ul>
+<p>Step 1: if the cuts simply added, what would 2060 CO₂ be, in Mt? (Step 2 is in the solution.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="Mt, e.g. 50" aria-label="Your answer in Mt"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Add the four separate cuts. Take the total away from the Ambition level.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>Sum of separate cuts</td><td>42.8 + 37.7 + 9.8 + 6.2</td><td>96.5 Mt</td></tr>
+<tr><td>CO₂ if cuts simply added</td><td>120.5 − 96.5</td><td><b>24.0 Mt</b></td></tr>
+<tr><td>Actual cut with all four</td><td>120.5 − 36.3</td><td>84.2 Mt</td></tr>
+<tr><td>Overlap (interaction)</td><td>96.5 − 84.2, or 36.3 − 24.0</td><td>12.3 Mt</td></tr></table>
+<p>About one-eighth of the "separate" cuts is double-counted. This is why you cannot just add up measures from different studies or different single-policy runs. The order you add them in also changes how big each wedge looks: public transport looks large in the wedge from No Policy (about 84 Mt) but small as the last add-on to Ambition (about 6 Mt).</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What is GCAM-KSA?","o":["A transport-only model of Riyadh","A version of GCAM with Saudi Arabia as its own region","A traffic simulation of Saudi highways","A life cycle database for cars"],"a":1,"e":"The authors split Saudi Arabia out of GCAM&apos;s Middle East region and gave it its own data and policies, keeping the rest of the world model around it."},
+{"q":"Which emissions does the paper count?","o":["Tailpipe CO₂ from road and rail vehicles","Life cycle CO₂ including battery making","CO₂ from planes and ships","All greenhouse gases in the economy"],"a":0,"e":"It counts direct (tailpipe) CO₂ from land transport. Electricity and hydrogen count as zero here, so power plant CO₂ is outside the box."},
+{"q":"Why can raising fuel prices cut CO₂ in three ways in GCAM?","o":["It changes the climate model","It raises the cost per km of combustion vehicles, which affects travel demand, mode choice and technology choice","It bans petrol cars","It only changes the number of trains"],"a":1,"e":"Fuel cost sits inside the cost per km. Higher cost trims travel a little, makes buses and trains relatively cheaper, and makes electric vehicles relatively cheaper in the logit."},
+{"q":"Under current policies (Baseline), what happens to land-transport CO₂ by 2060?","o":["It falls to zero","It stays about 35% below No Policy but still creeps up, to about 187 Mt","It doubles to about 290 Mt","It falls by 80%"],"a":1,"e":"Efficiency standards and fuel price reform cut a lot compared with no policy, but travel growth keeps CO₂ rising slowly after 2030."},
+{"q":"Why did heavy trucks switch to clean technology later than cars in Ambition+?","o":["Trucks are not in the model","Barriers for heavy vehicles are only removed by 2040–2045, and big trucks last long and cost more to electrify","Trucks already run on electricity","Scrappage only applies to trucks"],"a":1,"e":"The scenario removes barriers for cars by 2035 but for heavy vehicles only by 2040–2045. Heavy-truck BEV sales stay under 2% in 2040, then jump to about 62% in 2050."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Tailpipe only.</b> CO₂ from making electricity and hydrogen is not counted. If the grid still burns oil and gas, the real cut from electric vehicles is smaller.</li>
+<li><b>No planes or ships.</b> Aviation and shipping are left out, and they are the hardest parts of transport to clean up (see <a href="../biojet-aviation/index.html">study 7</a> and <a href="../zero-transport-global/index.html">study 5</a>).</li>
+<li><b>Targets, not behaviour.</b> Public transport shares are set as targets. The model does not explain how people would be persuaded to leave their cars in a hot, spread-out city.</li>
+<li><b>Barriers are assumed away.</b> "Removing barriers" is a modelling assumption with dates; the real work (chargers, grid, rules, dealers) is not modelled in detail.</li>
+<li><b>Price politics.</b> Full fuel price deregulation by 2030 is a big political step; the paper does not model who pays or how households react beyond the cost per km.</li>
+<li><b>Scenarios, not forecasts.</b> Results depend on cost and preference assumptions in the logits. Other models could give other numbers.</li>
+<li><b>Open question:</b> how much of the 36 Mt left in 2060 could go, and what would it take to reach net zero for the whole transport sector, planes and ships included?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">The passenger and freight nests, modes and technologies used by GCAM-KSA.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How cost per km shares travel among modes and vehicles among technologies.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">How targets, prices and standards are written into scenarios like No Policy to Ambition+.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Stacked scenarios, single-policy runs and how to compare them.</span></li>
+<li><a href="../../modules/stocks-flows-feedbacks.html">Stocks, flows and feedbacks</a><span class="why">Why new sales take years to change the vehicle stock, and what scrappage does.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Finer and wider</a><span class="why">Splitting out one country, as GCAM-KSA does, while keeping the world model around it.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM sits among integrated assessment models.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: half of all travel by electric train (study 10)</h3><p>In Chaturvedi &amp; Kim (2015), why did a strong carbon tax alone hardly raise the rail share in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed. Today's paper uses public transport targets for the same reason.</div></details></div>
+<div class="pl-ex"><h3>From: electric car subsidies in Korea (study 9)</h3><p>In Roh et al. (2020), how does a purchase subsidy change results in a GCAM logit?</p><details><summary>Show answer</summary><div class="pl-sol">It is subtracted from the technology's cost; the lower cost raises its logit score, so its share grows, but no option takes the whole market. In today's explorer, lowering the "clean car extra cost" slider does the same thing.</div></details></div>
+<div class="pl-ex"><h3>From: splitting passenger CO₂ into factors (study 8)</h3><p>In a Laspeyres decomposition, what is the residual?</p><details><summary>Show answer</summary><div class="pl-sol">The part of the total change not covered by the one-factor-at-a-time effects; it comes from factors changing together, and grows when several change a lot. Today's 12 Mt "interaction" between add-on policies is the same idea.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Kamboj, P., Bhatt, Y., Xu, X., Alswaina, F., Shetty, P. K., Arora, A. &amp; Hejazi, M. (2026). Pathways to decarbonizing land transport in Saudi Arabia: an integrated assessment of technologies and policy interventions. <i>Energy and Climate Change</i> 7, 100245. <a href="https://doi.org/10.1016/j.egycc.2026.100245" target="_blank" rel="noopener">doi:10.1016/j.egycc.2026.100245</a>.</li>
+<li>Authors' figure data and scenario definitions: <a href="https://github.com/puneetkmbj/ksa_transport_decarbonization_pathways" target="_blank" rel="noopener">ksa_transport_decarbonization_pathways (GitHub)</a>, data © KAPSARC, CC BY 4.0. The numbers on this page are rounded from these files.</li>
+<li>Background on GCAM-KSA and Saudi transport: Kamboj, P., Hejazi, M., Qiu, Y., Kyle, P. &amp; Iyer, G. (2024). <a href="https://apps.kapsarc.org/camp/assets/publications/Saudi%20Arabia%20Net-Zero%20GHG%20Emissions%20by%202060%20-Transformation%20of%20the%20Transport%20Sector.pdf" target="_blank" rel="noopener">Saudi Arabia net-zero GHG emissions by 2060: transformation of the transport sector</a>. KAPSARC discussion paper.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above lists a few rounded values from the authors' openly licensed figure data. The explorer's coloured bar is a teaching toy, not the paper's model. Note: in this automated run the publisher's web page could not be opened, so this study was written from the article's abstract and highlights, the authors' own repository and the companion discussion paper.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Kamboj et al. (2026), Energy and Climate Change 7, 100245. The explorer uses an illustrative toy model; grey comparison bars and the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz } = window.PL;
+  /* ---------- toy model (all numbers illustrative) ---------- */
+  const lg = (cA, cB, lam) => { const a = Math.exp(-lam * cA), b = Math.exp(-lam * cB); return b / (a + b); };
+  function model(o) {
+    const eff = o.cafe ? 0.72 : 1, effT = o.cafe ? 0.85 : 1;
+    const P = 1250 * Math.pow(o.p, -0.15), F = 1550 * Math.pow(o.p, -0.08);
+    const salesCar = lg(0.20 + 0.045 * o.p * eff, 0.20 * (1 + o.pc) + 0.02, 32);
+    const salesTr = lg(0.05 + 0.016 * o.p * effT, 0.05 * (1 + o.pt) + 0.008, 70);
+    const T = o.scrap ? 0.95 : 0.75, fC = salesCar * T, fT = salesTr * T;
+    const car = P * (1 - o.s) * (1 - fC) * 0.14 * eff;
+    const pt = P * o.s * 0.035 * (1 - 0.6 * fT) * effT;
+    const truck = F * 0.85 * (1 - fT) * 0.095 * effT;
+    return { P, F, salesCar, salesTr, car, pt, truck, tot: car + pt + truck };
+  }
+  const PRE = {
+    np: { p: 1, cafe: false, s: 0.08, pc: 0.6, pt: 0.9, scrap: false },
+    bl: { p: 2.2, cafe: true, s: 0.25, pc: 0.6, pt: 0.9, scrap: false },
+    am: { p: 2.2, cafe: true, s: 0.35, pc: 0.45, pt: 0.6, scrap: false },
+    ap: { p: 3.5, cafe: true, s: 0.42, pc: 0.15, pt: 0.25, scrap: true }
+  };
+  const PAPER = [["No Policy", 288], ["Baseline", 187], ["Ambition", 120], ["Ambition+", 36]];
+  const NP = model(PRE.np).tot;
+  window.KSA = { model, PRE };
+
+  const st = Object.assign({}, PRE.bl);
+  const $ = (id) => document.getElementById(id);
+  function sync() {
+    $("x-p").value = st.p; $("x-s").value = st.s; $("x-pc").value = st.pc; $("x-pt").value = st.pt;
+    $("x-cafe").checked = st.cafe; $("x-scrap").checked = st.scrap;
+  }
+  function mark(k) { document.querySelectorAll("#x-pre button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); }
+  document.querySelectorAll("#x-pre button").forEach((b) => b.addEventListener("click", () => { Object.assign(st, PRE[b.dataset.k]); sync(); mark(b.dataset.k); draw(); }));
+  [["x-p", "p"], ["x-s", "s"], ["x-pc", "pc"], ["x-pt", "pt"]].forEach(([id, k]) => $(id).addEventListener("input", (e) => { st[k] = +e.target.value; mark(""); draw(); }));
+  [["x-cafe", "cafe"], ["x-scrap", "scrap"]].forEach(([id, k]) => $(id).addEventListener("change", (e) => { st[k] = e.target.checked; mark(""); draw(); }));
+  const pct = (v) => Math.round(v * 100) + "%";
+
+  function draw() {
+    const r = model(st);
+    $("o-p").textContent = st.p.toFixed(1) + "×"; $("o-s").textContent = pct(st.s);
+    $("o-pc").textContent = pct(st.pc); $("o-pt").textContent = pct(st.pt);
+    const cnv = $("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.9 : 0.46);
+    const labW = narrow ? 92 : 150, x0 = labW + 8, x1 = w - (narrow ? 46 : 64), top = 14, bot = h - (narrow ? 66 : 52);
+    const vmax = 300, X = (v) => x0 + v / vmax * (x1 - x0);
+    const rows = 5, rh = (bot - top) / rows;
+    ctx.strokeStyle = cv("--grid"); ctx.fillStyle = cv("--muted"); ctx.lineWidth = 1; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.font = (narrow ? "11px " : "12px ") + cv("--body");
+    for (let v = 0; v <= vmax; v += (narrow ? 100 : 50)) { ctx.beginPath(); ctx.moveTo(X(v), top); ctx.lineTo(X(v), bot); ctx.stroke(); ctx.fillText(v, X(v), bot + 4); }
+    ctx.fillText("land-transport CO₂ in 2060, Mt", (x0 + x1) / 2, bot + 18);
+    // toy bar
+    const y0 = top + rh * 0.12, bh = rh * 0.76;
+    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = cv("--ink"); ctx.font = "700 " + (narrow ? "11px " : "12.5px ") + cv("--body");
+    ctx.fillText(narrow ? "Your toy" : "Your package (toy)", labW, y0 + bh / 2);
+    let x = 0;
+    [["car", "--climate"], ["pt", "--water"], ["truck", "--energy"]].forEach(([k, c]) => { ctx.fillStyle = cv(c); ctx.fillRect(X(x), y0, X(x + r[k]) - X(x), bh); x += r[k]; });
+    ctx.fillStyle = cv("--ink"); ctx.textAlign = "left"; ctx.font = "700 " + (narrow ? "11px " : "12px ") + cv("--body");
+    ctx.fillText(Math.round(r.tot) + " Mt", X(r.tot) + 4, y0 + bh / 2);
+    ctx.strokeStyle = cv("--line"); ctx.beginPath(); ctx.moveTo(4, top + rh); ctx.lineTo(w - 4, top + rh); ctx.stroke();
+    PAPER.forEach(([lab, v], i) => {
+      const y = top + (i + 1) * rh + rh * 0.22, b = rh * 0.56;
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "right"; ctx.font = (narrow ? "11px " : "12px ") + cv("--body");
+      ctx.fillText(narrow ? lab : "Paper: " + lab, labW, y + b / 2);
+      ctx.fillStyle = cv("--ink-soft"); ctx.globalAlpha = 0.45; ctx.fillRect(X(0), y, X(v) - X(0), b); ctx.globalAlpha = 1;
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "left"; ctx.fillText(v + " Mt", X(v) + 4, y + b / 2);
+    });
+    // legend
+    let ly = h - (narrow ? 28 : 14), lx = x0; ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.textBaseline = "middle";
+    [["Cars", "--climate"], ["Buses + trains", "--water"], ["Trucks", "--energy"], ["Paper (GCAM-KSA)", "--ink-soft"]].forEach(([t, c]) => {
+      const tw = ctx.measureText(t).width; if (lx + tw + 14 > w - 4) { lx = x0; ly += 16; }
+      ctx.fillStyle = cv(c); ctx.globalAlpha = c === "--ink-soft" ? 0.45 : 1; ctx.fillRect(lx, ly - 5, 10, 10); ctx.globalAlpha = 1;
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "left"; ctx.fillText(t, lx + 14, ly); lx += tw + 30;
+    });
+    $("s-car").textContent = pct(r.salesCar); $("s-tr").textContent = pct(r.salesTr);
+    $("s-pkm").textContent = Math.round(r.P).toLocaleString("en-US");
+    const cut = 1 - r.tot / NP; $("s-cut").textContent = cut > 0.005 ? pct(cut) : "0%";
+    const big = [["cars", r.car], ["trucks", r.truck], ["buses and trains", r.pt]].sort((a, b) => b[1] - a[1])[0][0];
+    let t = `Toy result: about ${Math.round(r.tot)} Mt in 2060. The biggest slice is ${big}. `;
+    if (r.salesCar > 0.6 && r.salesTr < 0.3) t += "Cars have switched, but trucks have not: lower the clean truck extra cost to finish the job.";
+    else if (st.p < 1.5 && st.pc > 0.4) t += "Cheap fuel keeps combustion cars the cheapest choice in the logit, so clean cars stay rare.";
+    else if (st.s > 0.38 && r.salesCar < 0.3) t += "Lots of buses and trains, but the remaining cars still burn oil: mode shift alone cannot go all the way.";
+    else if (r.tot < 60) t += "Every lever is pulled together, close to the paper's Ambition+ result.";
+    else t += "Try one lever at a time from the Ambition preset and compare how much each one cuts.";
+    $("x-read").textContent = t;
+  }
+  sync(); mark("bl");
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+  draw();
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · Drivers. Population and income grow, so people want more travel and more goods moved. Fuel prices are a policy: very cheap under the old subsidies, higher after the 2016 and 2018 reforms, and at market level if fully deregulated.",
+    "2 · Service demand. GCAM turns income and population into passenger-km and tonne-km. If the cost per km rises, demand dips a little (a price elasticity).",
+    "3 · Mode choice. A nested logit shares passenger travel among cars, buses and trains, and freight among trucks and rail, by cost per km (plus value of time for people). Public transport targets push buses and trains up.",
+    "4 · Technology choice. A second logit shares new vehicles among combustion, hybrid, battery electric and fuel cell, by cost per km. The clean-car target in Riyadh and removing barriers make clean vehicles easier to choose.",
+    "5 · Vehicle stock. Cars last many years, so new sales change the stock slowly. A scrappage rule (no combustion vehicle older than 15 years from 2030) speeds up turnover.",
+    "6 · Fuel use. Each vehicle type uses petrol, diesel, electricity or hydrogen. Efficiency standards (CAFE) cut fuel per km for new vehicles.",
+    "7 · Tailpipe CO₂ and feedback. CO₂ comes from the oil burned. The cost per km of each option feeds back into demand and mode choice, and GCAM solves all of it together.",
+    "8 · Four scenarios. No Policy, Baseline (current policies), Ambition and Ambition+ are stacked. Extra runs add one Ambition+ measure at a time to Ambition."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole chain: drivers and fuel prices → travel and freight demand → mode logit (with public transport targets) → technology logit (with clean-vehicle push) → vehicle stock (with scrappage) → fuel use (with efficiency standards) → tailpipe CO₂ → four stacked scenarios."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>

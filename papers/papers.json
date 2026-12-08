@@ -630,5 +630,49 @@
     "a": "Extra farm energy for growing corn (about +620 PJ over 2020–2060) and the energy saved by extracting less oil (about −520 PJ); farm energy was slightly larger. Freight pointed one way: fewer tonne-km."
    }
   ]
+ },
+ {
+  "slug": "ksa-land-transport",
+  "date": "2026-12-08",
+  "title": "Cheap fuel, big cars, long roads: how far can policy cut Saudi Arabia's road and rail CO2 by 2060?",
+  "citation": "Kamboj, P., Bhatt, Y., Xu, X., Alswaina, F., Shetty, P. K., Arora, A. & Hejazi, M. (2026). Pathways to decarbonizing land transport in Saudi Arabia: an integrated assessment of technologies and policy interventions. Energy and Climate Change 7, 100245.",
+  "doi": "10.1016/j.egycc.2026.100245",
+  "iam": "GCAM-KSA (GCAM with Saudi Arabia as its own region; built on GCAM 6.0)",
+  "topics": [
+   "Saudi Arabia",
+   "land transport",
+   "policy packages",
+   "fuel price reform",
+   "fuel subsidies",
+   "public transport",
+   "mode shift",
+   "clean vehicles",
+   "BEV",
+   "FCEV",
+   "scrappage",
+   "efficiency standards",
+   "freight rail",
+   "policy interaction",
+   "country model"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "ksa-land-transport/index.html"
+  ],
+  "takeaways": [
+   "Without policy, Saudi land-transport CO2 roughly doubles from about 140 Mt (2015) to 288 Mt (2060); current policies (efficiency standards and the 2016–2018 fuel price reforms) keep it about 15% lower in 2025 and 35% lower in 2060 (about 187 Mt), but it still creeps up.",
+   "The Ambition+ package (fuel prices deregulated by 2030, much more bus and rail travel, clean-vehicle barriers removed by 2035 for cars and 2040–45 for heavy vehicles, scrapping combustion vehicles older than 15 years) cuts 2060 CO2 to about 36 Mt, roughly 80% below Baseline; cars switch first (BEVs about 55% of new car sales in 2030), heavy trucks only after 2040.",
+   "Added one at a time to Ambition, fuel price deregulation cut most (about 43 Mt in 2060), then clean-vehicle barrier removal (about 38), scrappage (about 10) and extra public transport (about 6); together they cut about 84 Mt, not 97, because measures acting on the same vehicles overlap (an interaction of about 12 Mt)."
+  ],
+  "review": [
+   {
+    "q": "In Kamboj et al. (2026), why was fuel price deregulation the strongest single add-on policy for Saudi land transport in GCAM-KSA?",
+    "a": "Fuel cost sits inside the cost per km of every combustion vehicle, so a higher price trims travel demand, makes buses and trains relatively cheaper in the mode logit, and makes electric vehicles relatively cheaper in the technology logit: one policy pulls three levers."
+   },
+   {
+    "q": "Four add-on policies cut about 97 Mt when run separately but about 84 Mt together. What explains the gap, and what does it teach?",
+    "a": "The measures act on the same cars and trucks, so once one has replaced a combustion vehicle the next has less left to cut; this overlap (interaction) of about 12 Mt means policy effects from separate runs cannot simply be added, and wedge sizes depend on the order measures are added."
+   }
+  ]
  }
 ]
