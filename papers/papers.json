@@ -674,5 +674,49 @@
     "a": "The measures act on the same cars and trucks, so once one has replaced a combustion vehicle the next has less left to cut; this overlap (interaction) of about 12 Mt means policy effects from separate runs cannot simply be added, and wedge sizes depend on the order measures are added."
    }
   ]
+ },
+ {
+  "slug": "india-winwin-transport",
+  "date": "2026-12-09",
+  "title": "Cleaner air and less CO2 from India's roads: which transport policies win twice?",
+  "citation": "Dharmala, N., Kholod, N., Chaturvedi, V., Ghosh, P. P., Mathur, R., Bali, S., Behera, A., Chamola, S., Clarke, L., Evans, M., Horowitz, R., Jain, A., Koti, P. N., Paladugula, A. L., Qamar, S., Shekhar, S. & Srinivasan, S. (2022). Win-win transportation strategies for India: linking air pollution and climate mitigation. Energy and Climate Change 3, 100072.",
+  "doi": "10.1016/j.egycc.2022.100072",
+  "iam": "GCAM (run by PNNL and by CEEW) among five India models (with IMRT-TIMES, TERI-MARKAL and IRADe-IAM); versions not stated",
+  "topics": [
+   "India",
+   "road transport",
+   "air pollution",
+   "PM2.5",
+   "co-benefits",
+   "win-win",
+   "emission standards",
+   "Bharat Stage VI",
+   "electrification",
+   "grid carbon intensity",
+   "efficiency",
+   "biofuels",
+   "modal shift",
+   "two-wheelers",
+   "multi-model comparison"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "india-winwin-transport/index.html"
+  ],
+  "takeaways": [
+   "Five teams (two using GCAM) ran six road-transport scenarios for India to 2050; every measure cut both CO2 and PM2.5, but fuel efficiency gave the best combined cut (2050 energy 9–23% lower in four models, 48% in IRADe) and biofuels changed almost nothing.",
+   "Electrifying 2W, 3W, cars and buses gave the biggest PM2.5 cut, but with a carbon-heavy grid CO2 rises with the electric fleet until about 2040 and falls only as power gets cleaner: a win for air now, for climate later.",
+   "All measures together cut 2050 road energy by 26–54% and CO2 by 28–51% in four models (59% in IRADe); the strict BS VI standard holds PM2.5 down, but growing travel pushes it up again after about 2040–2045."
+  ],
+  "review": [
+   {
+    "q": "In Dharmala et al. (2022), why did switching from BS IV to BS VI vehicles cut PM2.5 a lot but leave CO2 almost unchanged?",
+    "a": "An emission standard lowers the pollutant per km (the emission factor), but the same amount of fuel is still burned, and CO2 depends on fuel burned times its carbon content."
+   },
+   {
+    "q": "Why did electrification give India's biggest PM2.5 cut but not a reliable CO2 cut before about 2040 (Dharmala et al. 2022)?",
+    "a": "Electric vehicles have no tailpipe emissions, and much travel is in cities, so street PM2.5 falls at once; but their electricity came mostly from coal, so CO2 moved to power plants and only fell as the grid decarbonised."
+   }
+  ]
  }
 ]

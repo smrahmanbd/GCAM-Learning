@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: cleaner air and less CO2 from India's roads (GCAM and four other models) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Dharmala et al. (2022), Energy and Climate Change: five Indian and US teams, two of them using GCAM, test efficiency, electrification, biofuels, mode shift and less travel for India's road transport, counting both CO2 and PM2.5.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.pl-sol table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pl-sol td, .pl-sol th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; }
+.et-tog { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.pl-ctrls.et-tog label { display: inline-flex; flex-direction: row; gap: 6px; align-items: center; }
+.et-range { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
+.et-range input[type=range] { width: 100%; }
+.et-range output { font-family: var(--mono, monospace); font-weight: 600; }
+.tscroll { overflow-x: auto; }
+.flowdot { fill: var(--ink); }
+@media (max-width: 520px) { .pl-ctrls label, .et-range { width: 100%; min-width: 0; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 18 · Air pollution and CO₂ · Co-benefits · Multi-model · GCAM · India</p>
+<h1>Cleaner air and less CO₂ from India's roads: which transport policies win twice?</h1>
+<p>A hands-on companion to <b>Dharmala et al. (2022)</b>. Five research teams, two of them using <b>GCAM</b>, tested the same six policy scenarios for <b>road transport in India</b> up to 2050. For each policy they counted two things: <b>CO₂</b> (climate) and <b>PM2.5</b> (fine particles that harm health). A policy that cuts both is a <b>win-win</b>. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.egycc.2022.100072" target="_blank" rel="noopener">Energy and Climate Change 3, 100072 (2022)</a>; free author manuscript on <a href="https://www.osti.gov/pages/biblio/1907951" target="_blank" rel="noopener">DOE PAGES</a>. Builds on: <a href="../zev-subsidy-korea/index.html">study 9</a> (electric cars and air pollution in Korea), <a href="../ev-grid-pathways-usa/index.html">study 14</a> (electric cars only help if the grid is clean) and <a href="../netzero-transport-usa/index.html">study 15</a> (reading a multi-model range). New idea today: judging each policy on <b>two goals at once</b>, on a "win-win map".</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>India's cities have some of the dirtiest air in the world, and its road transport energy use is growing fast. So five teams (two using GCAM) modelled six road-transport policy scenarios to 2050 and counted both CO₂ and PM2.5.</li>
+<li>Every policy cut both, but by different amounts: better fuel efficiency gave the best all-round cut, electric vehicles gave the biggest PM2.5 cut, and biofuels hardly changed either.</li>
+<li>Electric vehicles only cut CO₂ once the power grid is clean; putting all measures together cut 2050 road CO₂ by about 28–59% compared with no new policy, depending on the model.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what a <b>co-benefit</b> is, and read a <b>win-win map</b> with CO₂ change on one axis and PM2.5 change on the other.</li>
+<li>…say why electric vehicles always cut <b>tailpipe</b> PM2.5 but cut CO₂ only when the <b>grid</b> is clean.</li>
+<li>…explain how <b>emission standards</b> (Bharat Stage IV and VI) change PM2.5 without changing CO₂.</li>
+<li>…read a <b>multi-model range</b> such as "28–59%" and say why the models disagree.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model. It links economy, energy, land, water and climate for world regions in 5-year steps, and balances supply and demand in each market.</span></div>
+<div><b>Multi-model study</b><span>Several teams run their own models with the same storylines and inputs, then compare. Agreement means a result is robust; disagreement shows uncertainty.</span></div>
+<div><b>IMRT (TIMES)</b><span>India Multi-Region TIMES, the model used by the CSTEP team. A bottom-up model that picks the cheapest mix of technologies.</span></div>
+<div><b>TERI-MARKAL</b><span>The TERI team's model: a linear program that picks the least-cost energy system over time.</span></div>
+<div><b>IRADe-IAM</b><span>The IRADe team's model. Unlike the others, it works out GDP inside the model.</span></div>
+<div><b>PM2.5</b><span>Particulate matter smaller than 2.5 micrometres: tiny bits of soot and dust that go deep into the lungs. A major health risk.</span></div>
+<div><b>CO₂</b><span>Carbon dioxide, the main gas that warms the climate. Comes from burning petrol, diesel, coal and gas.</span></div>
+<div><b>Co-benefit</b><span>A good side effect. A climate policy that also cleans the air has an air-quality co-benefit.</span></div>
+<div><b>Win-win</b><span>A policy that cuts both CO₂ and PM2.5.</span></div>
+<div><b>Trade-off</b><span>When a policy helps one goal but hurts the other, for example electric cars on a coal-heavy grid: cleaner air in the city, but more CO₂ at the power plant.</span></div>
+<div><b>Tailpipe (exhaust) emissions</b><span>What comes out of the vehicle itself. Electric vehicles have none.</span></div>
+<div><b>Emission factor</b><span>How much of a pollutant comes out per unit of activity, for example grams of PM2.5 per km driven.</span></div>
+<div><b>Bharat Stage (BS) IV, VI</b><span>India's vehicle emission standards. BS VI (from 2020) roughly matches Europe's Euro 6 / Euro VI and allows far less soot than BS IV.</span></div>
+<div><b>Fleet penetration</b><span>How fast a new kind of vehicle spreads through all vehicles on the road. Old vehicles stay for years, so it is slow.</span></div>
+<div><b>2W, 3W</b><span>Two-wheelers (scooters, motorbikes) and three-wheelers (auto-rickshaws). In 2017, two-wheelers were 74% of India's road vehicles.</span></div>
+<div><b>Mode, modal shift</b><span>A mode is a way to travel (car, bus, 2W). Modal shift moves travel from one mode to another, here from private vehicles to buses.</span></div>
+<div><b>Passenger-km, tonne-km</b><span>One person, or one tonne of goods, moved one kilometre. The units of travel demand.</span></div>
+<div><b>Service demand</b><span>How much travel or freight people want, in passenger-km or tonne-km. It grows with income and population.</span></div>
+<div><b>Electrification</b><span>Switching vehicles from petrol or diesel to electricity. In this paper: 2W, 3W, cars and buses.</span></div>
+<div><b>Grid carbon intensity</b><span>CO₂ per unit of electricity, for example grams per kWh. High with coal power, low with solar, wind, hydro or nuclear.</span></div>
+<div><b>Biofuel</b><span>Fuel made from plants, such as ethanol mixed into petrol. Here called "alternative fuels".</span></div>
+<div><b>Energy security</b><span>Being less dependent on imported oil.</span></div>
+<div><b>Reference scenario</b><span>The "no new policy" path everything else is compared with. Here it already includes BS VI spreading through the fleet.</span></div>
+<div><b>Comprehensive scenario</b><span>All five single measures switched on together.</span></div>
+<div><b>NDC, net zero 2070</b><span>India's climate pledges: a lower emissions intensity of GDP by 2030, and net-zero emissions by 2070 (announced at COP26 in 2021).</span></div>
+<div><b>Partial equilibrium</b><span>A model that balances supply and demand in energy and land markets but takes GDP as given. GCAM is one.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> which road-transport policies cut <b>both</b> CO₂ and PM2.5 in India up to 2050, by how much, and do different models agree?</p>
+<p class="lead"><b>Why it matters:</b> in 2020, 15 of the world's 20 most polluted cities (by PM2.5) were in India. The number of registered vehicles grows about 10% a year, and transport energy use more than tripled since 2000. India has an air goal (20–30% less particulate pollution by 2024) and climate goals (net zero by 2070). If one policy can serve both goals, it is easier to pay for and easier to win support for. If a policy helps one goal but hurts the other, planners need to know.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../zev-subsidy-korea/index.html">study 9</a>, GCAM-Korea linked electric cars to air pollutants, and trucks turned out to matter a lot. In <a href="../ev-grid-pathways-usa/index.html">study 14</a>, the same electric cars cut CO₂ a lot or hardly at all, depending on the grid. In <a href="../netzero-transport-usa/index.html">study 15</a>, twelve models gave a wide range, and the shared result was the robust one. Today's paper puts all three ideas together, for a country where two-wheelers, three-wheelers and buses carry most people.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The red <b>POLICY</b> labels show where each of the five measures enters. The moving dots are energy flowing from vehicles to the two outputs.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 440" role="img" aria-label="Diagram: GDP and population drive passenger and freight demand; travel is shared among modes (two- and three-wheelers, cars, buses, trucks); vehicles use petrol, diesel, biofuel or electricity; oil burned gives tailpipe CO2 and, through Bharat Stage emission factors, PM2.5; electricity comes from power plants whose CO2 depends on the grid; five models run six scenarios.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="170" height="100" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="95" y="44" text-anchor="middle" font-weight="700">Drivers</text><text x="95" y="64" text-anchor="middle" font-size="11">GDP and population</text><text x="95" y="80" text-anchor="middle" font-size="11">shared by all teams</text><text x="95" y="96" text-anchor="middle" font-size="11">base year 2010</text><text x="95" y="112" text-anchor="middle" font-size="11">horizon 2050</text></g>
+<g class="em-step" data-i="1"><rect x="210" y="20" width="170" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="295" y="44" text-anchor="middle" font-weight="700">Service demand</text><text x="295" y="64" text-anchor="middle" font-size="11">passenger-km</text><text x="295" y="80" text-anchor="middle" font-size="11">tonne-km</text><text x="295" y="100" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: reduced</text><text x="295" y="114" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">travel demand</text></g>
+<g class="em-step" data-i="2"><rect x="410" y="20" width="180" height="100" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="500" y="44" text-anchor="middle" font-weight="700">Mode</text><text x="500" y="64" text-anchor="middle" font-size="11">2W, 3W, car, bus;</text><text x="500" y="80" text-anchor="middle" font-size="11">trucks for freight</text><text x="500" y="100" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: modal shift</text><text x="500" y="114" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">private → bus</text></g>
+<g class="em-step" data-i="3"><rect x="620" y="20" width="170" height="100" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="705" y="44" text-anchor="middle" font-weight="700">Vehicle and fuel</text><text x="705" y="62" text-anchor="middle" font-size="11">petrol, diesel, CNG,</text><text x="705" y="76" text-anchor="middle" font-size="11">biofuel, electricity</text><text x="705" y="94" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">POLICY: efficiency,</text><text x="705" y="108" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">electrification, biofuel</text></g>
+<g class="em-step" data-i="4"><rect x="620" y="170" width="170" height="90" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="705" y="194" text-anchor="middle" font-weight="700">Energy use</text><text x="705" y="214" text-anchor="middle" font-size="11">oil burned in vehicles</text><text x="705" y="230" text-anchor="middle" font-size="11">+ electricity from</text><text x="705" y="246" text-anchor="middle" font-size="11">the grid</text></g>
+<g class="em-step" data-i="5"><rect x="410" y="170" width="180" height="90" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="500" y="194" text-anchor="middle" font-weight="700">Tailpipe CO₂</text><text x="500" y="214" text-anchor="middle" font-size="11">oil burned ×</text><text x="500" y="230" text-anchor="middle" font-size="11">carbon in the fuel</text><text x="500" y="246" text-anchor="middle" font-size="11">(same for BS IV and VI)</text></g>
+<g class="em-step" data-i="6"><rect x="210" y="170" width="170" height="90" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="295" y="194" text-anchor="middle" font-weight="700">Tailpipe PM2.5</text><text x="295" y="214" text-anchor="middle" font-size="11">activity × emission</text><text x="295" y="230" text-anchor="middle" font-size="11">factor of BS IV or VI</text><text x="295" y="246" text-anchor="middle" font-size="11">(VI is far cleaner)</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="170" width="170" height="90" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="95" y="194" text-anchor="middle" font-weight="700">Power plants</text><text x="95" y="214" text-anchor="middle" font-size="11">electricity for EVs;</text><text x="95" y="230" text-anchor="middle" font-size="11">CO₂ depends on how</text><text x="95" y="246" text-anchor="middle" font-size="11">much coal is used</text></g>
+<g class="em-step" data-i="8"><rect x="10" y="310" width="780" height="110" rx="10" fill="var(--card)" stroke="var(--ink)"/><text x="400" y="334" text-anchor="middle" font-weight="700">Five teams, five models, six scenarios</text><text x="400" y="356" text-anchor="middle" font-size="11">PNNL: GCAM · CEEW: GCAM · CSTEP: IMRT (TIMES) · TERI: TERI-MARKAL · IRADe: IRADe-IAM</text><text x="400" y="376" text-anchor="middle" font-size="11">Reference · Efficiency · Electrification · Alternative fuels · Modal shift · Reduced demand · Comprehensive (all five)</text><text x="400" y="398" text-anchor="middle" font-size="11">Each result is compared with that model's own Reference run, so the answer is a range of %, not one number.</text></g>
+<path class="pl-flow" d="M180 70 H206" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 70 H406" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M590 70 H616" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M705 120 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-co2" class="pl-flow" d="M620 215 H594" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-pm" class="pl-flow" d="M650 260 V290 H295 V264" stroke="var(--ink-soft)" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<path id="f-el" class="pl-flow slow" d="M760 260 V298 H95 V264" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<text x="430" y="306" font-size="10.5" fill="var(--policy)">electricity demand → power plants</text>
+<circle class="flowdot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#f-co2"/></animateMotion></circle>
+<circle class="flowdot" r="4"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#f-pm"/></animateMotion></circle>
+<circle r="4" fill="var(--policy)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#f-el"/></animateMotion></circle>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>Two outputs, two different "multipliers"</h4><p>CO₂ depends on <b>how much fuel</b> is burned and how much carbon it holds. PM2.5 depends on <b>how cleanly</b> it is burned, which the emission standard sets. So a stricter standard (BS VI) cuts PM2.5 a lot but leaves CO₂ the same. Saving fuel (efficiency, less travel, buses) cuts both. Electric vehicles remove tailpipe PM2.5 and CO₂, but move CO₂ to the power plant.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: the win-win map</h2>
+<p class="lead">Pick a scenario, then move the sliders. The map puts the change in <b>CO₂</b> (left = less) against the change in <b>PM2.5</b> (down = less), both compared with the toy Reference in 2050. The green corner (bottom-left) is <b>win-win</b>. Grey dots show each single measure on its own, at the current grid; the big dot is your package. The Comprehensive button also sets a cleaner grid (360 g/kWh), since the paper pairs electric vehicles with a cleaner power sector. Watch the "Electrification" dot move when you change the grid.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>This is a made-up teaching model of road transport in one year (2050), tuned so its <b>pattern</b> looks like the paper's: electrification gives the biggest PM2.5 cut, its CO₂ effect depends on the grid, biofuels change little, and the full package cuts roughly a third or more. It is <b>not</b> GCAM or any of the paper's models, and its percentages are not the paper's results.</p></div>
+<div class="pl-box">
+<div class="pl-ctrls em-seg" id="x-pre" aria-label="Scenario presets"><button class="btn quiet" type="button" data-k="ref">Reference</button><button class="btn quiet" type="button" data-k="eff">Efficiency</button><button class="btn quiet" type="button" data-k="ev">Electrification</button><button class="btn quiet" type="button" data-k="bio">Alternative fuels</button><button class="btn quiet" type="button" data-k="mode">Modal shift</button><button class="btn quiet" type="button" data-k="dem">Reduced demand</button><button class="btn quiet" type="button" data-k="comp">Comprehensive</button></div>
+<div class="pl-ctrls">
+<label class="et-range">Fuel efficiency gain (combustion vehicles): <output id="o-eff">0%</output><input type="range" id="x-eff" min="0" max="0.3" step="0.01" value="0"></label>
+<label class="et-range">Electric share of 2W, 3W, car and bus travel: <output id="o-ev">0%</output><input type="range" id="x-ev" min="0" max="0.8" step="0.01" value="0"></label>
+<label class="et-range">Grid CO₂ (g per kWh): <output id="o-grid">720</output><input type="range" id="x-grid" min="0.02" max="0.27" step="0.005" value="0.2"></label>
+</div>
+<div class="pl-ctrls">
+<label class="et-range">Private travel moved to buses: <output id="o-mode">0%</output><input type="range" id="x-mode" min="0" max="0.5" step="0.01" value="0"></label>
+<label class="et-range">Passenger travel avoided: <output id="o-dem">0%</output><input type="range" id="x-dem" min="0" max="0.25" step="0.01" value="0"></label>
+<label class="et-range">Biofuel blend in petrol and diesel: <output id="o-bio">0%</output><input type="range" id="x-bio" min="0" max="0.2" step="0.01" value="0"></label>
+</div>
+<div class="pl-ctrls et-tog">
+<label><input type="checkbox" id="x-bs6" checked> BS VI emission standard in force (untick for a BS IV world)</label>
+<label><input type="checkbox" id="x-power" checked> Count power-plant CO₂ for EVs</label>
+</div>
+<canvas class="pl-canvas" id="x-cnv" aria-label="Scatter chart: change in CO2 against change in PM2.5 compared with the toy reference, with a shaded win-win corner, grey dots for single measures and a large dot for your package"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s-co2">–</b><span>CO₂ vs toy Reference</span></div>
+<div class="pl-stat"><b id="s-pm">–</b><span>tailpipe PM2.5 vs toy Reference</span></div>
+<div class="pl-stat"><b id="s-en">–</b><span>energy use vs toy Reference</span></div>
+<div class="pl-stat"><b id="s-pp">–</b><span>share of CO₂ from power plants (toy)</span></div>
+</div>
+<p class="pl-read" id="x-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li><b>Passenger travel</b> = 100 units × (1 − travel avoided). Reference split: 2W/3W 40%, cars 25%, buses 35%. "Moved to buses" takes that fraction of 2W/3W and car travel and gives it to buses.</li>
+<li><b>Fuel need</b> (oil-equivalent MJ per unit of travel): 2W/3W 0.35, car 1.5, bus 0.30. Freight (trucks) uses a fixed 90 MJ. Efficiency cuts all combustion fuel use, passenger and freight, by the slider %.</li>
+<li><b>Electric share</b>: that part of passenger travel uses electricity at one-third of the oil MJ it replaces (motors waste less). Trucks stay on diesel, as in the paper.</li>
+<li><b>CO₂</b> = oil MJ × 0.074 kg × (1 − 0.2 × biofuel blend) + electricity MJ × grid intensity (if counted). Grid slider in kg/MJ: 0.2 = 720 g/kWh.</li>
+<li><b>PM2.5 index</b> = combustion MJ × emission factor. BS VI factors: 2W/3W 1.6, car 0.5, bus 1.4, truck 0.8. BS IV factors: 3.0, 1.2, 5.0, 3.2. Biofuel trims PM by only 3% × blend. Electric travel has no tailpipe PM.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers are for India's road transport and come from the article. Changes are compared with each model's own Reference run.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>Fast growth without policy</h4><p>In the Reference, passenger transport energy grows about 3.4–5.8% a year from 2010 to 2050 in four models (7.7% in IRADe). Freight grows 3.4–5.7% a year. CO₂ follows energy.</p></div>
+<div class="pl-card"><h4>BS VI holds PM2.5 down, for a while</h4><p>With the stricter BS VI standard spreading from 2020, PM2.5 stays low. But travel keeps growing, so PM2.5 starts rising again after about 2040–2045. Without BS VI it would be much higher. Enforcement matters.</p></div>
+<div class="pl-card"><h4>Efficiency: best all-rounder</h4><p>Better fuel efficiency cuts 2050 energy use by 9–23% in four models (48% in IRADe). Among single measures, it gave the largest combined cut of CO₂ and PM2.5.</p></div>
+<div class="pl-card"><h4>Electrification: best for air</h4><p>Electric 2W, 3W, cars and buses gave the biggest PM2.5 cut, since much of the travel is in big cities. CEEW's GCAM run did not model this scenario.</p></div>
+<div class="pl-card"><h4>…but the grid decides CO₂</h4><p>If the power sector stays carbon-heavy from 2020 to 2040, CO₂ rises as the electric fleet grows. After 2040, as power gets cleaner, transport-related CO₂ falls.</p></div>
+<div class="pl-card"><h4>Modal shift: GCAM stands out</h4><p>PNNL's GCAM showed the biggest CO₂ cut from moving private travel to public transport, because buses carry most passenger travel there. Shifting from three-wheelers to buses also cuts PM2.5.</p></div>
+<div class="pl-card"><h4>Less travel: cuts in proportion</h4><p>Lower travel demand cut CO₂ roughly in proportion to the travel avoided.</p></div>
+<div class="pl-card"><h4>Biofuels: hardly any change</h4><p>Blending biofuel gave only a marginal CO₂ change and almost no PM2.5 cut. Its main value is energy security: transport oil use grew 91% in a decade.</p></div>
+<div class="pl-card"><h4>Everything together</h4><p>The comprehensive scenario cut 2050 energy use by 26% (CEEW) to 54% (IRADe). CO₂ fell 19–46% in 2030 and 28–51% in 2050 in four models (59% in IRADe).</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Comprehensive scenario vs Reference</th><th>Range across models</th><th>Outlier</th></tr></thead>
+<tbody>
+<tr><td>Energy use, 2050</td><td>−26% (CEEW) to −54% (IRADe)</td><td>–</td></tr>
+<tr><td>CO₂, 2030</td><td>−19% to −46%</td><td>–</td></tr>
+<tr><td>CO₂, 2050</td><td>−28% to −51% (four models)</td><td>IRADe −59%</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: there is no single magic policy. Efficiency is the safest bet for both goals. Electric vehicles are the strongest tool for city air, and become a climate tool as the grid gets cleaner. Buses and slower growth of two-wheelers help both. The Reference path would miss India's climate goals, so a package is needed.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex" id="p1">
+<h3>Prediction 1</h3>
+<p>Passenger transport energy grows <b>3.4% a year</b> for 40 years (2010 to 2050). Roughly how many times bigger is it in 2050?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">About 2.4× (40 × 3.4% = 136% more)</button><button class="btn quiet" type="button">About 3.8×</button><button class="btn quiet" type="button">About 10×</button></div>
+<p class="pl-check em-reveal" hidden><b>About 3.8×</b>: 1.034 multiplied by itself 40 times is about 3.8. Growth compounds, so you cannot just add 3.4% forty times. At the top of the range (5.8% a year), energy grows about 9.5×. This is why the Reference path is so hard to bend.</p>
+</div>
+<div class="pl-ex" id="p2">
+<h3>Prediction 2</h3>
+<p>India electrifies many 2W, 3W, cars and buses while the grid still runs mostly on coal (the 2020s and 2030s). Counting power-plant CO₂, what happens to transport-related CO₂ in that period?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">It falls a lot</button><button class="btn quiet" type="button">It stays exactly the same</button><button class="btn quiet" type="button">It can go up</button></div>
+<p class="pl-check em-reveal" hidden><b>It can go up.</b> The paper reports that with a carbon-heavy grid, CO₂ rises with the electric fleet until about 2040, and falls only as the power sector cleans up. PM2.5 in cities still falls straight away, because the soot comes out of the power plant chimney, not the street. Try it: pick the Electrification preset, then slide the grid to 900 g/kWh.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: when does an electric car beat a petrol car?</h2>
+<div class="pl-ex" data-answer="0.92" data-tol="0.05" data-show="about 0.92 kg CO₂ per kWh (920 g/kWh)">
+<h3>Find the break-even grid intensity</h3>
+<p>Illustrative numbers for one small car driving 100 km:</p>
+<ul class="prose">
+<li>Petrol car: uses <b>6 litres</b>. Burning one litre of petrol gives about <b>2.3 kg CO₂</b>.</li>
+<li>Electric car: uses <b>15 kWh</b> from the grid for the same 100 km.</li>
+</ul>
+<p>Step 1: how much CO₂ per kWh (in kg) would the grid need for both cars to emit the same over 100 km? (Steps 2–3 are in the solution.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="kg per kWh, e.g. 0.5" aria-label="Your answer in kg CO2 per kWh"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Work out the petrol car's CO₂ for 100 km first. Then ask: what grid number, times 15 kWh, gives the same amount?</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Petrol car CO₂</td><td>6 L × 2.3 kg/L</td><td>13.8 kg</td></tr>
+<tr><td>Break-even grid</td><td>13.8 kg ÷ 15 kWh</td><td><b>0.92 kg/kWh</b></td></tr>
+<tr><td>2 · On a mostly-coal grid (0.9 kg/kWh)</td><td>15 × 0.9</td><td>13.5 kg: almost no CO₂ saving</td></tr>
+<tr><td>3 · On a cleaner grid (0.3 kg/kWh)</td><td>15 × 0.3</td><td>4.5 kg: about two-thirds less</td></tr></table>
+<p>A coal-heavy grid sits close to the break-even line, so early electric cars bring little climate gain (and power losses or charging losses can tip it the wrong way). But their tailpipe PM2.5 is zero from day one. This is the paper's "win for air now, win for climate later" pattern. Real values for India's grid and for each vehicle differ; the method is what to remember.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What makes a policy a ‘win-win’ in this paper?","o":["It is cheap and popular","It cuts both CO₂ and PM2.5","It raises GDP and cuts oil imports","It works in every model by the same amount"],"a":1,"e":"The paper judges each road-transport policy on two goals at once: climate (CO₂) and local air pollution (PM2.5). Cutting both is a win-win."},
+{"q":"Switching from BS IV to BS VI vehicles mainly changes…","o":["CO₂, because cars burn less fuel","PM2.5, because the emission factor per km is much lower","Travel demand","The grid mix"],"a":1,"e":"An emission standard limits pollutants such as soot per km. It does not change how much fuel is burned, so CO₂ stays about the same."},
+{"q":"Which single measure gave the biggest PM2.5 cut?","o":["Biofuels","Reduced demand","Electrification","Modal shift"],"a":2,"e":"Electric vehicles have no tailpipe emissions, and much of the travel is in big cities, so electrification gave the largest PM2.5 cut."},
+{"q":"Why did biofuels change CO₂ and PM2.5 so little?","o":["They were blended in only small amounts and still burn in the same engines","They were banned in the scenario","They increase travel demand","The models did not include fuels"],"a":0,"e":"A blend still burns in a combustion engine, so soot hardly changes, and the CO₂ change was marginal. The paper sees biofuels mainly as an energy security measure."},
+{"q":"For 2050 CO₂, the comprehensive scenario gave −28% to −51% in four models and −59% in one. How should you read this?","o":["One model is wrong","The cut is certain to be exactly 40%","Every model agrees on a large cut; the size depends on each model&apos;s structure and assumptions, e.g. how GDP is handled","The policies do not work"],"a":2,"e":"All five models show a big cut, so the direction is robust. The size differs because the models are built differently; IRADe, for example, works out GDP inside the model, while the others take it as given."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Emissions, not health.</b> The paper counts tons of PM2.5 from vehicles, not the air people breathe or the illness it causes. Where emissions happen (city street or rural power plant) matters for health.</li>
+<li><b>Tailpipe PM only.</b> Dust from brakes, tyres and roads, and PM2.5 from power plants feeding electric vehicles, are outside the main count.</li>
+<li><b>Different models, different scenarios.</b> Each team turned the shared storylines into its own model inputs, and CEEW did not run electrification. So the ranges mix model structure with input choices.</li>
+<li><b>Standards must be enforced.</b> The PM2.5 benefit of BS VI assumes vehicles really meet it on the road.</li>
+<li><b>Costs and behaviour are thin.</b> The paper notes that EV adoption is driven by prices, not by co-benefits, and rising incomes pull people toward private cars. How to make buses attractive is not modelled in detail.</li>
+<li><b>Road only, to 2050.</b> Rail, aviation and shipping, and the path to net zero in 2070, are outside the study.</li>
+<li><b>Scenarios, not forecasts.</b> In the authors' words, "no model can infallibly predict the future".</li>
+<li><b>Open question:</b> how fast must India's grid get cleaner for electrification to become a climate win as well as an air win, and could policy speed that up?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">Passenger and freight demand, modes such as 2W, 3W and buses, and vehicle technologies.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How GCAM shares travel among modes and vehicles among technologies by cost.</span></li>
+<li><a href="../../modules/energy-and-emissions.html">Energy and emissions</a><span class="why">How fuel use turns into CO₂ and air pollutants through emission factors.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions, climate and policy</a><span class="why">CO₂ versus local pollutants, and how policies act on each.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">Turning a storyline like "electrification" or "modal shift" into model inputs.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Reference and policy scenarios, and comparing them fairly.</span></li>
+<li><a href="../../modules/uncertainty-and-ensembles.html">Uncertainty and ensembles</a><span class="why">Why a multi-model range tells you something one model cannot.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM sits next to TIMES, MARKAL and other models used here.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/emissions.html" target="_blank" rel="noopener">GCAM documentation: emissions</a><span class="why">How GCAM computes CO₂ and air pollutants from activity and emission factors.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: electric car subsidies in Korea (study 9)</h3><p>In Roh et al. (2020), why did road PM2.5 in Korea fall only about 1–4% even with up to 14% electric cars?</p><details><summary>Show answer</summary><div class="pl-sol">Cars are only part of road PM2.5; diesel trucks, a major source, were not reached by the car subsidy, and the car stock changes slowly. Today's paper also leaves trucks out of electrification, which is one reason efficiency (which does reach trucks) does so well.</div></details></div>
+<div class="pl-ex"><h3>From: same EVs, four kinds of grid (study 14)</h3><p>In Ou et al. (2021), why did the same high-EV path cut 2050 US CO₂ by about 10% in one grid pathway but only 1% in another?</p><details><summary>Show answer</summary><div class="pl-sol">The benefit depends on what makes the extra electricity: renewable-only additions or falling state caps keep it clean, while fossil-only additions emit nearly as much as the petrol saved. Today's India result (CO₂ rising until 2040 on a coal-heavy grid) is the same lesson.</div></details></div>
+<div class="pl-ex"><h3>From: what cuts passenger CO₂? (study 8)</h3><p>In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO₂ in the 450 ppm runs of the 11 IAMs?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel switching (lower CO₂ per MJ) and energy efficiency (lower MJ per pkm); less travel and mode shift hardly contributed. Today's paper agrees that efficiency is strong, but because it forces mode shift and less travel as scenarios, those levers show up too.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Dharmala, N., Kholod, N., Chaturvedi, V., Ghosh, P. P., Mathur, R., Bali, S., Behera, A., Chamola, S., Clarke, L., Evans, M., Horowitz, R., Jain, A., Koti, P. N., Paladugula, A. L., Qamar, S., Shekhar, S. &amp; Srinivasan, S. (2022). Win-win transportation strategies for India: linking air pollution and climate mitigation. <i>Energy and Climate Change</i> 3, 100072. <a href="https://doi.org/10.1016/j.egycc.2022.100072" target="_blank" rel="noopener">doi:10.1016/j.egycc.2022.100072</a>.</li>
+<li>Author manuscript, free to read: <a href="https://www.osti.gov/pages/biblio/1907951" target="_blank" rel="noopener">DOE PAGES record 1907951</a> (PNNL-SA-167189).</li>
+<li>Model results dataset linked from the article: <a href="https://zenodo.org/record/5813751" target="_blank" rel="noopener">Zenodo record 5813751</a>.</li>
+<li>Summary page from the lead authors' institute: <a href="https://cstep.in/publication/win-win-transportation-strategies-for-india-linking-air-pollution-and-climate-mitigation/" target="_blank" rel="noopener">CSTEP publication page</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above lists ranges stated in the article's text. The explorer is a teaching toy, not the paper's models. Note: this study was written from the author manuscript on DOE PAGES; the supplement with the exact scenario settings (for example EV shares and efficiency gains) and the per-model PM2.5 percentages shown only in the figures were not used, so this page gives no numbers for those.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Dharmala et al. (2022), Energy and Climate Change 3, 100072. The explorer uses an illustrative toy model; the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz } = window.PL;
+  /* ---------- toy model (all numbers illustrative) ---------- */
+  const SEG = {
+    tw:  { s: 0.40, mj: 0.35, pm6: 1.6, pm4: 3.0 },
+    car: { s: 0.25, mj: 1.50, pm6: 0.5, pm4: 1.2 },
+    bus: { s: 0.35, mj: 0.30, pm6: 1.4, pm4: 5.0 }
+  };
+  const FREIGHT_MJ = 90, TRUCK_PM6 = 0.8, TRUCK_PM4 = 3.2, OILC = 0.074, EVF = 1 / 3;
+  function model(o) {
+    const P = 100 * (1 - o.dem), m = o.mode;
+    const pk = { tw: P * SEG.tw.s * (1 - m), car: P * SEG.car.s * (1 - m), bus: P * (SEG.bus.s + (SEG.tw.s + SEG.car.s) * m) };
+    let oil = 0, elec = 0, pm = 0;
+    for (const k in pk) {
+      const need = pk[k] * SEG[k].mj, ice = need * (1 - o.ev) * (1 - o.eff);
+      elec += need * o.ev * EVF; oil += ice; pm += ice * (o.bs6 ? SEG[k].pm6 : SEG[k].pm4);
+    }
+    const fr = FREIGHT_MJ * (1 - o.eff);
+    oil += fr; pm += fr * (o.bs6 ? TRUCK_PM6 : TRUCK_PM4); pm *= (1 - 0.03 * o.bio);
+    const co2T = oil * OILC * (1 - 0.2 * o.bio), co2P = o.power ? elec * o.grid : 0;
+    return { oil, elec, energy: oil + elec, pm, co2T, co2P, co2: co2T + co2P };
+  }
+  const BASE = { eff: 0, ev: 0, mode: 0, dem: 0, bio: 0, grid: 0.2 };
+  const PRE = {
+    ref: {}, eff: { eff: 0.15 }, ev: { ev: 0.6 }, bio: { bio: 0.15 }, mode: { mode: 0.35 }, dem: { dem: 0.15 },
+    comp: { eff: 0.15, ev: 0.6, mode: 0.35, dem: 0.15, bio: 0.15, grid: 0.1 }
+  };
+  const LAB = { eff: "Efficiency", ev: "Electrification", bio: "Alt. fuels", mode: "Modal shift", dem: "Less travel", comp: "Comprehensive" };
+  window.WINWIN = { model, PRE };
+
+  const st = Object.assign({ grid: 0.2, bs6: true, power: true }, BASE);
+  const $ = (id) => document.getElementById(id);
+  const KEYS = ["eff", "ev", "grid", "mode", "dem", "bio"];
+  function sync() { KEYS.forEach((k) => { $("x-" + k).value = st[k]; }); $("x-bs6").checked = st.bs6; $("x-power").checked = st.power; }
+  function mark(k) { document.querySelectorAll("#x-pre button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); }
+  document.querySelectorAll("#x-pre button").forEach((b) => b.addEventListener("click", () => { Object.assign(st, BASE, PRE[b.dataset.k]); sync(); mark(b.dataset.k); draw(); }));
+  KEYS.forEach((k) => $("x-" + k).addEventListener("input", (e) => { st[k] = +e.target.value; if (k !== "grid") mark(""); draw(); }));
+  ["bs6", "power"].forEach((k) => $("x-" + k).addEventListener("change", (e) => { st[k] = e.target.checked; draw(); }));
+  const pct = (v) => Math.round(v * 100) + "%";
+  const sg = (v) => (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + Math.abs(Math.round(v * 100)) + "%";
+
+  function draw() {
+    const ref = model(Object.assign({}, st, BASE, { bs6: true, grid: st.grid }));
+    const r = model(st);
+    const dC = r.co2 / ref.co2 - 1, dP = r.pm / ref.pm - 1, dE = r.energy / ref.energy - 1;
+    $("o-eff").textContent = pct(st.eff); $("o-ev").textContent = pct(st.ev); $("o-grid").textContent = Math.round(st.grid * 3600);
+    $("o-mode").textContent = pct(st.mode); $("o-dem").textContent = pct(st.dem); $("o-bio").textContent = pct(st.bio);
+    const cnv = $("x-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.95 : 0.55);
+    const x0 = narrow ? 44 : 60, x1 = w - (narrow ? 18 : 24), y0 = 12, y1 = h - (narrow ? 40 : 44);
+    const lo = -60, hi = 20, X = (v) => x0 + (v - lo) / (hi - lo) * (x1 - x0), Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+    // win-win zone
+    ctx.fillStyle = cv("--land"); ctx.globalAlpha = 0.12; ctx.fillRect(X(lo), Y(0), X(0) - X(lo), Y(lo) - Y(0)); ctx.globalAlpha = 1;
+    ctx.fillStyle = cv("--climate"); ctx.globalAlpha = 0.07; ctx.fillRect(X(0), Y(hi), X(hi) - X(0), Y(0) - Y(hi)); ctx.globalAlpha = 1;
+    ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.lineWidth = 1;
+    for (let v = lo; v <= hi; v += 20) {
+      ctx.strokeStyle = cv("--grid"); ctx.beginPath(); ctx.moveTo(X(v), y0); ctx.lineTo(X(v), y1); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke();
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText((v > 0 ? "+" : "") + v + "%", X(v), y1 + 4);
+      ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText((v > 0 ? "+" : "") + v + "%", x0 - 4, Y(v));
+    }
+    ctx.strokeStyle = cv("--ink-soft"); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), y0); ctx.lineTo(X(0), y1); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
+    ctx.fillStyle = cv("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText("change in CO₂ vs toy Reference (left = less)", (x0 + x1) / 2, y1 + 20);
+    ctx.save(); ctx.translate(11, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = "middle"; ctx.fillText(narrow ? "change in PM2.5" : "change in PM2.5 (down = less)", 0, 0); ctx.restore();
+    ctx.fillStyle = cv("--land"); ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.font = "700 " + (narrow ? "11px " : "12.5px ") + cv("--body");
+    ctx.fillText("WIN-WIN", X(lo) + 6, Y(lo) - 4);
+    ctx.fillStyle = cv("--climate"); ctx.textAlign = "right"; ctx.textBaseline = "top"; ctx.fillText("LOSE-LOSE", X(hi) - 4, Y(hi) + 4);
+    const clip = (v) => Math.max(lo, Math.min(hi, v));
+    // single measures (grey)
+    ctx.font = (narrow ? "10.5px " : "11.5px ") + cv("--body");
+    Object.keys(LAB).forEach((k) => {
+      const pk = Object.assign({}, PRE[k]); delete pk.grid; const m = model(Object.assign({}, st, BASE, pk, { grid: st.grid }));
+      const a = (m.co2 / ref.co2 - 1) * 100, b = (m.pm / ref.pm - 1) * 100;
+      const px = X(clip(a)), py = Y(clip(b));
+      ctx.fillStyle = cv("--ink-soft"); ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(px, py, 5, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      const ux0 = X(clip(dC * 100)), uy0 = Y(clip(dP * 100));
+      if (Math.hypot(px - ux0, py - uy0) < 12) return;
+      const dy = { dem: 12, mode: -11, bio: -9 }[k] || 0;
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = px > X(-15) ? "right" : "left"; ctx.textBaseline = "middle";
+      ctx.fillText(LAB[k] + (b > hi ? " ↑" : ""), px + (px > X(-15) ? -8 : 8), py + dy);
+    });
+    // your package
+    const ux = X(clip(dC * 100)), uy = Y(clip(dP * 100));
+    ctx.fillStyle = cv("--policy"); ctx.beginPath(); ctx.arc(ux, uy, 9, 0, 7); ctx.fill();
+    ctx.strokeStyle = cv("--paper"); ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = cv("--ink"); ctx.font = "700 " + (narrow ? "11px " : "12.5px ") + cv("--body"); ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    const lab = "You" + (dP * 100 > hi ? " (PM " + sg(dP) + ", off the top)" : "");
+    const tw = ctx.measureText(lab).width; ctx.fillText(lab, Math.min(ux + 10, x1 - tw - 2), Math.max(uy - 8, y0 + 14));
+
+    $("s-co2").textContent = sg(dC); $("s-pm").textContent = sg(dP); $("s-en").textContent = sg(dE);
+    $("s-pp").textContent = r.co2 > 0 ? pct(r.co2P / r.co2) : "0%";
+    let t;
+    if (!st.bs6) t = "BS IV world: the same fuel is burned, so CO₂ barely moves, but PM2.5 shoots up. Emission standards act on air pollution, not on CO₂.";
+    else if (st.ev > 0.3 && dC > -0.05 && st.power) t = "Electric vehicles on a dirty grid: PM2.5 falls but CO₂ hardly falls or even rises, a trade-off. Slide the grid down to see the win-win appear.";
+    else if (!st.power && st.ev > 0.3) t = "You are counting tailpipe CO₂ only, so electric vehicles look perfect. Tick 'count power-plant CO₂' to see the full picture.";
+    else if (dC < -0.3 && dP < -0.3) t = "Deep in the win-win corner: several levers together, like the paper's comprehensive scenario.";
+    else if (st.bio > 0.05 && st.eff + st.ev + st.mode + st.dem === 0) t = "Biofuel alone: a small CO₂ cut and almost no PM2.5 change, as in the paper.";
+    else if (Math.abs(dC) < 0.005 && Math.abs(dP) < 0.005) t = "This is the toy Reference. Pick a scenario button or move a slider.";
+    else t = `Toy result: CO₂ ${sg(dC)}, PM2.5 ${sg(dP)}. Compare the grey dots: which measure is best for air, and which for climate?`;
+    $("x-read").textContent = t;
+  }
+  sync(); mark("ref");
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+  draw();
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · Drivers. All five teams used the same GDP path (from NITI Aayog's India Energy Security Scenarios; IRADe works GDP out itself) and the same population path, starting from 2010 and running to 2050.",
+    "2 · Service demand. Income and population become passenger-km and tonne-km. The 'reduced demand' scenario lowers travel below the Reference.",
+    "3 · Mode. Travel is shared among two- and three-wheelers, cars and buses; freight goes by truck. In GCAM a logit does this sharing by cost. The 'modal shift' scenario moves private travel onto public transport.",
+    "4 · Vehicle and fuel. Each mode has vehicles using petrol, diesel, CNG, biofuel or electricity. Three scenarios act here: better efficiency, electric 2W/3W/cars/buses, and biofuel blending.",
+    "5 · Energy use. Oil burned in vehicles, plus electricity drawn from the grid by electric vehicles.",
+    "6 · Tailpipe CO₂. Oil burned times the carbon in the fuel. A cleaner emission standard does not change this.",
+    "7 · Tailpipe PM2.5. Activity times an emission factor set by the standard. BS VI, spreading through the fleet from 2020 to 2050, has far lower factors than BS IV.",
+    "8 · Power plants. Electricity for electric vehicles is made in power plants. If they burn coal, CO₂ moves from the street to the chimney; it falls only as the grid gets cleaner.",
+    "9 · Five models, six scenarios. Two teams (PNNL and CEEW) used GCAM; the others used TIMES, MARKAL and IRADe's own model. Each policy run is compared with the same model's Reference."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole chain: GDP and population → travel and freight demand → mode → vehicle and fuel → energy use → tailpipe CO₂ and tailpipe PM2.5, with electricity demand sending CO₂ to power plants; five models run six scenarios."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>
