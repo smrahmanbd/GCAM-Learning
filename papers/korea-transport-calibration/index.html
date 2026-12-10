@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: making GCAM match Korea's real transport numbers (calibration) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Jeon and Kim (2017), Journal of Korean Society of Transportation: how two researchers rebuilt and calibrated GCAM's transport sector for Korea so that its base year and past trends match national statistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.et-range { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
+.et-range input[type=range] { width: 100%; }
+.tscroll { overflow-x: auto; }
+.flowdot { fill: var(--ink); }
+.kc-tabs { margin-bottom: 12px; }
+.kc-pane[hidden] { display: none; }
+.kc-bars { display: grid; gap: 10px; margin-top: 8px; }
+.kc-bar { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; font-size: .9rem; }
+.kc-track { display: flex; height: 30px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); }
+.kc-track span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .82rem; white-space: nowrap; overflow: hidden; transition: width .35s; }
+.kc-car { background: var(--climate); } .kc-bus { background: var(--water); } .kc-rail { background: var(--land); }
+@media (max-width: 520px) { .pl-ctrls label, .et-range { width: 100%; min-width: 0; flex-basis: 100%; } .kc-bar { grid-template-columns: 1fr; gap: 3px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 19 · Calibration · Base year · Service demand · GCAM · Korea</p>
+<h1>Before you run a policy: how do you make GCAM match a country's real transport numbers?</h1>
+<p>A hands-on companion to <b>Jeon and Kim (2017)</b>. Out of the box, GCAM's numbers for <b>Korea's transport</b> did not match Korea's own statistics. The authors rebuilt the transport sector, fed it national data, and <b>calibrated</b> it so that the starting year and the past trends look right. Only then is the model ready for policy runs. The two explorers on this page run <b>small teaching models</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.7470/jkst.2017.35.2.091" target="_blank" rel="noopener">Journal of Korean Society of Transportation 35(2), 91–104 (2017)</a>, open access on <a href="https://koreascience.kr/article/JAKO201720861243068.page" target="_blank" rel="noopener">KoreaScience</a>. The article is written in Korean with an English abstract. Builds on: <a href="../zev-subsidy-korea/index.html">study 9</a> (an electric car subsidy in GCAM-Korea, by the same research group), <a href="../transport-models-compare/index.html">study 12</a> (how model structure shapes results) and <a href="../ksa-land-transport/index.html">study 17</a> (a country version of GCAM). New idea today: <b>calibration</b>, the step that comes before every scenario.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>GCAM treats Korea as one of its 32 world regions, but its built-in transport numbers for Korea did not match national statistics, and its baseline did not follow Korea's past travel trends.</li>
+<li>The authors split the transport sector into the vehicle types Korea counts (taxis, vans, subway, private and business trucks, air freight and more) and filled it with Korean data on travel, distance driven and energy.</li>
+<li>After calibration, the model's road energy matched official energy data (1,190 PJ in both), and the no-new-policy baseline grows transport energy by about 18% by 2050: a checked starting point for later policy studies.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what <b>calibration</b> is and why every GCAM study depends on it, even when the paper does not mention it.</li>
+<li>…tell apart the two checks: matching the <b>base year</b> (a snapshot) and matching the <b>historical trend</b> (how demand grows with income).</li>
+<li>…say which GCAM numbers are tuned in calibration: the demand constant, the <b>income elasticity</b>, and the logit <b>share weights</b>.</li>
+<li>…use the link <b>vehicle-km = passenger-km ÷ load factor</b> to check transport data, as the authors did.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>GCAM</b><span>The Global Change Analysis Model (called Global Change Assessment Model in this paper). It links economy, energy, land, water and climate for 32 world regions in 5-year steps.</span></div>
+<div><b>Region</b><span>One of the areas GCAM models separately. Korea is a single region of its own.</span></div>
+<div><b>Calibration</b><span>Tuning a model's free numbers so that it reproduces real, observed data for a chosen year. Like setting a bathroom scale to zero before you weigh anything.</span></div>
+<div><b>Base year</b><span>The last year the model takes from real data (here 2010). Everything after it is projected.</span></div>
+<div><b>Validation (back-casting)</b><span>Checking whether the model can reproduce the past, for example how travel grew with income over earlier years. A harder test than matching one year.</span></div>
+<div><b>National statistics</b><span>A country's own official data. Here KTDB (Korea Transport Database) for travel, and the IEA energy balances plus the KEEI energy census for energy use.</span></div>
+<div><b>Service demand</b><span>How much transport people want: passenger-km for people, tonne-km for goods.</span></div>
+<div><b>Passenger-km (PKM)</b><span>One person carried one kilometre. A full 4-seat car driving 10 km gives 40 PKM.</span></div>
+<div><b>Tonne-km (TKM)</b><span>One tonne of goods carried one kilometre.</span></div>
+<div><b>Vehicle-km (VKM)</b><span>One vehicle driving one kilometre, however full it is.</span></div>
+<div><b>Load factor</b><span>Average people (or tonnes) per vehicle. PKM ÷ VKM. A bus has a big load factor, a taxi a small one.</span></div>
+<div><b>Energy intensity</b><span>Energy used per vehicle-km (MJ per VKM). Lower means more efficient.</span></div>
+<div><b>Mode</b><span>A way to travel: car, bus, taxi, subway, rail, plane, ship.</span></div>
+<div><b>Income elasticity</b><span>How much demand grows when income per person grows 1%. An elasticity of 0.5 means +0.5% travel for +1% income.</span></div>
+<div><b>Price elasticity</b><span>How much demand changes when the price of travel rises 1%. Usually negative.</span></div>
+<div><b>Calibration constant (α)</b><span>A number in the demand equation that the model works out so the base year comes out right.</span></div>
+<div><b>Logit choice</b><span>GCAM's way of sharing demand among options: cheaper options get bigger shares, but no option takes everything.</span></div>
+<div><b>Share weight</b><span>A number per option in the logit, tuned in calibration. It soaks up everything the cost does not capture, like comfort, habit or convenience.</span></div>
+<div><b>Logit exponent (λ)</b><span>Sets how strongly shares react to a change in cost. Bigger (more negative) means people switch more easily.</span></div>
+<div><b>Value of time</b><span>GCAM adds the cost of time spent travelling, based on the wage and the speed of each mode. Slow modes cost more time.</span></div>
+<div><b>SSP2</b><span>"Middle of the road" Shared Socioeconomic Pathway. The paper uses its GDP and population for Korea.</span></div>
+<div><b>BAU (business as usual)</b><span>A baseline with no new policy. Policy scenarios are compared with it.</span></div>
+<div><b>PJ, Mtoe</b><span>Units of energy. 1 PJ (petajoule) = 10<sup>15</sup> joules. 1 Mtoe (million tonnes of oil equivalent) ≈ 41.9 PJ.</span></div>
+<div><b>Rebound effect</b><span>When a more efficient vehicle makes travel cheaper, people travel more, eating up part of the saving.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> GCAM's ready-made Korea transport data do not match Korea's statistics. How can the transport sector be rebuilt and calibrated so that it reproduces the base year and the past trends, and what does the resulting baseline look like?</p>
+<p class="lead"><b>Why it matters:</b> in 2014 Korea's transport sector used about 37 Mtoe of energy, 95% of it from oil. Korea's 2016 climate plan includes car fuel-economy standards, cleaner vehicles and more public transport. To test such policies in GCAM, the starting point has to be right. If the model starts with too many car trips, or lets travel grow too fast with income, every policy result built on top inherits the error.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../zev-subsidy-korea/index.html">study 9</a>, an electric car subsidy was tested in GCAM-Korea; Seungho Jeon and Suduk Kim are co-authors there too. Today's paper shows the groundwork behind that kind of study. In <a href="../ksa-land-transport/index.html">study 17</a>, GCAM-KSA was a country version of GCAM; building one starts with exactly this step. And in <a href="../transport-models-compare/index.html">study 12</a>, models disagreed partly because their base-year data differed.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through GCAM's transport chain and the calibration loop, or click a box. The dashed loop (with moving dots) is calibration: national statistics are compared with the model, and the model's free numbers are adjusted until they agree.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: GDP and population from SSP2 drive service demand through income and price elasticities and a calibration constant; demand is shared among modes and vehicle technologies by logit with share weights; load factor and energy intensity turn passenger-km into vehicle-km and energy, then CO2. National statistics from KTDB, IEA and KEEI are compared with the base year and the past trend, and the calibration constant, share weights and elasticities are adjusted.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="170" height="100" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="95" y="44" text-anchor="middle" font-weight="700">Drivers</text><text x="95" y="64" text-anchor="middle" font-size="11">GDP and population</text><text x="95" y="80" text-anchor="middle" font-size="11">from SSP2</text><text x="95" y="96" text-anchor="middle" font-size="11">base year 2010,</text><text x="95" y="112" text-anchor="middle" font-size="11">5-year steps to 2100</text></g>
+<g class="em-step" data-i="1"><rect x="210" y="20" width="170" height="100" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="295" y="44" text-anchor="middle" font-weight="700">Service demand</text><text x="295" y="64" text-anchor="middle" font-size="11">PKM and TKM =</text><text x="295" y="80" text-anchor="middle" font-size="11">α × income^ε × price^η</text><text x="295" y="96" text-anchor="middle" font-size="11">× population</text><text x="295" y="112" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">tuned: α, ε</text></g>
+<g class="em-step" data-i="2"><rect x="410" y="20" width="180" height="100" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="500" y="44" text-anchor="middle" font-weight="700">Mode choice (logit)</text><text x="500" y="62" text-anchor="middle" font-size="11">car, taxi, van, bus, subway,</text><text x="500" y="76" text-anchor="middle" font-size="11">rail, air, ship; trucks</text><text x="500" y="92" text-anchor="middle" font-size="11">cost incl. value of time</text><text x="500" y="112" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">tuned: share weights</text></g>
+<g class="em-step" data-i="3"><rect x="620" y="20" width="170" height="100" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="705" y="44" text-anchor="middle" font-weight="700">Technology (logit)</text><text x="705" y="62" text-anchor="middle" font-size="11">gasoline, diesel,</text><text x="705" y="76" text-anchor="middle" font-size="11">LPG, gas, electric…</text><text x="705" y="92" text-anchor="middle" font-size="11">by cost per km</text><text x="705" y="112" text-anchor="middle" font-size="11" fill="var(--policy)" font-weight="700">tuned: share weights</text></g>
+<g class="em-step" data-i="4"><rect x="620" y="160" width="170" height="100" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="705" y="184" text-anchor="middle" font-weight="700">Vehicles and energy</text><text x="705" y="204" text-anchor="middle" font-size="11">VKM = PKM ÷ load factor</text><text x="705" y="222" text-anchor="middle" font-size="11">energy = VKM ×</text><text x="705" y="238" text-anchor="middle" font-size="11">MJ per VKM</text></g>
+<g class="em-step" data-i="5"><rect x="410" y="160" width="180" height="100" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="500" y="184" text-anchor="middle" font-weight="700">Fuel use and CO₂</text><text x="500" y="204" text-anchor="middle" font-size="11">energy by fuel ×</text><text x="500" y="220" text-anchor="middle" font-size="11">carbon content</text><text x="500" y="238" text-anchor="middle" font-size="11">(feeds GCAM's markets)</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="160" width="370" height="100" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="195" y="184" text-anchor="middle" font-weight="700">National statistics</text><text x="195" y="204" text-anchor="middle" font-size="11">KTDB: passenger-km, tonne-km, vehicle-km by mode</text><text x="195" y="220" text-anchor="middle" font-size="11">IEA energy balances + KEEI energy census: fuel use</text><text x="195" y="238" text-anchor="middle" font-size="11">past years: demand per person against GDP per person</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="310" width="370" height="120" rx="10" fill="var(--card)" stroke="var(--policy)" stroke-dasharray="6 4"/><text x="195" y="334" text-anchor="middle" font-weight="700">Calibration check 1: the base year</text><text x="195" y="356" text-anchor="middle" font-size="11">Does 2010 PKM, VKM and energy by mode and fuel match?</text><text x="195" y="374" text-anchor="middle" font-size="11">If not: set α so demand matches, and set share weights</text><text x="195" y="392" text-anchor="middle" font-size="11">so mode and fuel shares match.</text><text x="195" y="414" text-anchor="middle" font-size="11" fill="var(--policy)">Matches by construction once tuned.</text></g>
+<g class="em-step" data-i="8"><rect x="410" y="310" width="380" height="120" rx="10" fill="var(--card)" stroke="var(--policy)" stroke-dasharray="6 4"/><text x="600" y="334" text-anchor="middle" font-weight="700">Calibration check 2: the trend</text><text x="600" y="356" text-anchor="middle" font-size="11">Does demand grow with income the way it did in the past?</text><text x="600" y="374" text-anchor="middle" font-size="11">If not: adjust the income response (elasticity)</text><text x="600" y="392" text-anchor="middle" font-size="11">so the future path continues the historical one.</text><text x="600" y="414" text-anchor="middle" font-size="11" fill="var(--policy)">This decides how fast the baseline grows.</text></g>
+<path class="pl-flow" d="M180 70 H206" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 70 H406" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M590 70 H616" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M705 120 V156" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M620 210 H594" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-cmp1" class="pl-flow slow" d="M195 260 V306" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path id="f-cmp2" class="pl-flow slow" d="M330 260 V285 H600 V306" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path id="f-back" class="pl-flow slow" d="M790 370 H796 V140 H295 V124" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path id="f-back2" class="pl-flow slow" d="M500 140 V124" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<text x="560" y="152" font-size="10.5" fill="var(--policy)">adjust α, ε, share weights</text>
+<circle r="4" fill="var(--policy)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#f-back"/></animateMotion></circle>
+<circle r="4" fill="var(--policy)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#f-cmp2"/></animateMotion></circle>
+<circle class="flowdot" r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#f-cmp1"/></animateMotion></circle>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>Two different checks</h4><p>Matching the <b>base year</b> is easy: GCAM simply works out α and the share weights that reproduce the data. That is why a calibrated model always "fits" its base year, and why that fit alone proves little. Matching the <b>trend</b> is the real test: it depends on the income elasticity, and it decides how fast the baseline grows for the next 40–90 years. The paper does both.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: calibrate a toy GCAM yourself</h2>
+<p class="lead">Two small tasks a modeller does before any policy run. Tab A tunes the <b>demand</b> equation; tab B tunes the <b>mode shares</b>.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>The "statistics" and costs below are <b>made up</b> for teaching, loosely shaped like a rich country whose travel per person grows more slowly as income rises. They are not Korea's data and not the paper's model. The point is the <b>method</b>.</p></div>
+<div class="pl-box">
+<div class="em-seg kc-tabs" id="tabs" role="tablist"><button class="btn quiet" type="button" data-t="a" aria-pressed="true">A · Demand: base year and trend</button><button class="btn quiet" type="button" data-t="b" aria-pressed="false">B · Mode shares: share weights</button></div>
+
+<div class="kc-pane" id="pane-a">
+<p>Model: <b>travel per person = α × (income per person)<sup>ε</sup></b>. Dots are the "statistics" (1995–2015); the base year is 2010 (ringed). The line runs on to 2050 with income rising to $45k. Try: press <b>Out of the box</b>, then <b>Calibrate α</b>, then change ε.</p>
+<div class="pl-ctrls em-seg">
+<button class="btn quiet" type="button" id="a-raw">Out of the box</button>
+<button class="btn quiet" type="button" id="a-cal">Calibrate α (match 2010)</button>
+<button class="btn quiet" type="button" id="a-best">Calibrate α and ε (match trend too)</button>
+</div>
+<div class="pl-ctrls">
+<label class="et-range">Income elasticity ε: <output id="o-eps">1.00</output><input type="range" id="a-eps" min="0.2" max="1.4" step="0.01" value="1"></label>
+<label class="et-range">Calibration constant α (log scale): <output id="o-alpha">–</output><input type="range" id="a-alpha" min="3.9" max="8.7" step="0.005" value="6"></label>
+</div>
+<canvas class="pl-canvas" id="a-cnv" aria-label="Chart of travel per person against income per person: dots for illustrative statistics, a line for the model, extended to 2050"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="a-s1">–</b><span>error in the base year 2010</span></div>
+<div class="pl-stat"><b id="a-s2">–</b><span>average error, 1995–2015</span></div>
+<div class="pl-stat"><b id="a-s3">–</b><span>projected travel per person, 2050 (toy)</span></div>
+<div class="pl-stat"><b id="a-s4">–</b><span>2050 vs 2010</span></div>
+</div>
+<p class="pl-read" id="a-read"></p>
+</div>
+
+<div class="kc-pane" id="pane-b" hidden>
+<p>Model: <b>share<sub>i</sub> ∝ w<sub>i</sub> × cost<sub>i</sub><sup>λ</sup></b>, with cost per passenger-km including the value of time (toy: car $0.30, bus $0.24, subway $0.27). With all share weights w = 1, the shares come from cost alone. Press <b>Calibrate share weights</b>, then try the <b>fuel price shock</b>.</p>
+<div class="pl-ctrls em-seg">
+<button class="btn quiet" type="button" id="b-raw">Share weights all 1</button>
+<button class="btn quiet" type="button" id="b-cal">Calibrate share weights</button>
+<button class="btn quiet" type="button" id="b-shock" aria-pressed="false">Fuel price shock (+50% fuel)</button>
+</div>
+<div class="pl-ctrls">
+<label class="et-range">Logit exponent λ: <output id="o-lam">−3.0</output><input type="range" id="b-lam" min="-8" max="-0.5" step="0.1" value="-3"></label>
+<label class="et-range">Share weight, car: <output id="o-wc">1.00</output><input type="range" id="b-wc" min="0.05" max="3" step="0.01" value="1"></label>
+<label class="et-range">Share weight, bus: <output id="o-wb">1.00</output><input type="range" id="b-wb" min="0.05" max="3" step="0.01" value="1"></label>
+<label class="et-range">Share weight, subway: <output id="o-wr">1.00</output><input type="range" id="b-wr" min="0.05" max="3" step="0.01" value="1"></label>
+</div>
+<div class="kc-bars" id="b-bars"></div>
+<div class="pl-legend" id="b-leg"></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="b-s1">–</b><span>gap from statistics (sum of share errors)</span></div>
+<div class="pl-stat"><b id="b-s2">–</b><span>car share after the fuel price shock</span></div>
+</div>
+<p class="pl-read" id="b-read"></p>
+</div>
+</div>
+<details class="pl-ex"><summary>How the toy models work (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li><b>Tab A.</b> "Statistics": income per person $14k, 17k, 21k, 24k, 27k in 1995, 2000, 2005, 2010, 2015, and travel per person 4,600, 5,500, 6,300, 6,900, 7,300 km. Model = α × income<sup>ε</sup> (income in $1000). "Out of the box" uses ε = 1.0 and an α that starts 25% too high, like an uncalibrated default. <i>Calibrate α</i> sets α = 6,900 ÷ 24<sup>ε</sup>. <i>Calibrate α and ε</i> tries every ε and keeps the one with the smallest average error over 1995–2015. In 2050 income is $45k.</li>
+<li><b>Tab B.</b> "Statistics": car 66%, bus 26%, subway 8%. Shares = w<sub>i</sub> × cost<sub>i</sub><sup>λ</sup>, divided by the sum. <i>Calibrate</i> sets w<sub>i</sub> = share<sub>i</sub> ÷ cost<sub>i</sub><sup>λ</sup>, scaled so the car weight is 1 (only ratios matter). The fuel shock adds $0.06 to the car cost, $0.02 to the bus and nothing to the electric subway.</li>
+<li>Real GCAM also has a price elasticity in demand, more modes, a second logit for vehicle technologies, and nested choices. The idea of calibration is the same.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers come from the article. The authors mostly show results in figures, so only numbers stated in the text or the comparison tables are given here.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>The default did not fit Korea</h4><p>GCAM's built-in base-year service demand differed a lot from national statistics in every road and rail mode except passenger rail. Its default growth with income also strayed from history in every mode except road freight.</p></div>
+<div class="pl-card"><h4>Korea counts vehicles differently</h4><p>The authors added taxis, small, medium and large vans, subway and ships to passenger travel. They split trucks into business and private, by load size, and added air freight, which GCAM lacked.</p></div>
+<div class="pl-card"><h4>Even statistics disagree</h4><p>For 2011, KTDB gives about 344 billion road passenger-km (cars 231, buses 98, taxis 15). The OECD gives about 363 billion for the same year, around 6% more, because surveys classify vehicles differently.</p></div>
+<div class="pl-card"><h4>Energy now matches</h4><p>The rebuilt model's 2010 road energy is 1,190 PJ: gasoline 357, diesel 591, LPG 203, town gas 40. The IEA balance gives 363, 587, 200 and 40, also 1,190 PJ in total.</p></div>
+<div class="pl-card"><h4>Distance driven matches too</h4><p>Total road vehicle-km comes out at about 247.8 billion, against 249.7 billion in a separate traffic survey: under 1% apart. One gap stays: gas-bus vehicle-km differs by about 60%.</p></div>
+<div class="pl-card"><h4>Load factors tell a story</h4><p>The model uses about 1.12 people per sedan, 21 per bus and 0.60 paying passengers per taxi kilometre, since taxis often drive empty between fares.</p></div>
+<div class="pl-card"><h4>The baseline grows slowly</h4><p>With SSP2 income and population and no new policy, transport energy rises from 1,777 PJ in the base year to 1,930 PJ in 2030 (+8.5%), 2,102 PJ in 2050 (+18%) and 2,914 PJ in 2100 (+64%).</p></div>
+<div class="pl-card"><h4>Ready for policy runs</h4><p>The authors present the rebuilt model as a baseline tool. Next steps they name: testing fuel-economy standards, cleaner vehicles and more public transport from Korea's 2016 climate plan.</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Check (base year)</th><th>Rebuilt model</th><th>Official data</th></tr></thead>
+<tbody>
+<tr><td>Road energy, all fuels</td><td>1,190 PJ</td><td>1,190 PJ (IEA)</td></tr>
+<tr><td>Road vehicle-km</td><td>≈ 247.8 billion</td><td>≈ 249.7 billion (traffic survey 2011)</td></tr>
+<tr><td>Transport energy path (BAU)</td><td colspan="2">1,777 PJ → 2,102 PJ in 2050 (+18%) → 2,914 PJ in 2100 (+64%)</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: a policy result is only as good as the baseline under it. Here the base year was matched to Korea's own data, mode by mode and fuel by fuel, and the growth path was brought in line with history. That makes this rebuilt model a sounder starting point for Korean transport policy runs, like the subsidy study you met in study 9.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex" id="p1">
+<h3>Prediction 1</h3>
+<p>After calibration, the model's 2010 road energy equals the IEA value exactly (1,190 PJ). Does that prove the model will project 2050 correctly?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">Yes, a perfect fit means a good model</button><button class="btn quiet" type="button">Yes, if the fit is within 1%</button><button class="btn quiet" type="button">No, it was tuned to match that year</button></div>
+<p class="pl-check em-reveal" hidden><b>No.</b> Calibration chooses α and the share weights precisely so the base year matches; the fit is built in. What decides 2050 is how the model <b>responds</b> to income and prices: the elasticities and logit exponents. That is why the authors also compared the model with the <b>historical trend</b>. Try it in tab A: after <i>Calibrate α</i>, the 2010 error is 0% for any ε, but the 2050 number swings widely.</p>
+</div>
+<div class="pl-ex" id="p2">
+<h3>Prediction 2</h3>
+<p>Korea is already rich and its population will peak and shrink. In the rebuilt BAU (no new policy), how much does transport energy grow from the base year to 2050?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">It falls</button><button class="btn quiet" type="button">About +18%</button><button class="btn quiet" type="button">It more than doubles</button></div>
+<p class="pl-check em-reveal" hidden><b>About +18%</b> (1,777 → 2,102 PJ), and +64% by 2100. That is slow next to India's road energy, which grows several times over by 2050 in study 18. In a rich country, travel per person grows more slowly with income, which is exactly what a trend check is meant to capture.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: check the bus data like a modeller</h2>
+<div class="pl-ex" data-answer="3.9" data-tol="0.04" data-show="about 3.9 billion vehicle-km">
+<h3>From passenger-km to vehicle-km and energy</h3>
+<p>Approximate base-year values for buses in the rebuilt model:</p>
+<ul class="prose">
+<li>Bus travel: about <b>82 billion passenger-km</b>.</li>
+<li>Load factor: about <b>21 passengers</b> per bus.</li>
+<li>Bus energy: about <b>98 PJ</b> (1 PJ = 10<sup>9</sup> MJ).</li>
+</ul>
+<p>Step 1: how many <b>billion vehicle-km</b> did buses drive? (Steps 2–3 are in the solution.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="billion VKM, e.g. 10" aria-label="Your answer in billion vehicle-km"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Load factor = passenger-km ÷ vehicle-km. Turn it around: vehicle-km = passenger-km ÷ load factor.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Vehicle-km</td><td>82 billion PKM ÷ 21</td><td><b>≈ 3.9 billion VKM</b></td></tr>
+<tr><td>2 · Energy per bus-km</td><td>98 × 10<sup>9</sup> MJ ÷ 3.9 × 10<sup>9</sup> VKM</td><td>≈ 25 MJ per VKM</td></tr>
+<tr><td>3 · Energy per passenger-km</td><td>98 × 10<sup>9</sup> MJ ÷ 82 × 10<sup>9</sup> PKM</td><td>≈ 1.2 MJ per PKM</td></tr>
+<tr><td>Compare: medium sedan</td><td>about 190 PJ ÷ 60 billion PKM</td><td>≈ 3.2 MJ per PKM</td></tr></table>
+<p>A bus uses far more energy per kilometre than a car, but it carries about 21 people, so per passenger it uses roughly 2.6 times less. The model's 3.9 billion bus-km lines up with its own table, which is the point: PKM, load factor, VKM and energy must all fit together. The traffic survey reports more bus-km (about 6.3 billion), so the authors flag this as one of the places where data sources do not agree.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What does calibrating GCAM&apos;s base year mean?","o":["Running the model to 2100 and checking the climate","Tuning free numbers such as α and share weights so the model reproduces observed data for the base year","Adding a carbon tax","Making the model run faster"],"a":1,"e":"Calibration picks the model&apos;s free numbers so that its base-year outputs (demand by mode, energy by fuel) equal the observed data. Here the base year is 2010."},
+{"q":"A calibrated model fits 2010 perfectly. Which number mostly decides how fast its travel demand grows to 2050?","o":["The share weights","The base-year data","The income elasticity (how demand responds to income)","The number of regions"],"a":2,"e":"Share weights and α are set so the base year matches. Growth after that comes from the income (and price) response, which is why the authors also checked the model against the historical trend."},
+{"q":"In a GCAM logit, what does a share weight do?","o":["It captures everything about an option that cost does not, such as comfort or habit, so base-year shares match","It sets the fuel price","It counts passengers per vehicle","It turns PJ into Mtoe"],"a":0,"e":"Shares depend on cost and on share weights. Calibration sets the weights so the model reproduces observed shares; they stand in for unmeasured preferences."},
+{"q":"Buses carry 82 billion passenger-km with 21 people per bus. About how many vehicle-km is that?","o":["1,722 billion","3.9 billion","82 billion","21 billion"],"a":1,"e":"Vehicle-km = passenger-km ÷ load factor = 82 ÷ 21 ≈ 3.9 billion."},
+{"q":"For 2011, KTDB and the OECD gave Korean road passenger-km about 6% apart. What does that teach?","o":["One of them is fake","Statistics depend on definitions such as how vehicles are classified, so modellers must choose and document their data source","GCAM should ignore national data","Passenger-km cannot be measured"],"a":1,"e":"The authors explain the gap by different vehicle classifications in traffic surveys. Calibration targets are choices too, and should be stated."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Baseline only.</b> No policy scenario is run yet; the paper builds the tool. Policy tests are left for later work.</li>
+<li><b>Few numbers on the fix.</b> The changes to the trend are shown mainly in figures; the article does not list the new elasticities or logit exponents in its text, so readers cannot easily reuse them.</li>
+<li><b>Data gaps and patches.</b> Car passenger-km for 2010 was missing and set equal to 2011. Gas-bus vehicle-km still differs about 60% from the traffic survey.</li>
+<li><b>Statistics disagree.</b> KTDB and OECD road passenger-km differ by around 6%. The choice of target data changes the calibrated model.</li>
+<li><b>Same load factor for every fuel.</b> A diesel and a gasoline car of the same class are assumed to carry the same number of people.</li>
+<li><b>Fitting the past is not foreseeing the future.</b> A good trend match does not guarantee the next 40 years; new technology or habits (remote work, shared cars) can break past patterns.</li>
+<li><b>Rebound effect.</b> The authors note that efficiency gains can raise travel, but this is not measured here.</li>
+<li><b>Open question:</b> how much do policy results (like the subsidy in study 9) change if a model is calibrated to a different data source or a different trend?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">Passenger and freight demand, modes, load factors and vehicle technologies.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">Share weights, logit exponents and how calibration sets them.</span></li>
+<li><a href="../../modules/socioeconomic-drivers.html">Socioeconomic drivers</a><span class="why">SSP GDP and population, and income elasticities of demand.</span></li>
+<li><a href="../../modules/energy-demand.html">Energy demand: buildings, industry, transport</a><span class="why">How service demand turns into energy use.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">From a calibrated baseline to policy scenarios.</span></li>
+<li><a href="../../modules/finer-and-wider.html">Going finer and wider</a><span class="why">Country and sub-national versions of GCAM, like GCAM-Korea.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">What a baseline (BAU) is and how scenarios are compared with it.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM sits among other kinds of transport and energy models (the paper's literature review sorts them).</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport demand and choice.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/choice.html" target="_blank" rel="noopener">GCAM documentation: choice and share weights</a><span class="why">How the logit and its calibration work in GCAM.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: electric car subsidies in Korea (study 9)</h3><p>How does a purchase subsidy change results in a GCAM logit?</p><details><summary>Show answer</summary><div class="pl-sol">It is subtracted from the technology's cost; the lower cost raises its logit score, so its share grows, but no option takes the whole market. Today's link: the share weights that set the starting shares come from calibration, so a subsidy moves shares away from a calibrated starting point.</div></details></div>
+<div class="pl-ex"><h3>From: four transport models, one goal (study 12)</h3><p>CO₂ = travel × mode mix × MJ per pkm × g per MJ. If travel falls 4%, MJ per pkm 20% and g per MJ 40%, what share of CO₂ is left?</p><details><summary>Show answer</summary><div class="pl-sol">Multiply what is left: 0.96 × 0.80 × 0.60 = 0.46, so about 46% remains (a 54% cut), not 100 − (4 + 20 + 40) = 36%. Today's paper calibrates each factor of that chain (travel, mode shares, MJ per km) against data.</div></details></div>
+<div class="pl-ex"><h3>From: Saudi land transport in GCAM-KSA (study 17)</h3><p>In Kamboj et al. (2026), why was fuel price deregulation the strongest single add-on policy?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel cost sits inside the cost per km of every combustion vehicle, so a higher price trims travel demand, makes buses and trains relatively cheaper in the mode logit, and makes electric vehicles relatively cheaper in the technology logit: one policy pulls three levers. Try the same with the fuel price shock in tab B.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Jeon, S. &amp; Kim, S. (2017). Modeling Domestic Transportation Sector Using Global Change Assessment Model [in Korean, English abstract]. <i>Journal of Korean Society of Transportation</i> 35(2), 91–104. <a href="https://doi.org/10.7470/jkst.2017.35.2.091" target="_blank" rel="noopener">doi:10.7470/jkst.2017.35.2.091</a>.</li>
+<li>Open-access record and full text: <a href="https://koreascience.kr/article/JAKO201720861243068.page" target="_blank" rel="noopener">KoreaScience JAKO201720861243068</a>; journal page: <a href="https://www.jkst.or.kr/articles/xml/ay7j/" target="_blank" rel="noopener">jkst.or.kr</a>.</li>
+<li>Roh, M., Jeon, S., Kim, S., Yu, S., Heshmati, A. &amp; Kim, S. (2020). Energies 13(15), 3999: see <a href="../zev-subsidy-korea/index.html">study 9</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above lists a few values from the article's text and comparison table. The explorers are teaching toys, not the paper's model. Note: the article is in Korean; this study was written from its full text, and values appearing only in figures (such as the corrected trend lines and fuel shares in future years) are not given here. Today's article is older (2017) and a methods paper; it was chosen because calibration underlies every other study in this series.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Jeon &amp; Kim (2017), Journal of Korean Society of Transportation 35(2), 91–104. The explorers use illustrative toy models; the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz, legend } = window.PL;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $("pane-a").hidden = b.dataset.t !== "a"; $("pane-b").hidden = b.dataset.t !== "b";
+    if (b.dataset.t === "a") drawA(); else drawB();
+  }));
+
+  /* ---------- Tab A: demand calibration (illustrative) ---------- */
+  const HIST = [[1995, 14, 4600], [2000, 17, 5500], [2005, 21, 6300], [2010, 24, 6900], [2015, 27, 7300]];
+  const Y0 = 24, D0 = 6900, Y50 = 45;
+  const A = { eps: 1, la: Math.log(D0 * 1.25 / Y0) };
+  const alphaFit = (e) => D0 / Math.pow(Y0, e);
+  const dem = (y) => Math.exp(A.la) * Math.pow(y, A.eps);
+  const mape = (la, e) => HIST.reduce((s, h) => s + Math.abs(Math.exp(la) * Math.pow(h[1], e) / h[2] - 1), 0) / HIST.length;
+  function bestEps() { let b = 1, m = 1e9; for (let e = 0.2; e <= 1.4001; e += 0.01) { const v = mape(Math.log(alphaFit(e)), e); if (v < m) { m = v; b = e; } } return Math.round(b * 100) / 100; }
+  const BEST = bestEps();
+  window.KCAL = { HIST, alphaFit, bestEps, mape };
+  function syncA() { $("a-eps").value = A.eps; $("a-alpha").value = A.la; }
+  $("a-eps").addEventListener("input", (e) => { A.eps = +e.target.value; drawA(); });
+  $("a-alpha").addEventListener("input", (e) => { A.la = +e.target.value; drawA(); });
+  $("a-raw").addEventListener("click", () => { A.eps = 1; A.la = Math.log(D0 * 1.25 / Y0); syncA(); drawA(); });
+  $("a-cal").addEventListener("click", () => { A.la = Math.log(alphaFit(A.eps)); syncA(); drawA(); });
+  $("a-best").addEventListener("click", () => { A.eps = bestEps(); A.la = Math.log(alphaFit(A.eps)); syncA(); drawA(); });
+  const sgn = (v) => (v > 0.0005 ? "+" : v < -0.0005 ? "−" : "") + Math.abs(v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + "%";
+  function drawA() {
+    if ($("pane-a").hidden) return;
+    const alpha = Math.exp(A.la);
+    $("o-eps").textContent = A.eps.toFixed(2); $("o-alpha").textContent = alpha >= 100 ? Math.round(alpha).toLocaleString("en-US") : alpha.toFixed(1);
+    const cnv = $("a-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.85 : 0.5);
+    const x0 = narrow ? 50 : 64, x1 = w - 16, y0 = 14, y1 = h - 42;
+    const xr = [10, 48], yr = [0, 16000];
+    const X = (v) => x0 + (v - xr[0]) / (xr[1] - xr[0]) * (x1 - x0), Y = (v) => y1 - (v - yr[0]) / (yr[1] - yr[0]) * (y1 - y0);
+    ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.lineWidth = 1;
+    for (let v = 0; v <= 16000; v += 4000) { ctx.strokeStyle = cv("--grid"); ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke(); ctx.fillStyle = cv("--muted"); ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(v ? (v / 1000) + "k" : "0", x0 - 6, Y(v)); }
+    for (let v = 10; v <= 45; v += narrow ? 10 : 5) { ctx.fillStyle = cv("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText("$" + v + "k", X(v), y1 + 5); }
+    ctx.fillText("income per person (toy)", (x0 + x1) / 2, y1 + 22);
+    ctx.save(); ctx.translate(12, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillText(narrow ? "km per person" : "travel, km per person per year", 0, 0); ctx.restore();
+    // future zone
+    ctx.fillStyle = cv("--paper-2"); ctx.globalAlpha = 0.6; ctx.fillRect(X(27), y0, X(Y50) - X(27), y1 - y0); ctx.globalAlpha = 1;
+    ctx.fillStyle = cv("--muted"); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText("projection to 2050 →", X(27) + 6, y0 + 4);
+    // calibrated reference fan (best fit) dashed
+    const be = BEST, ba = alphaFit(be);
+    ctx.strokeStyle = cv("--ink-soft"); ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let y = 12; y <= Y50; y += 0.5) { const v = ba * Math.pow(y, be); y === 12 ? ctx.moveTo(X(y), Y(v)) : ctx.lineTo(X(y), Y(v)); }
+    ctx.stroke(); ctx.setLineDash([]);
+    // model line
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+    ctx.strokeStyle = cv("--energy"); ctx.lineWidth = 3; ctx.beginPath();
+    for (let y = 12; y <= Y50; y += 0.5) { const v = dem(y); y === 12 ? ctx.moveTo(X(y), Y(v)) : ctx.lineTo(X(y), Y(v)); }
+    ctx.stroke(); ctx.restore();
+    // data
+    HIST.forEach((p) => {
+      ctx.fillStyle = cv("--ink"); ctx.beginPath(); ctx.arc(X(p[1]), Y(p[2]), 5, 0, 7); ctx.fill();
+      if (p[0] === 2010) { ctx.strokeStyle = cv("--ink"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(p[1]), Y(p[2]), 10, 0, 7); ctx.stroke(); }
+      if (!narrow || p[0] % 10 === 0) { ctx.fillStyle = cv("--muted"); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(String(p[0]), X(p[1]) + 7, Y(p[2]) + 6); }
+    });
+    const v50 = dem(Y50);
+    ctx.fillStyle = cv("--energy"); ctx.beginPath(); ctx.arc(X(Y50), Y(Math.min(v50, 16000)), 6, 0, 7); ctx.fill();
+    ctx.font = "700 " + (narrow ? "11px " : "12px ") + cv("--body"); ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText("2050" + (v50 > 16000 ? " (off the top)" : ""), X(Y50) - 8, Y(Math.min(v50, 16000)) - 6);
+    ctx.font = (narrow ? "10.5px " : "11.5px ") + cv("--body"); ctx.fillStyle = cv("--muted"); ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    ctx.fillText("dashed = well-calibrated path · orange = your model", x0 + 6, y1 - 4);
+    const e10 = dem(Y0) / D0 - 1, m = mape(A.la, A.eps);
+    $("a-s1").textContent = sgn(e10); $("a-s2").textContent = (m * 100).toFixed(1) + "%";
+    $("a-s3").textContent = Math.round(v50).toLocaleString("en-US") + " km"; $("a-s4").textContent = sgn(v50 / dem(Y0) - 1);
+    let t;
+    if (Math.abs(e10) > 0.03) t = "The model misses the 2010 data, like GCAM's default for most Korean modes. Press 'Calibrate α' to fix the base year.";
+    else if (m > 0.035) t = "The base year matches now, but the line is too " + (A.eps > BEST ? "steep" : "flat") + ": it misses the earlier years, and its 2050 value is " + (A.eps > BEST ? "too high" : "too low") + ". This is the trend problem the authors fixed. Try 'Calibrate α and ε'.";
+    else t = "Base year and trend both match: ε ≈ " + A.eps.toFixed(2) + ". This is a calibrated baseline, ready for policy runs. Note how much smaller the 2050 growth is than with ε = 1.";
+    $("a-read").textContent = t;
+  }
+
+  /* ---------- Tab B: share-weight calibration (illustrative) ---------- */
+  const MODES = [["car", "Car", 0.30, 0.06, 0.66], ["bus", "Bus", 0.24, 0.02, 0.26], ["rail", "Subway", 0.27, 0, 0.08]];
+  const B = { lam: -3, w: [1, 1, 1], shock: false };
+  function shares(lam, w, shock) { const s = MODES.map((m, i) => w[i] * Math.pow(m[2] + (shock ? m[3] : 0), lam)); const t = s.reduce((a, b) => a + b, 0); return s.map((v) => v / t); }
+  function calW(lam) { const w = MODES.map((m) => m[4] / Math.pow(m[2], lam)); return w.map((v) => v / w[0]); }
+  window.KCAL.shares = shares; window.KCAL.calW = calW;
+  const WK = ["wc", "wb", "wr"];
+  function syncB() { $("b-lam").value = B.lam; WK.forEach((k, i) => { $("b-" + k).value = Math.min(3, B.w[i]); }); $("b-shock").setAttribute("aria-pressed", B.shock); }
+  $("b-lam").addEventListener("input", (e) => { B.lam = +e.target.value; drawB(); });
+  WK.forEach((k, i) => $("b-" + k).addEventListener("input", (e) => { B.w[i] = +e.target.value; drawB(); }));
+  $("b-raw").addEventListener("click", () => { B.w = [1, 1, 1]; syncB(); drawB(); });
+  $("b-cal").addEventListener("click", () => { B.w = calW(B.lam); syncB(); drawB(); });
+  $("b-shock").addEventListener("click", () => { B.shock = !B.shock; syncB(); drawB(); });
+  function bar(label, s) { return `<div class="kc-bar"><span>${label}</span><div class="kc-track">${s.map((v, i) => `<span class="kc-${MODES[i][0]}" style="width:${(v * 100).toFixed(1)}%" title="${MODES[i][1]} ${Math.round(v * 100)}%">${v > 0.07 ? Math.round(v * 100) + "%" : ""}</span>`).join("")}</div></div>`; }
+  function drawB() {
+    $("o-lam").textContent = B.lam.toFixed(1).replace("-", "−");
+    WK.forEach((k, i) => { $("o-" + k).textContent = B.w[i].toFixed(2); });
+    const stat = MODES.map((m) => m[4]), now = shares(B.lam, B.w, false), sh = shares(B.lam, B.w, true);
+    $("b-bars").innerHTML = bar("Statistics (toy)", stat) + bar("Model, base year", now) + (B.shock ? bar("Model, fuel +50%", sh) : "");
+    const gap = now.reduce((s, v, i) => s + Math.abs(v - stat[i]), 0);
+    $("b-s1").textContent = Math.round(gap * 100) + " points"; $("b-s2").textContent = Math.round(sh[0] * 100) + "% (from " + Math.round(now[0] * 100) + "%)";
+    let t;
+    if (gap > 0.03) t = B.w.every((v) => v === 1) ? "With all share weights at 1, only cost decides, so the cheap bus wins and cars look far too rare. Real people value comfort and door-to-door trips. Press 'Calibrate share weights'." : "The model shares still miss the statistics. Press 'Calibrate share weights' to solve for them exactly.";
+    else if (B.shock) t = "Calibrated, then shocked: the car share falls from " + Math.round(now[0] * 100) + "% to " + Math.round(sh[0] * 100) + "%. Make λ more negative and the same shock moves more people. The base year stays matched for any λ once you recalibrate, so λ must come from evidence on how people react, not from the base year.";
+    else t = "Calibrated: the model reproduces the statistics. The car weight is set to 1; the others are " + B.w[1].toFixed(2) + " (bus) and " + B.w[2].toFixed(2) + " (subway). Now press the fuel price shock to use the model.";
+    $("b-read").textContent = t;
+  }
+  legend($("b-leg"), [["Car", "--climate"], ["Bus", "--water"], ["Subway", "--land"]]);
+
+  syncA(); syncB(); drawA(); drawB();
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { drawA(); }, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · Drivers. GDP and population for Korea come from SSP2, the middle-of-the-road pathway. GCAM starts from real data in 2010 and steps forward 5 years at a time to 2100.",
+    "2 · Service demand. Passenger-km and tonne-km grow with income per person (income elasticity ε) and fall when travel gets dearer (price elasticity η). The constant α is set in calibration so the base year comes out right.",
+    "3 · Mode choice. Demand is shared among modes by a logit, using each mode's cost per passenger-km including the value of time. The authors added taxis, vans, subway, ships, truck types and air freight to match how Korea counts travel.",
+    "4 · Technology. Inside each mode, a second logit shares travel among vehicles using gasoline, diesel, LPG, natural gas and others. Share weights are tuned so the base-year fuel mix matches.",
+    "5 · Vehicles and energy. Vehicle-km = passenger-km ÷ load factor (about 1.12 per sedan, 21 per bus). Energy = vehicle-km × energy per vehicle-km. These must agree with traffic and energy statistics.",
+    "6 · Fuel use and CO₂. Energy by fuel times carbon content gives CO₂. Fuel demand feeds GCAM's energy markets, which set the prices that loop back into the cost per km.",
+    "7 · National statistics. KTDB gives travel and vehicle-km by mode; the IEA energy balance, split with the KEEI energy census, gives fuel use. Past years show how travel per person grew with GDP per person.",
+    "8 · Check 1, the base year. Compare 2010 model output with the statistics. Set α and the share weights so they match. In the rebuilt model, road energy is 1,190 PJ in both the model and the IEA data.",
+    "9 · Check 2, the trend. Compare how demand grows with income in the model and in history. GCAM's default strayed in most modes, so the authors changed the model until its baseline followed the past trend."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3600);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: drivers → service demand → mode and technology logits → vehicle-km and energy → CO₂, with national statistics checked against the base year and the trend, and α, ε and share weights adjusted until they agree."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>

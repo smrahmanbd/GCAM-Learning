@@ -718,5 +718,47 @@
     "a": "Electric vehicles have no tailpipe emissions, and much travel is in cities, so street PM2.5 falls at once; but their electricity came mostly from coal, so CO2 moved to power plants and only fell as the grid decarbonised."
    }
   ]
+ },
+ {
+  "slug": "korea-transport-calibration",
+  "date": "2026-12-10",
+  "title": "Before you run a policy: how do you make GCAM match a country's real transport numbers?",
+  "citation": "Jeon, S. & Kim, S. (2017). Modeling Domestic Transportation Sector Using Global Change Assessment Model [in Korean]. Journal of Korean Society of Transportation 35(2), 91–104.",
+  "doi": "10.7470/jkst.2017.35.2.091",
+  "iam": "GCAM (Korea region of the 32-region global model, rebuilt transport sector; version not stated)",
+  "topics": [
+   "Korea",
+   "calibration",
+   "base year",
+   "validation",
+   "service demand",
+   "income elasticity",
+   "share weights",
+   "logit",
+   "load factor",
+   "vehicle-km",
+   "national statistics",
+   "baseline",
+   "SSP2"
+  ],
+  "level": "Beginner",
+  "pages": [
+   "korea-transport-calibration/index.html"
+  ],
+  "takeaways": [
+   "GCAM's default Korea transport data missed national statistics in almost every road and rail mode, and its baseline did not follow past trends; the authors added Korean vehicle types (taxis, vans, subway, truck classes, air freight) and calibrated to KTDB, IEA and KEEI data.",
+   "After calibration the model's 2010 road energy equals the IEA value (1,190 PJ: gasoline 357, diesel 591, LPG 203, gas 40) and road vehicle-km is within 1% of a traffic survey; but even official sources differ (KTDB vs OECD road passenger-km about 6% apart).",
+   "Matching the base year is built in by tuning α and share weights; the growth path depends on the income response, so the trend check matters. The rebuilt baseline grows transport energy from 1,777 PJ to 2,102 PJ in 2050 (+18%) and 2,914 PJ in 2100 (+64%)."
+  ],
+  "review": [
+   {
+    "q": "In Jeon & Kim (2017), the calibrated GCAM matched Korea's 2010 road energy exactly. Why is that not proof the model will project 2050 well?",
+    "a": "Calibration sets the free numbers (the demand constant and the logit share weights) precisely so the base year matches, so the fit is built in; the future depends on the responses (income and price elasticities, logit exponents), which is why the authors also checked the historical trend."
+   },
+   {
+    "q": "Buses carry about 82 billion passenger-km with about 21 people per bus and use about 98 PJ. How many vehicle-km is that, and how much energy per passenger-km?",
+    "a": "Vehicle-km = 82 ÷ 21 ≈ 3.9 billion; energy per passenger-km = 98 × 10^9 MJ ÷ 82 × 10^9 ≈ 1.2 MJ, against about 3.2 MJ for a medium sedan."
+   }
+  ]
  }
 ]
