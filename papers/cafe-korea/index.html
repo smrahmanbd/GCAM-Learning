@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: can Korea's carmakers meet the fuel economy standard? CAFE, efficiency and electric car credits in GCAM · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Jeon, Roh, Heshmati and Kim (2020), Energies: Korea's corporate average fuel economy (CAFE) standard for passenger cars, tested with GCAM under four efficiency scenarios and three levels of credit for electric and hydrogen cars.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .28; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.et-range { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
+.et-range input[type=range] { width: 100%; }
+.tscroll { overflow-x: auto; }
+.flowdot { fill: var(--ink); }
+.cf-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0; }
+.cf-row > b { min-width: 150px; font-size: .95rem; }
+.cf-mix { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); margin: 6px 0 2px; }
+.cf-mix span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .82rem; white-space: nowrap; overflow: hidden; transition: width .35s; }
+.cf-ice { background: var(--climate); } .cf-bev { background: var(--land); } .cf-fcev { background: var(--economy); } .cf-ghost { background: repeating-linear-gradient(45deg, var(--land) 0 6px, var(--land-t) 6px 12px); color: var(--ink) !important; }
+.cf-verdict { font-weight: 700; padding: 6px 12px; border-radius: var(--r-s); display: inline-block; }
+.cf-pass { background: var(--land-t); color: var(--ink); border: 2px solid var(--land); }
+.cf-fail { background: var(--climate-t); color: var(--ink); border: 2px solid var(--climate); }
+.cf-grid { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 4px; font-size: .9rem; }
+.cf-grid div { padding: 6px 8px; border-radius: 6px; text-align: center; border: 1px solid var(--line); }
+.cf-grid .h { font-weight: 700; background: var(--paper-2); }
+.cf-grid .ok { background: var(--land-t); }
+.cf-grid .no { background: var(--climate-t); }
+@media (max-width: 520px) { .pl-ctrls label, .et-range { width: 100%; min-width: 0; flex-basis: 100%; } .cf-row > b { min-width: 0; width: 100%; } .cf-grid { font-size: .78rem; } .cf-grid div { padding: 4px 3px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 20 · Fuel economy standard (CAFE) · Credits · Energy intensity · GCAM · Korea</p>
+<h1>Can Korea's carmakers meet the fuel economy standard, and how much do electric car "bonus points" help?</h1>
+<p>A hands-on companion to <b>Jeon, Roh, Heshmati and Kim (2020)</b>. Korea sets a <b>corporate average fuel economy (CAFE)</b> standard: the average car a company sells must stay under a CO₂ limit per kilometre. Electric and hydrogen cars get <b>credits</b>: one sale counts as several. The authors used <b>GCAM</b> to project which cars Koreans buy, then checked whether the 2025 and 2030 targets are met under four <b>efficiency</b> scenarios and three credit levels. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.3390/en13174533" target="_blank" rel="noopener">Energies 13(17), 4533 (2020)</a>, open access at <a href="https://www.mdpi.com/1996-1073/13/17/4533" target="_blank" rel="noopener">MDPI</a>. Builds on: <a href="../korea-transport-calibration/index.html">study 19</a> (the calibrated Korea transport model, same research group), <a href="../zev-subsidy-korea/index.html">study 9</a> (a purchase subsidy, also in Korea) and <a href="../india-winwin-transport/index.html">study 18</a> (an emission standard for pollutants). New idea today: a <b>standard with credits</b>, and checking a policy <b>after</b> the model has run.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Korea's fuel economy rule says the average new car a maker sells must emit no more than 97 g CO₂/km in 2020 and 84 g/km in 2030, and each electric or hydrogen car sold counts as three cars.</li>
+<li>The authors used GCAM to project the sales mix of petrol-type (ICEV), battery electric (BEV) and hydrogen fuel cell (FCEV) cars, under four levels of energy efficiency improvement and with the "bonus" credit set to 1, 2 or 3.</li>
+<li>With the full credit of 3, every scenario meets the targets; with no bonus (credit 1), the 2030 target is met only if cars get much more efficient, so the credit size is as important as the technology.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what a <b>CAFE standard</b> is, and how <b>credits (multipliers)</b> for zero-emission cars make the reported average lower than the real one.</li>
+<li>…compute a fleet average in g/km with and without credits, and average fuel economy in km/L the right way (the <b>harmonic mean</b>).</li>
+<li>…tell apart two ways to use GCAM for a policy: building the policy <b>into</b> the model, or <b>checking</b> it on the model's output, as this paper does.</li>
+<li>…say why the paper's results lean heavily on <b>cost assumptions</b> (here, hydrogen cars becoming cheaper than electric cars after 2025).</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>CAFE standard</b><span>Corporate Average Fuel Economy. A rule on the <i>average</i> of all new cars a company sells in a year, not on each car. Started in the US in 1975; the paper traces Korea's targets back to 2008.</span></div>
+<div><b>Fuel economy (km/L)</b><span>How far a car goes on one litre of fuel. Higher is better.</span></div>
+<div><b>g CO₂/km</b><span>Grams of CO₂ out of the exhaust per kilometre. Lower is better. Korea's rule can be met in either km/L or g/km.</span></div>
+<div><b>Credit (multiplier)</b><span>A bonus in the rule: one electric or hydrogen car sold is counted as several cars (here 3). Because these cars count as 0 g/km, the bonus pulls the average down further.</span></div>
+<div><b>Sales-weighted average</b><span>An average where each car model counts as often as it is sold. A model sold 10,000 times weighs ten times as much as one sold 1,000 times.</span></div>
+<div><b>Harmonic mean</b><span>The right way to average km/L: total distance ÷ total fuel. Cars at 10 and 30 km/L average 15 km/L, not 20, because the thirsty car burns most of the fuel.</span></div>
+<div><b>ICEV</b><span>Internal combustion engine vehicle: petrol, diesel or LPG car.</span></div>
+<div><b>BEV</b><span>Battery electric vehicle. No exhaust, so 0 g/km under the rule.</span></div>
+<div><b>FCEV</b><span>Fuel cell electric vehicle. Makes electricity from hydrogen on board. Also 0 g/km under the rule.</span></div>
+<div><b>HEV</b><span>Hybrid electric vehicle: an engine plus a small battery. Not modelled separately in this paper.</span></div>
+<div><b>Energy intensity (EI)</b><span>Energy a car uses per kilometre (MJ/km). The inverse idea of fuel economy. Lower EI = more efficient.</span></div>
+<div><b>EI scenario</b><span>An assumption about how fast EI falls. The paper has four: Reference (no gain), Mod-EI, Better-EI and Best-EI.</span></div>
+<div><b>Tank-to-wheel (TtW)</b><span>Counting only what comes out of the car itself, not emissions from making fuel or electricity. CAFE rules use TtW, so electric cars count as zero.</span></div>
+<div><b>Well-to-wheel</b><span>Counting fuel production too: oil refining, power plants, hydrogen plants. Not used in this paper.</span></div>
+<div><b>Logit choice</b><span>GCAM's way of sharing sales among options: cheaper options win bigger shares, but no option takes everything.</span></div>
+<div><b>Share weight</b><span>A number per option in the logit, set in calibration, that captures everything the cost does not (comfort, habit, charging worries).</span></div>
+<div><b>Cost parity</b><span>The year a new technology costs the same as the old one. Here BEVs reach parity with ICEVs in 2025.</span></div>
+<div><b>Size class</b><span>The paper splits cars into small, medium and large sedans and SUVs, each with its own costs and energy use.</span></div>
+<div><b>Service demand (passenger-km)</b><span>How much car travel people want. It grows with income (income elasticity 1.1 here).</span></div>
+<div><b>Rebound effect</b><span>A more efficient car is cheaper to drive, so people may drive a little more.</span></div>
+<div><b>SSP2</b><span>"Middle of the road" Shared Socioeconomic Pathway. Its GDP and population drive all scenarios here.</span></div>
+<div><b>Post-processing</b><span>Calculations done on a model's results after it has run, outside the model's own equations.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> Will the cars Koreans are projected to buy let carmakers meet the 2025 and 2030 fuel economy targets, and how much depends on efficiency gains versus the credits given to electric and hydrogen cars?</p>
+<p class="lead"><b>Why it matters:</b> Korean cars got thirstier as buyers moved to big cars. Large cars (over 2,000 cc) rose from about 9% to 29% of the car fleet between 2000 and 2019, and average energy use per km rose from 2.71 to 3.37 MJ/km (2001–2016). Transport used 29% of Korea's energy in 2017, most of it on roads. A CAFE rule pushes back, but its generous credits can make the "average" look better than the cars on the road. Setting the credit is a real policy choice.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../korea-transport-calibration/index.html">study 19</a>, Seungho Jeon and Suduk Kim calibrated Korea's transport sector in GCAM and named fuel economy standards as a next step. Here is that step. In <a href="../zev-subsidy-korea/index.html">study 9</a>, a subsidy lowered the <i>cost</i> of electric cars inside the logit. A CAFE credit works differently: it changes the <i>scorecard</i>, not the price a buyer sees. And in <a href="../india-winwin-transport/index.html">study 18</a>, an emission standard cut pollution per km but not CO₂; a CAFE rule targets CO₂ per km directly.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The top row runs <b>inside GCAM</b>. The bottom row is the <b>CAFE check</b> the authors did on GCAM's output. Moving dots show the projected sales flowing into the scorecard.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 440" role="img" aria-label="Diagram: inside GCAM, SSP2 income and population drive passenger car demand; demand is split into four size classes; a technology logit shares each class among ICEV, BEV and FCEV using costs and energy intensity scenarios; the result is new car sales shares. Outside GCAM, the sales shares go into the CAFE formula, where BEVs and FCEVs count as zero grams and as one, two or three cars; the fleet average is compared with the 2025 and 2030 targets to give pass or fail.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<text x="12" y="16" font-size="11" fill="var(--muted)" font-weight="700">INSIDE GCAM</text>
+<g class="em-step" data-i="0"><rect x="10" y="26" width="170" height="110" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="95" y="50" text-anchor="middle" font-weight="700">Demand</text><text x="95" y="70" text-anchor="middle" font-size="11">SSP2 GDP, population</text><text x="95" y="86" text-anchor="middle" font-size="11">car passenger-km grows</text><text x="95" y="102" text-anchor="middle" font-size="11">with income</text><text x="95" y="122" text-anchor="middle" font-size="11">(elasticity 1.1)</text></g>
+<g class="em-step" data-i="1"><rect x="210" y="26" width="170" height="110" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="295" y="50" text-anchor="middle" font-weight="700">Size classes</text><text x="295" y="70" text-anchor="middle" font-size="11">small sedan</text><text x="295" y="86" text-anchor="middle" font-size="11">medium sedan</text><text x="295" y="102" text-anchor="middle" font-size="11">large sedan</text><text x="295" y="118" text-anchor="middle" font-size="11">SUV</text></g>
+<g class="em-step" data-i="2"><rect x="410" y="26" width="180" height="110" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="500" y="50" text-anchor="middle" font-weight="700">Technology logit</text><text x="500" y="70" text-anchor="middle" font-size="11">ICEV · BEV · FCEV</text><text x="500" y="86" text-anchor="middle" font-size="11">cost per km: car cost,</text><text x="500" y="102" text-anchor="middle" font-size="11">fuel price × energy/km,</text><text x="500" y="118" text-anchor="middle" font-size="11">time; share weights</text></g>
+<g class="em-step" data-i="3"><rect x="620" y="26" width="170" height="110" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="705" y="50" text-anchor="middle" font-weight="700">Scenario inputs</text><text x="705" y="70" text-anchor="middle" font-size="11">EI: Ref, Mod, Better,</text><text x="705" y="86" text-anchor="middle" font-size="11">Best (energy per km)</text><text x="705" y="102" text-anchor="middle" font-size="11">costs: BEV = ICEV 2025,</text><text x="705" y="118" text-anchor="middle" font-size="11">FCEV &lt; BEV after 2025</text></g>
+<g class="em-step" data-i="4"><rect x="410" y="170" width="380" height="70" rx="10" fill="var(--card)" stroke="var(--ink-soft)"/><text x="600" y="196" text-anchor="middle" font-weight="700">Output: new car sales shares by year</text><text x="600" y="218" text-anchor="middle" font-size="11">e.g. reference: ICEV 70% → 21% of new sales from 2025 to 2030</text></g>
+<text x="150" y="268" font-size="11" fill="var(--policy)" font-weight="700">OUTSIDE GCAM: THE CAFE CHECK (post-processing)</text>
+<g class="em-step" data-i="5"><rect x="10" y="280" width="250" height="140" rx="10" fill="var(--policy-t)" stroke="var(--policy)" stroke-dasharray="6 4"/><text x="135" y="304" text-anchor="middle" font-weight="700">The scorecard</text><text x="135" y="326" text-anchor="middle" font-size="11">ICEV: real g CO₂/km</text><text x="135" y="342" text-anchor="middle" font-size="11">BEV, FCEV: 0 g/km</text><text x="135" y="358" text-anchor="middle" font-size="11">(tank-to-wheel only)</text><text x="135" y="382" text-anchor="middle" font-size="11">credit: each BEV/FCEV</text><text x="135" y="398" text-anchor="middle" font-size="11">counts as 1, 2 or 3 cars</text></g>
+<g class="em-step" data-i="6"><rect x="290" y="280" width="230" height="140" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="405" y="304" text-anchor="middle" font-weight="700">Fleet average</text><text x="405" y="330" text-anchor="middle" font-size="11">sum of (sales × g/km)</text><text x="405" y="346" text-anchor="middle" font-size="11">÷ sales counted</text><text x="405" y="370" text-anchor="middle" font-size="11">credits enlarge the</text><text x="405" y="386" text-anchor="middle" font-size="11">bottom line only</text></g>
+<g class="em-step" data-i="7"><rect x="550" y="280" width="240" height="140" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="670" y="304" text-anchor="middle" font-weight="700">Compare with target</text><text x="670" y="328" text-anchor="middle" font-size="11">2020: 97 g/km (24.3 km/L)</text><text x="670" y="344" text-anchor="middle" font-size="11">2030: 84 g/km (28.1 km/L)</text><text x="670" y="372" text-anchor="middle" font-size="11">4 EI scenarios × 3 credits</text><text x="670" y="388" text-anchor="middle" font-size="11">= 12 pass/fail answers</text><text x="670" y="404" text-anchor="middle" font-size="11">for each of 2025 and 2030</text></g>
+<path class="pl-flow" d="M180 81 H206" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M380 81 H406" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M620 81 H594" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M500 136 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-out" class="pl-flow slow" d="M410 205 H135 V276" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path class="pl-flow" d="M260 350 H286" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M520 350 H546" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<circle r="5" fill="var(--climate)"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#f-out"/></animateMotion></circle>
+<circle r="5" fill="var(--land)"><animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#f-out"/></animateMotion></circle>
+<circle r="5" fill="var(--economy)"><animateMotion dur="3.2s" begin="2.1s" repeatCount="indefinite"><mpath href="#f-out"/></animateMotion></circle>
+<text x="150" y="196" font-size="10.5" fill="var(--policy)">projected sales → scorecard (no feedback)</text>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>A check, not a constraint</h4><p>GCAM can force a target into the model, for example as a constraint with a "shadow price" that makes cars react until the target is met. This paper does <b>not</b> do that. It lets GCAM project sales freely, then runs Korea's CAFE formula on the result. So the answer is "would the target be met?", not "what would it take to meet it?". The arrow from the sales to the scorecard has no arrow coming back.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: be the regulator</h2>
+<p class="lead">Pick an efficiency scenario, a credit, and a share of zero-emission cars in new sales. Watch the <b>real</b> average (what comes out of exhausts) and the <b>CAFE</b> average (what the rule counts) against the target.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>The ICEV emission rate (138 g/km in 2020, before efficiency gains) and the default sales mix are <b>made up</b> for teaching. They were picked so the toy shows the same pass/fail pattern the paper reports for 2030, but the paper does not state its g/km values in the text. Only the efficiency indices (Mod, Better, Best), the credits and the targets come from the article.</p></div>
+<div class="pl-box">
+<div class="cf-row"><b>Target year</b><div class="em-seg" id="c-year"><button class="btn quiet" type="button" data-v="2020" aria-pressed="false">2020 · 97 g/km</button><button class="btn quiet" type="button" data-v="2030" aria-pressed="true">2030 · 84 g/km</button></div></div>
+<div class="cf-row"><b>Efficiency (EI)</b><div class="em-seg" id="c-ei"><button class="btn quiet" type="button" data-v="0" aria-pressed="true">Reference</button><button class="btn quiet" type="button" data-v="1" aria-pressed="false">Mod-EI</button><button class="btn quiet" type="button" data-v="2" aria-pressed="false">Better-EI</button><button class="btn quiet" type="button" data-v="3" aria-pressed="false">Best-EI</button></div></div>
+<div class="cf-row"><b>Credit per BEV/FCEV</b><div class="em-seg" id="c-cr"><button class="btn quiet" type="button" data-v="1" aria-pressed="true">1 (no bonus)</button><button class="btn quiet" type="button" data-v="2" aria-pressed="false">2</button><button class="btn quiet" type="button" data-v="3" aria-pressed="false">3 (Korea's rule)</button></div></div>
+<div class="pl-ctrls">
+<label class="et-range">Zero-emission cars (BEV + FCEV) in new sales: <output id="o-z">30%</output><input type="range" id="c-z" min="0" max="80" step="1" value="30"></label>
+</div>
+<p class="small muted" style="margin:6px 0 0">Real sales (left) and how the rule counts them (right, striped = bonus cars that do not exist):</p>
+<div class="pl-grid2">
+<div><div class="cf-mix" id="m-real"></div><span class="small muted">Real: 100 cars sold</span></div>
+<div><div class="cf-mix" id="m-cafe"></div><span class="small muted" id="m-cafe-l">Counted by the rule</span></div>
+</div>
+<canvas class="pl-canvas" id="c-cnv" aria-label="Bar chart comparing the real average CO2 per km of new cars, the CAFE average with credits, and the target line"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s1">–</b><span>ICEV emissions after efficiency gains (toy)</span></div>
+<div class="pl-stat"><b id="s2">–</b><span>real average of new cars</span></div>
+<div class="pl-stat"><b id="s3">–</b><span>CAFE average with credits</span></div>
+<div class="pl-stat"><b id="s4">–</b><span>verdict against the target</span></div>
+</div>
+<p class="pl-read" id="c-read"></p>
+<h3 style="margin-top:14px">The whole grid at your zero-emission share</h3>
+<p class="small muted">Each cell is one combination for the chosen year. Green = meets the target, red = misses. Compare with the paper's 2030 results in section 7.</p>
+<div class="cf-grid" id="c-grid"></div>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>ICEV g/km = 138 × EI index. The 2030 indices for ICEVs are from the paper: Reference 1, Mod 0.889, Better 0.849, Best 0.809. For the 2020 target, all indices are 1 (the paper's scenarios start from 2020).</li>
+<li>Out of 100 new cars, z are zero-emission and 100 − z are ICEVs. Real average = (100 − z) × ICEV g/km ÷ 100.</li>
+<li>CAFE average = (100 − z) × ICEV g/km ÷ ((100 − z) + credit × z). The credit only grows the bottom line, because BEVs and FCEVs add 0 g/km on top.</li>
+<li>Not in the toy: GCAM's logit, which in the paper decides z from costs; size classes; and the km/L bonus for very efficient petrol cars. In the paper, z is an <i>output</i>; here you set it by hand.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers come from the article's text and tables. The average g/km for each scenario is shown only in a figure, so it is not given here.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>Efficiency barely moves travel</h4><p>Better cars make driving a bit cheaper, but total car travel hardly changes. Even in Best-EI, demand in 2050 is only 0.16% above the reference: a tiny rebound.</p></div>
+<div class="pl-card"><h4>A fast switch after 2025</h4><p>Once BEVs cost the same as ICEVs (2025), the reference ICEV share of new sales drops from 70.2% to 21.1% by 2030. FCEVs jump from 9.8% to 52.1%, BEVs from 20.0% to 26.8%.</p></div>
+<div class="pl-card"><h4>Hydrogen cars dominate by 2050</h4><p>In the reference, 2050 new sales are 64.0% FCEV, 26.4% BEV and 9.6% ICEV. In Best-EI: 66.4%, 22.5% and 11.1%. The cause is the cost input: FCEVs were assumed cheaper than BEVs after 2025.</p></div>
+<div class="pl-card"><h4>Efficiency hardly changes the mix</h4><p>Making every car type more efficient leaves the technology shares close to the reference. Efficiency lowers the g/km of each ICEV; it does not pick a winner.</p></div>
+<div class="pl-card"><h4>2025: the credit decides</h4><p>Credit 1: only Best-EI meets the target. Credit 2: all but the reference meet it. Credit 3 (the current rule): all four scenarios meet it.</p></div>
+<div class="pl-card"><h4>2030: efficiency must help</h4><p>Credit 1: Better-EI and Best-EI pass; Reference and Mod-EI fail. Credit 2 or 3: all scenarios pass. Without a bonus, a moderate efficiency gain is not enough.</p></div>
+<div class="pl-card"><h4>The policy message</h4><p>The authors call the credit setting "a very important variable". Policymakers should set it carefully and also push active efficiency gains, rather than rely on credits alone.</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Meets the 2030 target (84 g/km)?</th><th>Credit 1</th><th>Credit 2</th><th>Credit 3</th></tr></thead>
+<tbody>
+<tr><td>Reference (no efficiency gain)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Mod-EI (ICEV energy use −11% by 2030)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Better-EI (−15%)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Best-EI (−19%)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: a credit is a lever that makes the scorecard easier without changing a single car on the road. A credit of 3 meets the target in every case, so it hides how far real efficiency lags. Set the credit to 1 and the target becomes a real test of efficiency. Try it in the explorer: the gap between the two bars is the "credit effect".</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex" id="p1">
+<h3>Prediction 1</h3>
+<p>A company sells two cars in equal numbers: one does 10 km/L, the other 30 km/L. What is their average fuel economy, the way a CAFE rule counts it?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">15 km/L</button><button class="btn quiet" type="button">20 km/L</button><button class="btn quiet" type="button">25 km/L</button></div>
+<p class="pl-check em-reveal" hidden><b>15 km/L.</b> Drive each car 30 km: the first burns 3 L, the second 1 L. That is 60 km on 4 L = 15 km/L. The paper's equation uses this harmonic mean: number of cars ÷ sum of (cars ÷ km/L). The thirsty car weighs more because it burns most of the fuel. In g/km (fuel used per km), a plain average works: that is why the g/km version is easier.</p>
+</div>
+<div class="pl-ex" id="p2">
+<h3>Prediction 2</h3>
+<p>In the paper, all four efficiency scenarios give nearly the same sales mix of ICEVs, BEVs and FCEVs. Which matters more for passing the 2025 target: the efficiency scenario or the credit?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">The efficiency scenario</button><button class="btn quiet" type="button">The credit</button><button class="btn quiet" type="button">Neither: all scenarios pass anyway</button></div>
+<p class="pl-check em-reveal" hidden><b>The credit.</b> Moving from credit 1 to 3 flips three of the four scenarios from fail to pass in 2025. Moving from Reference to Best-EI flips only one cell per credit level. In the explorer, switch credit 1 → 3 at a fixed scenario and watch the CAFE bar fall.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: compute a CAFE average</h2>
+<div class="pl-ex" data-answer="68.6" data-tol="0.02" data-show="about 68.6 g/km">
+<h3>A carmaker's year</h3>
+<p>A company sells <b>100 new cars</b>:</p>
+<ul class="prose">
+<li><b>80 ICEVs</b> at <b>120 g CO₂/km</b> each (sales-weighted).</li>
+<li><b>20 BEVs</b> at <b>0 g/km</b> (tank-to-wheel).</li>
+<li>Each BEV counts as <b>3 cars</b>. The target is <b>84 g/km</b>.</li>
+</ul>
+<p>What is the company's <b>CAFE average</b> in g/km? (Real average and the pass/fail check are in the solution.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="g/km, e.g. 90" aria-label="Your answer in grams of CO2 per km"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Top line: total grams per km of all cars = 80 × 120 + 20 × 0. Bottom line: cars counted = 80 + 20 × 3.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Top line</td><td>80 × 120 + 20 × 0</td><td>9,600</td></tr>
+<tr><td>2 · Cars counted</td><td>80 + 20 × 3</td><td>140</td></tr>
+<tr><td>3 · CAFE average</td><td>9,600 ÷ 140</td><td><b>≈ 68.6 g/km</b> → passes 84</td></tr>
+<tr><td>4 · Real average</td><td>9,600 ÷ 100</td><td>96 g/km → would fail 84</td></tr>
+<tr><td>5 · Credit effect</td><td>96 − 68.6</td><td>≈ 27 g/km of "paper" improvement</td></tr></table>
+<p>With the credit, the company passes easily. Without it (credit 1), the same cars average 96 g/km and fail. To pass at credit 1 it would need ICEVs at 84 ÷ 0.8 = 105 g/km, about 12.5% better, or more BEVs: (1 − 84/120) = 30% of sales. This is the paper's main point in miniature.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What does a CAFE standard limit?","o":["The CO₂ per km of every single car","The sales-weighted average of all new cars a company sells","The number of cars on the road","The price of petrol"],"a":1,"e":"CAFE means corporate average: a company can sell some thirsty cars if it sells enough efficient ones to keep the average under the limit."},
+{"q":"Under Korea&apos;s rule, one BEV counts as three cars and as 0 g/km. What does that do to the company&apos;s average?","o":["Nothing","It lowers the reported average more than the real cars do, because the bottom line grows but the top line does not","It raises the average","It doubles the target"],"a":1,"e":"The credit adds phantom zero-emission cars to the count. The real exhaust average stays the same, but the scorecard average falls."},
+{"q":"In this paper, how is the CAFE standard used with GCAM?","o":["As a constraint inside GCAM with a shadow price","As a tax on petrol","As a check: GCAM projects sales, then the CAFE formula is applied to the result","It is not used at all"],"a":2,"e":"The authors compute the CAFE average from GCAM&apos;s projected sales shares and compare it with the targets. GCAM itself does not know about the standard."},
+{"q":"Why do hydrogen cars (FCEVs) take about two thirds of 2050 sales in this paper?","o":["Korea banned BEVs","Because of an input assumption that FCEVs cost less than BEVs after 2025","Because FCEVs have the biggest credit","Because hydrogen is free"],"a":1,"e":"The logit gives the biggest share to the cheapest option. The cost input (from one cited study) made FCEVs cheapest; a different cost path would change the winner."},
+{"q":"For 2030, with no bonus (credit 1), which scenarios meet the target in the paper?","o":["All four","None","Only Better-EI and Best-EI","Only Reference"],"a":2,"e":"Without credits, efficiency has to do the work: a moderate gain (Mod-EI, ICEV energy use −11% by 2030) falls short; −15% or more passes."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Tank-to-wheel only.</b> BEVs and FCEVs count as zero. Power plants and hydrogen production are left out, so real CO₂ savings may be smaller.</li>
+<li><b>No hybrids.</b> HEVs, a big part of Korea's real fuel economy gains, are not modelled. The authors list them as future work.</li>
+<li><b>Hydrogen wins by assumption.</b> FCEV dominance follows from one cost forecast. There is no hydrogen supply, no refuelling stations and no inconvenience cost (range, refuelling time), which the authors also left out.</li>
+<li><b>A check, not a feedback.</b> Carmakers in the model cannot react to the standard (for example by pricing cars to sell more BEVs). A built-in constraint would show what it costs to meet the target.</li>
+<li><b>Sales mix, not each company.</b> The CAFE rule applies to each carmaker, but GCAM gives one national mix. Some firms could pass while others fail.</li>
+<li><b>Key numbers not reported in the text.</b> The fleet g/km values for each scenario appear only in a figure, and the logit exponents are not stated, so the study is hard to reproduce.</li>
+<li><b>Fixed income response.</b> One income elasticity (1.1) is used everywhere, although the literature range cited is 0.5–1.4.</li>
+<li><b>Open question:</b> how strict would the 2030 test be if the credit were phased out and well-to-wheel emissions counted, with Korea's power mix?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">Passenger car size classes, vehicle technologies and energy intensity.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How cost and share weights set the ICEV, BEV and FCEV shares.</span></li>
+<li><a href="../../modules/options-and-costs.html">Options and costs</a><span class="why">Why cost assumptions (parity years) drive technology results.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">Standards, taxes and constraints, and how GCAM can represent them.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">Turning efficiency and credit assumptions into scenario designs.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Reference versus policy runs, and sensitivity cases like the four EI scenarios.</span></li>
+<li><a href="../../modules/analysing-results.html">Analysing results</a><span class="why">Post-processing model output, as the CAFE check does.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Where GCAM sits beside vehicle-fleet and compliance models.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of passenger car technologies and costs.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/policies.html" target="_blank" rel="noopener">GCAM documentation: policies</a><span class="why">How GCAM can impose a standard as a constraint, the alternative to today's check.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: calibrating Korea's transport in GCAM (study 19)</h3><p>In Jeon &amp; Kim (2017), the calibrated GCAM matched Korea's 2010 road energy exactly. Why is that not proof the model will project 2050 well?</p><details><summary>Show answer</summary><div class="pl-sol">Calibration sets the free numbers (the demand constant and the logit share weights) precisely so the base year matches, so the fit is built in; the future depends on the responses (income and price elasticities, logit exponents), which is why the authors also checked the historical trend. Today's link: the 2030 sales mix that decides CAFE compliance is exactly such a projection.</div></details></div>
+<div class="pl-ex"><h3>From: India's win-win transport policies (study 18)</h3><p>In Dharmala et al. (2022), why did switching from BS IV to BS VI vehicles cut PM2.5 a lot but leave CO₂ almost unchanged?</p><details><summary>Show answer</summary><div class="pl-sol">An emission standard lowers the pollutant per km (the emission factor), but the same amount of fuel is still burned, and CO₂ depends on fuel burned times its carbon content. Today's link: a CAFE rule is different because it limits CO₂ per km, which means fuel per km.</div></details></div>
+<div class="pl-ex"><h3>From: battery metal prices and China's EVs (study 2)</h3><p>Why can a 7–10% rise in EV cost cut the EV share by about 14 points in GCAM?</p><details><summary>Show answer</summary><div class="pl-sol">The logit with a large exponent turns small cost gaps into big share shifts, especially when options are close in cost. Today's link: the same sensitivity is why FCEVs jump from 10% to 52% of sales in five years once they become the cheapest option.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Jeon, S., Roh, M., Heshmati, A. &amp; Kim, S. (2020). An Assessment of Corporate Average Fuel Economy Standards for Passenger Cars in South Korea. <i>Energies</i> 13(17), 4533. <a href="https://doi.org/10.3390/en13174533" target="_blank" rel="noopener">doi:10.3390/en13174533</a> (open access, CC BY).</li>
+<li>Full text: <a href="https://www.mdpi.com/1996-1073/13/17/4533" target="_blank" rel="noopener">MDPI article page</a>.</li>
+<li>Jeon, S. &amp; Kim, S. (2017). Journal of Korean Society of Transportation 35(2), 91–104: see <a href="../korea-transport-calibration/index.html">study 19</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above restates the article's pass/fail results in our own layout, and the one short quote is under 15 words. The explorer is a teaching toy, not the paper's model: its g/km values are illustrative. The paper describes its model as GCAM with Korean input data from the same group's earlier work; the GCAM version is not stated.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Jeon, Roh, Heshmati &amp; Kim (2020), Energies 13(17), 4533. The explorer uses an illustrative toy model; the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz } = window.PL;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- Explorer: toy CAFE scorecard (illustrative) ---------- */
+  const E0 = 138;                                  // toy ICEV g/km before efficiency gains
+  const EI = [1, 0.889, 0.849, 0.809];             // 2030 ICEV indices from the paper (Table 1)
+  const EIN = ["Reference", "Mod-EI", "Better-EI", "Best-EI"];
+  const TGT = { 2020: 97, 2030: 84 };
+  const S = { year: 2030, ei: 0, cr: 1, z: 30 };
+  const ice = (s) => E0 * (s.year === 2030 ? EI[s.ei] : 1);
+  const realAvg = (s) => (100 - s.z) * ice(s) / 100;
+  const cafeAvg = (s) => (100 - s.z) * ice(s) / ((100 - s.z) + s.cr * s.z);
+  window.CAFE = { ice, realAvg, cafeAvg, S };
+
+  function seg(id, key) {
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      S[key] = +b.dataset.v; draw();
+    });
+  }
+  seg("c-year", "year"); seg("c-ei", "ei"); seg("c-cr", "cr");
+  $("c-z").addEventListener("input", (e) => { S.z = +e.target.value; draw(); });
+
+  function mix(el, parts) {
+    const tot = parts.reduce((a, p) => a + p[1], 0);
+    el.innerHTML = parts.filter((p) => p[1] > 0).map((p) => `<span class="${p[0]}" style="width:${(p[1] / tot * 100).toFixed(2)}%" title="${p[2]} ${p[1]}">${p[1] / tot > 0.09 ? p[2] + " " + p[1] : ""}</span>`).join("");
+  }
+
+  function draw() {
+    const t = TGT[S.year], e = ice(S), r = realAvg(S), c = cafeAvg(S), pass = c <= t;
+    $("o-z").textContent = S.z + "%";
+    mix($("m-real"), [["cf-ice", 100 - S.z, "ICEV"], ["cf-bev", S.z, "ZEV"]]);
+    mix($("m-cafe"), [["cf-ice", 100 - S.z, "ICEV"], ["cf-bev", S.z, "ZEV"], ["cf-ghost", (S.cr - 1) * S.z, "bonus"]]);
+    $("m-cafe-l").textContent = "Counted by the rule: " + ((100 - S.z) + S.cr * S.z) + " cars";
+    $("s1").textContent = e.toFixed(0) + " g/km";
+    $("s2").textContent = r.toFixed(1) + " g/km";
+    $("s3").textContent = c.toFixed(1) + " g/km";
+    $("s4").innerHTML = `<span class="cf-verdict ${pass ? "cf-pass" : "cf-fail"}">${pass ? "Meets" : "Misses"} ${t}</span>`;
+
+    // bar chart
+    const cnv = $("c-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.7 : 0.36);
+    const x0 = narrow ? 44 : 56, x1 = w - 14, y0 = 14, y1 = h - 34, ymax = 150;
+    const Y = (v) => y1 - v / ymax * (y1 - y0);
+    ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.lineWidth = 1;
+    for (let v = 0; v <= ymax; v += 30) { ctx.strokeStyle = cv("--grid"); ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke(); ctx.fillStyle = cv("--muted"); ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(String(v), x0 - 6, Y(v)); }
+    ctx.save(); ctx.translate(11, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("g CO₂ per km", 0, 0); ctx.restore();
+    const bars = [["ICEV alone", e, "--climate"], ["Real average", r, "--energy"], ["CAFE average", c, pass ? "--land" : "--climate"]];
+    const slot = (x1 - x0) / bars.length, bw = Math.min(110, slot * 0.55);
+    bars.forEach((b, i) => {
+      const cx = x0 + slot * (i + 0.5);
+      ctx.fillStyle = cv(b[2]); ctx.fillRect(cx - bw / 2, Y(b[1]), bw, y1 - Y(b[1]));
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "700 " + (narrow ? "11px " : "13px ") + cv("--body");
+      ctx.fillText(b[1].toFixed(0), cx, Y(b[1]) - 3);
+      ctx.font = (narrow ? "11px " : "12px ") + cv("--body"); ctx.fillStyle = cv("--muted"); ctx.textBaseline = "top"; ctx.fillText(b[0], cx, y1 + 6);
+    });
+    // credit gap arrow
+    if (S.cr > 1 && S.z > 0 && r - c > 2) {
+      const cx = x0 + slot * 2.5 + bw / 2 + 8;
+      ctx.strokeStyle = cv("--policy"); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0 + slot * 1.5 + bw / 2, Y(r)); ctx.lineTo(cx, Y(r)); ctx.lineTo(cx, Y(c)); ctx.stroke(); ctx.setLineDash([]);
+      if (!narrow) { ctx.fillStyle = cv("--policy"); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("credit", Math.min(cx + 4, x1 - 40), (Y(r) + Y(c)) / 2); }
+    }
+    // target line
+    ctx.strokeStyle = cv("--ink"); ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(x0, Y(t)); ctx.lineTo(x1, Y(t)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = cv("--ink"); ctx.font = "700 " + (narrow ? "11px " : "12px ") + cv("--body"); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText("target " + t + " g/km (" + S.year + ")", x0 + 6, Y(t) + 4);
+
+    // reading
+    let msg;
+    if (S.cr === 1) msg = pass ? `No bonus, and still under ${t}: efficiency and real sales do the work.` : `No bonus: the scorecard equals the real average (${r.toFixed(1)} g/km), above ${t}. Try a better efficiency scenario, more zero-emission sales, or a bigger credit.`;
+    else msg = `With a credit of ${S.cr}, the rule counts ${((100 - S.z) + S.cr * S.z)} cars for 100 sold, so the CAFE average (${c.toFixed(1)}) sits ${(r - c).toFixed(1)} g/km below the real average (${r.toFixed(1)}). ` + (pass ? (r > t ? "It passes on paper, while the real cars would miss the target." : "It would pass even without the bonus.") : "Still not enough.");
+    if (S.year === 2020) msg += " (For 2020 the efficiency scenarios have not started yet, so they all give the same result.)";
+    $("c-read").textContent = msg;
+
+    // grid
+    let g = '<div class="h"></div>' + [1, 2, 3].map((k) => `<div class="h">credit ${k}</div>`).join("");
+    EIN.forEach((n, i) => {
+      g += `<div class="h">${n}</div>`;
+      [1, 2, 3].forEach((k) => { const s = { year: S.year, ei: i, cr: k, z: S.z }, v = cafeAvg(s), ok = v <= t; g += `<div class="${ok ? "ok" : "no"}" title="${n}, credit ${k}: ${v.toFixed(1)} g/km">${ok ? "✓" : "✗"} ${v.toFixed(0)}</div>`; });
+    });
+    $("c-grid").innerHTML = g;
+  }
+  draw();
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · Demand. GDP and population from SSP2 drive how much car travel (passenger-km) Koreans want. Demand grows with income at an elasticity of 1.1: +1% income gives +1.1% car travel.",
+    "2 · Size classes. Car travel is split among small, medium and large sedans and SUVs. Each class has its own costs and energy use per km. Korea's shift to big cars is why fleet energy use per km rose.",
+    "3 · Technology logit. Inside each class, sales are shared among ICEV, BEV and FCEV by cost per km: vehicle cost, fuel price times energy per km, and time cost, plus calibrated share weights. Cheaper options win more, but none wins all.",
+    "4 · Scenario inputs. Four energy-intensity scenarios cut energy per km (ICEVs −11%, −15% or −19% by 2030 in Mod, Better and Best). Cost inputs: BEVs match ICEVs in 2025 and cost 85% of ICEVs from 2030; FCEVs become cheaper than BEVs after 2025.",
+    "5 · Output. GCAM gives new car sales shares for each year. In the reference, ICEVs fall from 70% to 21% of new sales between 2025 and 2030, and FCEVs rise from 10% to 52%.",
+    "6 · The scorecard. Now we leave GCAM. Each ICEV gets its g CO₂/km; BEVs and FCEVs count as 0 g/km because the rule looks only at the exhaust (tank-to-wheel). Each BEV or FCEV is counted as 1, 2 or 3 cars.",
+    "7 · Fleet average. Add up sales × g/km and divide by the number of cars counted. The credit makes the bottom line bigger without adding any grams, so the average falls.",
+    "8 · Compare. The average is checked against 97 g/km (2020) and 84 g/km (2030); the authors also check 2025. Four scenarios times three credits give twelve pass/fail answers per year. Nothing flows back into GCAM."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3800);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: inside GCAM, income drives car travel, which is split by size class and then by technology in a logit, giving new sales shares. Outside GCAM, those shares go through Korea's CAFE formula, with credits for BEVs and FCEVs, and the average is compared with the target."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>

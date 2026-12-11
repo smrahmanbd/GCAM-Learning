@@ -760,5 +760,49 @@
     "a": "Vehicle-km = 82 ÷ 21 ≈ 3.9 billion; energy per passenger-km = 98 × 10^9 MJ ÷ 82 × 10^9 ≈ 1.2 MJ, against about 3.2 MJ for a medium sedan."
    }
   ]
+ },
+ {
+  "slug": "cafe-korea",
+  "date": "2026-12-11",
+  "title": "Can Korea's carmakers meet the fuel economy standard, and how much do electric car bonus points help?",
+  "citation": "Jeon, S., Roh, M., Heshmati, A. & Kim, S. (2020). An Assessment of Corporate Average Fuel Economy Standards for Passenger Cars in South Korea. Energies 13(17), 4533.",
+  "doi": "10.3390/en13174533",
+  "iam": "GCAM with Korean passenger car data (four size classes; ICEV, BEV, FCEV); version not stated",
+  "topics": [
+   "Korea",
+   "fuel economy standard",
+   "CAFE",
+   "credits",
+   "multipliers",
+   "energy intensity",
+   "passenger cars",
+   "BEV",
+   "FCEV",
+   "hydrogen",
+   "logit",
+   "tank-to-wheel",
+   "harmonic mean",
+   "post-processing",
+   "SSP2"
+  ],
+  "level": "Beginner",
+  "pages": [
+   "cafe-korea/index.html"
+  ],
+  "takeaways": [
+   "Korea's CAFE rule caps the sales-weighted average of new cars (97 g CO2/km in 2020, 84 g/km in 2030) and counts each BEV or FCEV as three cars; the authors applied this formula to GCAM's projected sales mix under four efficiency scenarios and credits of 1, 2 and 3, as a check after the model run rather than a constraint inside it.",
+   "With the current credit of 3, every scenario meets the 2025 and 2030 targets; with no bonus (credit 1), only Best-EI passes in 2025, and in 2030 only Better-EI and Best-EI pass (ICEV energy use down 15-19%), so the credit setting matters as much as efficiency.",
+   "Efficiency barely changes travel (Best-EI demand only 0.16% above reference in 2050) or the technology mix; after BEVs reach cost parity in 2025 the reference ICEV share of new sales falls from 70.2% to 21.1% by 2030, and FCEVs reach 64% by 2050 because they were assumed cheaper than BEVs."
+  ],
+  "review": [
+   {
+    "q": "A carmaker sells 80 petrol cars at 120 g/km and 20 BEVs that count as 3 cars each. What is its CAFE average, what is the real average, and why do they differ?",
+    "a": "CAFE = 80 x 120 / (80 + 60) = 68.6 g/km; real = 9,600 / 100 = 96 g/km. The credit adds phantom zero-emission cars to the bottom line without adding grams, so the scorecard looks better than the cars on the road (Jeon et al. 2020)."
+   },
+   {
+    "q": "In Jeon et al. (2020), why do hydrogen fuel cell cars take about two thirds of Korea's 2050 car sales, and what does that tell you about reading GCAM results?",
+    "a": "The cost input made FCEVs cheaper than BEVs after 2025, and the logit gives the biggest share to the cheapest option; the winner is driven by an assumption, so results should be read together with their cost inputs and tested with other cost paths."
+   }
+  ]
  }
 ]
