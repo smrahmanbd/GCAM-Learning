@@ -804,5 +804,51 @@
     "a": "The cost input made FCEVs cheaper than BEVs after 2025, and the logit gives the biggest share to the cheapest option; the winner is driven by an assumption, so results should be read together with their cost inputs and tested with other cost paths."
    }
   ]
+ },
+ {
+  "slug": "urban-demand-usa",
+  "date": "2026-12-12",
+  "title": "Fewer, shorter, slower, shared trips: how much can city travel policies cut US transport CO2, and how much grid power do they save?",
+  "citation": "Fu, X., Bertram, C. & Kyle, P. (2026). Assessing demand-side policy impacts on US urban passenger transport. Environmental Research Letters 21, 214030.",
+  "doi": "10.1088/1748-9326/aebbd9",
+  "iam": "GCAM v8.2 (USA, passenger transport split into urban and other/inter-city subsectors)",
+  "topics": [
+   "USA",
+   "urban transport",
+   "demand-side policy",
+   "compact cities",
+   "speed limits",
+   "shared mobility",
+   "remote work",
+   "fuel tax",
+   "congestion pricing",
+   "mode shift",
+   "value of time",
+   "load factor",
+   "electric vehicles",
+   "electricity demand",
+   "carbon price",
+   "policy interaction",
+   "SSP2"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "urban-demand-usa/index.html"
+  ],
+  "takeaways": [
+   "Splitting US passenger travel into urban and inter-city subsectors in GCAM 8.2 lets city policies act where they belong; the six demand-side policies together cut urban travel 37% and urban transport energy and CO2 by 58% and 59% below the 2050 baseline (79% and 85% if their separate effects were simply added).",
+   "Compact urban development (energy and CO2 -27%, car share 92% to 76%) and lower city speed limits (40 to 32 km/h, -21%) work best because they both cut and shift trips; a $2.5/gallon fuel tax changes urban travel by only -0.1%, and shared rides raise travel 4% while still cutting vehicle-km.",
+   "With ambitious EVs, demand policies add little extra CO2 cut but hold the rise in urban transport electricity to 299 TWh instead of 718 TWh (419 TWh avoided); without a carbon price, EVs plus demand policies still raise power-plant CO2 by 78 Mt, offsetting over 40% of the 191 Mt transport cut."
+  ],
+  "review": [
+   {
+    "q": "In GCAM, why does a city speed limit of 32 km/h instead of 40 km/h cut car travel more than a fuel tax five times today's US level (Fu et al. 2026)?",
+    "a": "GCAM counts travel time as a cost (wage x value of time / speed), so 20% slower driving makes each car-km 25% dearer in time, shifting trips to other modes and shrinking demand (-17%); fuel is only a small slice of the full trip cost, and half the cars are electric, so the tax moved urban travel only -0.1%."
+   },
+   {
+    "q": "Shared rides raised US urban passenger-km by 4% in Fu et al. (2026). Why does energy still fall, and how do you calculate it?",
+    "a": "Energy follows vehicle-km = passenger-km / load factor; going from 1.6 to 1.9 people per car cuts vehicle-km by about 12% even after the 4% rebound (1.04 x 1.6 / 1.9 = 0.876), because cheaper shared trips add only a little extra travel."
+   }
+  ]
  }
 ]

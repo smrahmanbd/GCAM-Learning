@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: fewer, shorter, slower, shared trips: how much can city travel policies cut US transport CO₂ and ease the grid? (GCAM 8.2) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Fu, Bertram and Kyle (2026), Environmental Research Letters: GCAM 8.2 with US passenger transport split into urban and inter-city travel, testing six demand-side policies (compact cities, speed limits, shared rides, remote work, fuel tax, congestion fees) alongside electric cars and a carbon price.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .25; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.tscroll { overflow-x: auto; }
+.ud-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0; }
+.ud-row > b { min-width: 170px; font-size: .95rem; }
+.ud-tog { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.ud-tog label { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 10px; background: var(--paper); cursor: pointer; font-size: .93rem; }
+.ud-tog label:has(input:checked) { border-color: var(--ink); background: var(--paper-2); }
+.ud-tog input { margin-top: 3px; accent-color: var(--ink); }
+.ud-tog small { display: block; color: var(--muted); font-size: .82rem; }
+.ud-mix { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); margin: 6px 0 2px; }
+.ud-mix span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .82rem; white-space: nowrap; overflow: hidden; transition: width .35s; }
+.ud-car { background: var(--climate); } .ud-pub { background: var(--water); } .ud-act { background: var(--land); }
+.ud-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.ud-sum div { background: var(--paper-2); border-radius: var(--r-s); padding: 8px 12px; font-size: .93rem; }
+.ud-sum b { font-family: var(--display); font-size: 1.25rem; display: block; }
+@media (max-width: 520px) { .ud-row > b { min-width: 0; width: 100%; } .ud-sum { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 21 · Demand-side policy · Urban travel · Mode shift · Electric cars · Grid · GCAM 8.2 · USA</p>
+<h1>Fewer, shorter, slower, shared trips: how much can city travel policies cut US transport CO₂, and how much grid power do they save?</h1>
+<p>A hands-on companion to <b>Fu, Bertram and Kyle (2026)</b>. Most global models lump a 3 km trip to the shop together with a 500 km trip to another city. The authors split US passenger travel in <b>GCAM 8.2</b> into <b>urban</b> and <b>other (inter-city)</b> travel, then tested six <b>demand-side policies</b>: compact cities, lower speed limits, shared rides, remote work, a fuel tax and congestion fees. They ran them alone, together, with a strong push for <b>electric cars</b>, and with a <b>carbon price</b>. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1088/1748-9326/aebbd9" target="_blank" rel="noopener">Environmental Research Letters 21, 214030 (2026)</a>, open access (CC BY 4.0). Builds on: <a href="../rail-shift-global/index.html">study 10</a> (moving travellers to trains), <a href="../decompose-passenger/index.html">study 8</a> (less travel and mode shift did little in most IAMs), <a href="../ksa-land-transport/index.html">study 17</a> (policy packages that overlap) and <a href="../ev-grid-usa/index.html">study 4</a> (EVs and the US grid). New idea today: <b>travel time as a cost</b>, and policies that act on <b>demand</b> rather than on technology.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>The authors gave GCAM a separate "urban travel" box for the USA, so that city policies such as compact neighbourhoods, lower speed limits and remote work could be tested where they really act.</li>
+<li>Together, the six demand-side policies cut urban travel by 37% and urban transport energy and CO₂ by about 58–59% below the 2050 baseline; compact cities and speed limits did the most, and a fuel tax barely moved travel.</li>
+<li>With a strong electric car push, the same policies hold back the rise in power demand: urban transport needs 299 TWh more electricity by 2050 instead of 718 TWh, which eases the grid and avoids extra power-plant CO₂.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain why splitting <b>urban</b> from <b>inter-city</b> travel lets an IAM see city policies that a lumped model misses.</li>
+<li>…describe how GCAM turns <b>travel time into a cost</b> (wage × value of time ÷ speed), and use it to explain why a speed limit cuts car travel.</li>
+<li>…compute how a higher <b>load factor</b> (people per car) changes vehicle-km and energy, including the small <b>rebound</b> in demand.</li>
+<li>…say why demand policies and electric cars work <b>together</b>: EVs clean each km, demand policies cut the km and the power they need, and effects do <b>not simply add up</b>.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>Demand-side policy</b><span>A policy that changes how much, how far or how people travel (fewer or shorter trips, other modes), rather than the vehicle or the fuel.</span></div>
+<div><b>Supply-side / technology policy</b><span>A policy that changes the vehicle or fuel, such as pushing electric cars. The paper counts EV deployment here, not as a demand policy.</span></div>
+<div><b>Urban travel</b><span>In the paper: trips inside a city plus short rural trips. Walking and cycling sit only here.</span></div>
+<div><b>Other (inter-city) travel</b><span>Trips between cities and long rural trips. Domestic flights sit only here.</span></div>
+<div><b>Subsector</b><span>A box inside a GCAM sector. Here, passenger transport is split into an urban and an other subsector, each with its own modes.</span></div>
+<div><b>Passenger-km (PKT)</b><span>One person moved one kilometre. The unit of travel demand. 2 people in a car for 10 km = 20 passenger-km.</span></div>
+<div><b>Vehicle-km</b><span>One vehicle moved one kilometre. Energy is burned per vehicle-km, so vehicle-km = passenger-km ÷ load factor.</span></div>
+<div><b>Load factor</b><span>Average number of people in a vehicle. For US cars the paper uses 1.6, rising to 1.9 with shared rides.</span></div>
+<div><b>Mode</b><span>A way to travel: car, bus or rail (public transport), walking or cycling (active transport), plane.</span></div>
+<div><b>Mode share</b><span>The percent of passenger-km done by each mode. US cities: cars did 92% in 2021.</span></div>
+<div><b>Logit choice</b><span>GCAM's rule for sharing demand among options: cheaper options win bigger shares, but none takes everything.</span></div>
+<div><b>Generalized cost</b><span>The full cost of a trip as GCAM sees it: money (fuel, vehicle) plus the value of the time spent travelling.</span></div>
+<div><b>Value of time</b><span>How much money one hour of travel "costs" a traveller. GCAM ties it to the average wage times a multiplier.</span></div>
+<div><b>Time cost per km</b><span>Wage × value-of-time multiplier ÷ speed. Slower mode → more hours per km → higher cost.</span></div>
+<div><b>Income elasticity (α)</b><span>% change in travel for a 1% rise in income. The paper makes it fall as people get richer, and lower for urban (commuting) trips.</span></div>
+<div><b>Price elasticity (β)</b><span>% change in travel for a 1% rise in the price (generalized cost) of travel. Negative: dearer travel → less travel.</span></div>
+<div><b>Compact urban development (CUD)</b><span>Building denser, mixed cities so trips are shorter and walking, cycling and transit are easier. Two variants: Pro-public and Pro-active.</span></div>
+<div><b>Congestion fee</b><span>A charge to drive into busy city zones, like New York City's, which began in 2025.</span></div>
+<div><b>Rebound effect</b><span>When something makes travel cheaper (like sharing a car), people travel a bit more, eating into the saving.</span></div>
+<div><b>TWh</b><span>Terawatt-hour, a billion kilowatt-hours. All US electricity use is about 4,400 TWh a year.</span></div>
+<div><b>SSP2</b><span>"Middle of the road" Shared Socioeconomic Pathway. Its population and income drive the baseline.</span></div>
+<div><b>Carbon price</b><span>A charge per tonne of CO₂ across the whole economy. Here it rises from $15 (2025) to $270 per tonne (2050).</span></div>
+<div><b>Share weight</b><span>A logit number set in calibration that captures non-cost preferences. The paper raises EV share weights to force a near-100% EV sales path.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> If the US used city policies that cut and shift urban trips, how much would urban transport energy and CO₂ fall by 2050, and how would those policies interact with electric cars, the power grid and a carbon price?</p>
+<p class="lead"><b>Why it matters:</b> Transport makes about 23% of the world's energy-related CO₂. Global models usually find that "travel less" and "travel differently" do little, and lean on cleaner cars and fuels. But many cities have shifted travel a lot, for example New York's cycling grew about 310% over two decades. The authors suspected the gap comes from models that cannot see city trips. If cities matter, electric cars are not the only lever, and fewer car-km also means less new power demand.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../decompose-passenger/index.html">study 8</a>, eleven IAMs cut passenger CO₂ mostly with efficiency and fuel switching; less travel and mode shift hardly helped. In <a href="../rail-shift-global/index.html">study 10</a>, a carbon tax barely moved people out of cars. Today's paper asks whether that is partly because the models lumped all travel together. In <a href="../ksa-land-transport/index.html">study 17</a> you saw that policies overlap, so their effects do not add; you will see it again here. An earlier GCAM paper for China (Yin et al. 2015) also split urban travel, but tested only carbon prices.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The top two rows are GCAM's passenger transport. The bottom row shows <b>where each policy pushes</b>. Moving dots are travellers flowing into the urban box and energy flowing out to fuels.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: SSP2 population and income drive total US passenger demand, which also falls when the generalized cost of travel rises. Demand is split into an urban subsector and an other, inter-city subsector. In the urban subsector, a mode logit shares trips among car, public transport and walking or cycling, using money cost plus time cost. Inside cars, a technology logit shares petrol and electric cars. Fuels give tailpipe CO2 from liquids and power-plant CO2 from electricity. Below, demand policies (remote work, compact city, congestion fee, speed limit, shared rides, fuel tax) push on demand and mode cost; the EV push acts on the technology logit; a carbon price acts on fuels and power plants.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="26" width="160" height="104" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="90" y="50" text-anchor="middle" font-weight="700">Drivers (SSP2)</text><text x="90" y="72" text-anchor="middle" font-size="11">population</text><text x="90" y="88" text-anchor="middle" font-size="11">income per person</text><text x="90" y="110" text-anchor="middle" font-size="11">base year 2021 → 2050</text></g>
+<g class="em-step" data-i="1"><rect x="200" y="26" width="190" height="104" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="295" y="50" text-anchor="middle" font-weight="700">Total travel demand</text><text x="295" y="72" text-anchor="middle" font-size="11">rises with income (α)</text><text x="295" y="88" text-anchor="middle" font-size="11">falls with price (β)</text><text x="295" y="104" text-anchor="middle" font-size="11">price = money + time</text><text x="295" y="120" text-anchor="middle" font-size="11">(passenger-km)</text></g>
+<g class="em-step" data-i="2"><rect x="420" y="26" width="180" height="104" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="510" y="50" text-anchor="middle" font-weight="700">NEW: the split</text><text x="510" y="72" text-anchor="middle" font-size="11">urban = in-city +</text><text x="510" y="88" text-anchor="middle" font-size="11">short rural trips</text><text x="510" y="104" text-anchor="middle" font-size="11">lower income elasticity</text><text x="510" y="120" text-anchor="middle" font-size="11">(mostly commuting)</text></g>
+<rect x="630" y="26" width="160" height="104" rx="10" fill="var(--paper-2)" stroke="var(--line)"/><text x="710" y="50" text-anchor="middle" font-weight="700" fill="var(--muted)">Other subsector</text><text x="710" y="72" text-anchor="middle" font-size="11" fill="var(--muted)">inter-city, long rural</text><text x="710" y="88" text-anchor="middle" font-size="11" fill="var(--muted)">domestic flights only here</text><text x="710" y="110" text-anchor="middle" font-size="11" fill="var(--muted)">policies not applied</text>
+<g class="em-step" data-i="3"><rect x="200" y="170" width="210" height="112" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="305" y="194" text-anchor="middle" font-weight="700">Urban mode logit</text><text x="305" y="214" text-anchor="middle" font-size="11">car · bus/rail · walk/cycle</text><text x="305" y="232" text-anchor="middle" font-size="11">cost = money + time cost</text><text x="305" y="250" text-anchor="middle" font-size="11">time cost = wage × VOT ÷ speed</text><text x="305" y="268" text-anchor="middle" font-size="11">faster → cheaper → bigger share</text></g>
+<g class="em-step" data-i="4"><rect x="440" y="170" width="170" height="112" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="525" y="194" text-anchor="middle" font-weight="700">Car technology logit</text><text x="525" y="216" text-anchor="middle" font-size="11">petrol car vs EV</text><text x="525" y="234" text-anchor="middle" font-size="11">costs: NREL ATB 2024</text><text x="525" y="250" text-anchor="middle" font-size="11">"Advanced" case</text><text x="525" y="268" text-anchor="middle" font-size="11">baseline: 48% EV stock</text></g>
+<g class="em-step" data-i="5"><rect x="640" y="170" width="150" height="112" rx="10" fill="var(--climate-t)" stroke="var(--climate)"/><text x="715" y="194" text-anchor="middle" font-weight="700">Fuels → CO₂</text><text x="715" y="216" text-anchor="middle" font-size="11">liquids → tailpipe</text><text x="715" y="234" text-anchor="middle" font-size="11">electricity →</text><text x="715" y="250" text-anchor="middle" font-size="11">power plants</text><text x="715" y="268" text-anchor="middle" font-size="11">(shared US grid)</text></g>
+<g class="em-step" data-i="6"><rect x="10" y="318" width="400" height="120" rx="10" fill="var(--policy-t)" stroke="var(--policy)" stroke-dasharray="6 4"/><text x="210" y="340" text-anchor="middle" font-weight="700">Six demand-side policies (urban only, from 2030)</text><text x="22" y="362" font-size="11">• cut demand: remote work −15%, compact city −15%</text><text x="22" y="380" font-size="11">• slower cars: speed limit 40 → 32 km/h (time cost up)</text><text x="22" y="398" font-size="11">• fuller cars: shared rides, load factor 1.6 → 1.9</text><text x="22" y="416" font-size="11">• dearer driving: fuel tax to $2.5/gal, congestion fee</text><text x="22" y="432" font-size="11">• compact city also shifts trips to transit, walking, cycling</text></g>
+<g class="em-step" data-i="7"><rect x="440" y="318" width="350" height="120" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)" stroke-dasharray="6 4"/><text x="615" y="340" text-anchor="middle" font-weight="700">Technology and carbon levers</text><text x="452" y="364" font-size="11">• Ambitious EV: share weights raised → ~100% EV</text><text x="452" y="380" font-size="11">  car sales by 2050, no new petrol cars after 2035</text><text x="452" y="402" font-size="11">• Carbon price: $15/t (2025) → $270/t (2050),</text><text x="452" y="418" font-size="11">  whole economy, cleans the grid too</text></g>
+<path class="pl-flow" d="M170 78 H196" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M390 78 H416" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M600 78 H626" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-urb" class="pl-flow" d="M510 130 V150 H305 V166" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M410 226 H436" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-fuel" class="pl-flow" d="M610 226 H636" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M185 318 V146 H240 V134" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path class="pl-flow slow" d="M305 318 V286" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path class="pl-flow slow" d="M525 318 V286" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path class="pl-flow slow" d="M715 318 V286" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<circle r="5" fill="var(--climate)"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#f-urb"/></animateMotion></circle>
+<circle r="5" fill="var(--water)"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#f-urb"/></animateMotion></circle>
+<circle r="5" fill="var(--land)"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#f-urb"/></animateMotion></circle>
+<circle r="4" fill="var(--energy)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#f-fuel"/></animateMotion></circle>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>Time is money, in GCAM</h4><p>GCAM does not only count fuel and vehicle costs. It adds a <b>time cost</b>: hours spent per km times what an hour is worth (tied to the wage). A car at 40 km/h takes 1.5 minutes per km; at 32 km/h it takes 1.9 minutes. That makes each car-km "dearer", so two things happen: some trips move to other modes, and total travel shrinks a little because travel as a whole got more expensive. This is how a <b>speed limit</b> becomes a demand policy in the model.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: run a US city in 2050</h2>
+<p class="lead">Switch policies on and off. Watch urban travel, the mode mix, tailpipe and power-plant CO₂, and the extra electricity. Use the buttons to load the paper's named scenarios.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>This is a <b>toy</b>, not GCAM. The policy effects on demand (−15%, −17%, +4%, −15%, −0.1%, −5%), the load factors, the speeds and the compact-city mode shares are from the article. Everything else is <b>made up</b> for teaching: the energy per km, the grid CO₂, the baseline tonnes and TWh, and how the speed limit and congestion fee shift modes. The toy combines policies by multiplying, which is simpler than GCAM, so its totals differ a little from the paper.</p></div>
+<div class="pl-box">
+<div class="ud-row"><b>Load a scenario</b><div class="em-seg" id="u-pre"><button class="btn quiet" type="button" data-v="base" aria-pressed="true">Baseline</button><button class="btn quiet" type="button" data-v="dem" aria-pressed="false">Demand Policies</button><button class="btn quiet" type="button" data-v="ev" aria-pressed="false">Ambitious EV</button><button class="btn quiet" type="button" data-v="all" aria-pressed="false">All Transport Policies</button><button class="btn quiet" type="button" data-v="comb" aria-pressed="false">Combined (+ carbon price)</button></div></div>
+<div class="ud-row"><b>Compact city (CUD)</b><div class="em-seg" id="u-cud"><button class="btn quiet" type="button" data-v="0" aria-pressed="true">Off</button><button class="btn quiet" type="button" data-v="1" aria-pressed="false">Pro-public</button><button class="btn quiet" type="button" data-v="2" aria-pressed="false">Pro-active</button></div></div>
+<div class="ud-tog" id="u-tog">
+<label><input type="checkbox" data-k="speed"><span>Speed limit<small>city car speed 40 → 32 km/h</small></span></label>
+<label><input type="checkbox" data-k="share"><span>Shared rides<small>1.6 → 1.9 people per car</small></span></label>
+<label><input type="checkbox" data-k="remote"><span>Remote work<small>urban travel −15%</small></span></label>
+<label><input type="checkbox" data-k="fuel"><span>Fuel tax<small>up to $2.5 per gallon</small></span></label>
+<label><input type="checkbox" data-k="cong"><span>Congestion fee<small>NYC-style, 30% of city travel</small></span></label>
+<label><input type="checkbox" data-k="ev"><span>Ambitious EV<small>~100% EV car sales by 2050</small></span></label>
+<label><input type="checkbox" data-k="ctax"><span>Carbon price<small>$270/t by 2050, cleaner grid</small></span></label>
+</div>
+<p class="small muted" style="margin:10px 0 0">Urban passenger-km by mode (bar length shrinks with total travel; baseline = full width):</p>
+<div class="ud-mix" id="u-mix"></div>
+<div class="pl-legend"><span class="pl-key"><i style="background:var(--climate);border-color:var(--climate)"></i>car</span><span class="pl-key"><i style="background:var(--water);border-color:var(--water)"></i>bus and rail</span><span class="pl-key"><i style="background:var(--land);border-color:var(--land)"></i>walk and cycle</span></div>
+<canvas class="pl-canvas" id="u-cnv" aria-label="Bar chart comparing baseline and your scenario: CO2 split into tailpipe and power-plant parts, and electricity used by urban transport"></canvas>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s1">–</b><span>urban travel vs baseline</span></div>
+<div class="pl-stat"><b id="s2">–</b><span>car share of passenger-km</span></div>
+<div class="pl-stat"><b id="s3">–</b><span>urban transport energy vs baseline</span></div>
+<div class="pl-stat"><b id="s4">–</b><span>electricity for urban travel (toy TWh)</span></div>
+</div>
+<div class="ud-sum">
+<div><b id="s5">–</b>energy cut if you add each chosen demand policy's effect alone</div>
+<div><b id="s6">–</b>energy cut when they run together (the real total)</div>
+</div>
+<p class="pl-read" id="u-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Baseline 2050: 100 units of urban passenger-km; cars 92%, bus and rail 6%, walk and cycle 2%; 1.6 people per car; 48% of car-km electric.</li>
+<li>Each policy multiplies demand by the paper's 2050 change: compact city 0.85, speed limit 0.83, shared rides 1.04, remote work 0.85, fuel tax 0.999, congestion fee 0.95, Ambitious EV 1.02.</li>
+<li>Mode shares: compact city sets cars to 76% (Pro-public: 16% transit, 8% active; Pro-active: 9% and 14%, from the paper). The toy also moves 4 points from cars for the speed limit and 5 for the congestion fee (made up). Shared rides raise the load factor to 1.9.</li>
+<li>Energy (made up): petrol car 2.6 and electric car 1.0 units per vehicle-km; bus and rail 0.6 per passenger-km, half on electricity. Ambitious EV makes 97% of car-km electric; the carbon price adds 5 points.</li>
+<li>CO₂: baseline tailpipe set to 220 Mt; electricity scaled so the baseline is 313 TWh; grid CO₂ 0.35 Mt per TWh, or 0.05 with the carbon price. All toy values.</li>
+<li>"Added alone" sums the energy cut of each chosen demand policy run by itself. "Together" runs them at once. The gap is the overlap.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers below come from the article's text. Changes are for 2050, compared with the 2050 baseline unless stated.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>The baseline already falls</h4><p>Even with no new policy, urban transport energy falls 47% and CO₂ 65% from 2021 to 2050, because cars get more efficient and electric. Electricity rises from 0.4% to 28% of urban transport energy; EVs reach 48% of the car stock.</p></div>
+<div class="pl-card"><h4>Compact cities lead</h4><p>Compact urban development cuts travel 15% and energy and CO₂ by 27%, the biggest single effect. Car share falls from 92% (2021) to 76%.</p></div>
+<div class="pl-card"><h4>Speed limits come second</h4><p>Lower city speeds (40 → 32 km/h) cut travel the most (−17%) and energy and CO₂ by 21%. Slower cars raise the time cost of driving.</p></div>
+<div class="pl-card"><h4>Some policies barely move travel</h4><p>Remote work cuts travel 15% and congestion fees 5%. A fuel tax of $2.5 per gallon, five times today's US level, changes urban travel by only −0.1%.</p></div>
+<div class="pl-card"><h4>Shared rides: more travel, fewer cars</h4><p>Raising load factor from 1.6 to 1.9 makes each trip cheaper, so travel rises 4%. But fewer vehicle-km are driven, which is what saves energy.</p></div>
+<div class="pl-card"><h4>Together: big, but not the sum</h4><p>All six together: travel −37%, energy −58%, CO₂ −59%, car share 66%. Added one by one, the cuts would be 79% and 85%. Policies overlap, so the total is smaller than the sum.</p></div>
+<div class="pl-card"><h4>EVs plus demand policies ease the grid</h4><p>Ambitious EVs alone add 718 TWh of power demand from 2021 to 2050 (about 16% of 2024 US electricity). With demand policies, only 299 TWh (about 7%), slightly below the baseline: 419 TWh avoided.</p></div>
+<div class="pl-card"><h4>The grid needs a carbon price</h4><p>Without one, EVs plus demand policies raise power-plant CO₂ by 78 Mt (5%), cancelling over 40% of the 191 Mt cut in urban transport CO₂. With a carbon price ($15 → $270/t), that rise disappears.</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Policy (2050, vs baseline)</th><th>Urban travel</th><th>How it works in GCAM</th></tr></thead>
+<tbody>
+<tr><td>Compact urban development</td><td>−15%</td><td>Less demand; mode shares shift to transit, walking, cycling</td></tr>
+<tr><td>Speed limit</td><td>−17%</td><td>Lower car speed → higher time cost → less driving, more other modes</td></tr>
+<tr><td>Remote working</td><td>−15%</td><td>Less demand (fewer commutes)</td></tr>
+<tr><td>Congestion fee</td><td>−5%</td><td>Higher car cost in city centres</td></tr>
+<tr><td>Fuel tax</td><td>−0.1%</td><td>Higher fuel price, a small part of total trip cost</td></tr>
+<tr><td>Shared mobility</td><td>+4%</td><td>Higher load factor → cheaper per person → small rebound</td></tr>
+<tr><td>Ambitious EV (technology)</td><td>+2%</td><td>Cheaper running costs → slightly more travel</td></tr>
+<tr><td><b>All six demand policies</b></td><td><b>−37%</b></td><td>Energy −58%, CO₂ −59%</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: once the model can see city trips, "travel less and differently" is no longer a small lever. Demand policies add only modest extra CO₂ cuts if cars are already nearly all electric, but they cut the power the grid must supply. The results held across other SSPs: the demand policies still cut energy and CO₂ by about 58–59%.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>A fuel tax rising to $2.5 per gallon, about five times the current US level. How much does it change urban travel in 2050?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">About −0.1%</button><button class="btn quiet" type="button">About −10%</button><button class="btn quiet" type="button">About −30%</button></div>
+<p class="pl-check em-reveal" hidden><b>About −0.1%.</b> Fuel is only one slice of the generalized cost: time and the vehicle itself weigh more, and by 2050 about half the car stock is electric and pays no petrol tax at all. Compare <a href="../ksa-land-transport/index.html">study 17</a>, where very cheap Saudi fuel made a price rise the strongest lever: context matters. This is our reading of why; the paper reports the number.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>The speed limit drops average city car speed from 40 to 32 km/h. By how much does the <b>time cost</b> of each car-km rise?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">+8%</button><button class="btn quiet" type="button">+20%</button><button class="btn quiet" type="button">+25%</button></div>
+<p class="pl-check em-reveal" hidden><b>+25%.</b> Time cost per km is wage × value of time ÷ speed. Hours per km go from 1/40 to 1/32; 40 ÷ 32 = 1.25. A 20% cut in speed means a 25% rise in time per km. That is why a speed limit cuts car travel more than a big fuel tax in this model.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Shared rides put more people in each car. Does total urban passenger-km go up or down?</p>
+<div class="em-seg" data-ans="0"><button class="btn quiet" type="button">Up</button><button class="btn quiet" type="button">Down</button><button class="btn quiet" type="button">No change</button></div>
+<p class="pl-check em-reveal" hidden><b>Up, by 4%.</b> Splitting the car cost among more people makes each passenger-km cheaper, so people travel a little more (a rebound). Energy still falls because there are fewer vehicle-km. The paper notes ride-hailing (taxi-style apps) is different and was left out, as it can add empty driving.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: what do shared rides save?</h2>
+<div class="pl-ex" data-answer="15.5" data-tol="0.03" data-show="about 15.5 TWh">
+<h3>Fuller electric cars</h3>
+<p>A US city region's cars do <b>1,000 billion passenger-km</b> a year, all in electric cars using <b>0.2 kWh per vehicle-km</b> (illustrative).</p>
+<ul class="prose">
+<li>Load factor rises from <b>1.6</b> to <b>1.9</b> people per car.</li>
+<li>Because rides get cheaper, car passenger-km rise by <b>4%</b> (the paper's rebound).</li>
+</ul>
+<p>How much electricity is saved per year, in <b>TWh</b>? (1 TWh = 1 billion kWh.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="TWh, e.g. 20" aria-label="Your answer in terawatt-hours"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>Energy follows vehicle-km, not passenger-km. Vehicle-km = passenger-km ÷ load factor. Work out vehicle-km before and after (after: remember the extra 4% travel), then multiply the difference by 0.2 kWh.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Vehicle-km before</td><td>1,000 ÷ 1.6</td><td>625 billion</td></tr>
+<tr><td>2 · Passenger-km after</td><td>1,000 × 1.04</td><td>1,040 billion</td></tr>
+<tr><td>3 · Vehicle-km after</td><td>1,040 ÷ 1.9</td><td>547.4 billion</td></tr>
+<tr><td>4 · Vehicle-km saved</td><td>625 − 547.4</td><td>77.6 billion</td></tr>
+<tr><td>5 · Electricity saved</td><td>77.6 billion × 0.2 kWh</td><td><b>≈ 15.5 TWh</b></td></tr></table>
+<p>Without the rebound you would save 625 − 526.3 = 98.7 billion vehicle-km, or 19.7 TWh. The 4% rebound eats about a fifth of the saving. Lesson: always count energy on <b>vehicle-km</b>, and check whether a policy makes travel cheaper.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"What did the authors change in GCAM 8.2 for the USA?","o":["They added hydrogen trucks","They split passenger transport into an urban and an other (inter-city) subsector","They removed the logit","They added a new region for New York"],"a":1,"e":"The new urban subsector holds in-city and short rural trips, including all walking and cycling; inter-city trips and domestic flights sit in the other subsector. City policies are applied only to urban travel."},
+{"q":"In GCAM, why does a lower speed limit reduce car travel?","o":["It raises fuel use per km","It raises the time cost per km (wage × value of time ÷ speed), so driving gets dearer","It bans cars from city centres","It lowers income"],"a":1,"e":"Slower driving means more hours per km. GCAM counts those hours as a cost, so cars lose share in the mode logit and total travel falls a little as travel overall gets dearer."},
+{"q":"Which single policy cut urban transport energy and CO₂ the most?","o":["Fuel tax","Shared mobility","Compact urban development (about −27%)","Congestion fee"],"a":2,"e":"Compact cities both cut demand (−15%) and shift trips from cars to transit, walking and cycling, so they gave the biggest single cut. Speed limits were next at about −21%."},
+{"q":"Alone, the six policies would cut energy by 79% if you simply added them. Together they cut 58%. Why?","o":["A coding error","They overlap: once one policy removes a car trip, the next has less left to cut","The carbon price cancels them","Remote work raises demand"],"a":1,"e":"Effects act on the same trips, so they multiply rather than add, and each one has less to work on. The same overlap appeared in the Saudi policy packages (study 17)."},
+{"q":"What is the main benefit of demand policies when cars are already nearly all electric?","o":["They make EVs cheaper","They cut the extra electricity needed (299 TWh instead of 718 TWh), easing the grid and avoiding power-plant CO₂","They raise oil demand","They have no benefit"],"a":1,"e":"With ambitious EVs, tailpipe CO₂ is already low, so the extra CO₂ saving is modest. But fewer car-km means 419 TWh less new power demand, and without a carbon price, that avoided power would otherwise come partly from fossil plants."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Assumed, not predicted, effects.</b> Each policy's size (for example −15% demand for remote work) is an input from the literature. The model shows what follows if a policy works that well, not whether it will.</li>
+<li><b>One average US city.</b> GCAM treats all US urban travel the same. Dense New York and spread-out Phoenix would respond very differently. Only two compact-city pathways are modelled.</li>
+<li><b>Uncertain parameters.</b> Urban income elasticity and the value of time are hard to pin down, and the authors call their assumptions stylised. They ask for better data to benchmark them.</li>
+<li><b>Faster electrification shrinks the CO₂ gain.</b> If EVs spread faster than assumed, demand policies save less CO₂ (but still save power).</li>
+<li><b>Benefits not counted.</b> Less noise, cleaner air, fewer crashes and avoided grid costs are not valued. The authors suggest linking to detailed power-system models.</li>
+<li><b>Inter-city travel left alone.</b> The policies touch only urban trips. Flights and long trips are untouched.</li>
+<li><b>Open question:</b> how would results change if the same urban split were built for fast-growing cities in India, China or Saudi Arabia, where cities are still being built?</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">Passenger subsectors, modes, load factors and the value of time.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">How money cost plus time cost sets mode and technology shares.</span></li>
+<li><a href="../../modules/energy-demand.html">Energy demand</a><span class="why">Income and price elasticities that set total travel demand.</span></li>
+<li><a href="../../modules/prices-and-choices.html">Prices and choices</a><span class="why">Why a fuel tax can be weak when fuel is a small part of the cost.</span></li>
+<li><a href="../../modules/building-transport-scenarios.html">Building transport scenarios</a><span class="why">Turning policies like speed limits and remote work into model inputs.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Baseline, single-policy and combined runs, and SSP sensitivity.</span></li>
+<li><a href="../../modules/energy-supply.html">Energy supply</a><span class="why">How extra EV electricity reaches power plants and their CO₂.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Why most IAMs miss urban detail, and how this paper adds it.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of passenger demand, modes, speed and time value.</span></li>
+<li><a href="https://github.com/JGCRI/gcam-core" target="_blank" rel="noopener">GCAM source code (GitHub)</a><span class="why">The open model the authors modified.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: what cuts passenger CO₂? (study 8)</h3><p>In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO₂ in the 450 ppm runs of the 11 IAMs?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel switching (lower CO₂ per MJ) and energy efficiency (lower MJ per passenger-km); less travel and mode shift hardly contributed. Today's link: Fu et al. argue part of that is because the models could not see city trips; with an urban split, demand and mode shift cut energy by over half.</div></details></div>
+<div class="pl-ex"><h3>From: half of all travel by electric train (study 10)</h3><p>Why did a strong carbon tax alone hardly raise the rail share in GCAM in Chaturvedi &amp; Kim (2015)?</p><details><summary>Show answer</summary><div class="pl-sol">The tax made people buy cleaner cars and travel a bit less, but the value of time and the cost of cars versus rail in the mode logit barely changed, so travellers stayed in cars; a targeted rail policy was needed. Today's link: the same logic explains why a fuel tax moved urban travel by only 0.1%, while a speed limit, which changes the time cost, moved it by 17%.</div></details></div>
+<div class="pl-ex"><h3>From: Saudi land transport policy packages (study 17)</h3><p>In Kamboj et al. (2026), four add-on policies cut about 97 Mt when run separately but about 84 Mt together. What explains the gap?</p><details><summary>Show answer</summary><div class="pl-sol">The measures act on the same cars and trucks, so once one has replaced a combustion vehicle the next has less left to cut. Effects from separate runs cannot simply be added. Today's link: the six US demand policies sum to 79% (energy) one by one but give 58% together.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Fu, X., Bertram, C. &amp; Kyle, P. (2026). Assessing demand-side policy impacts on US urban passenger transport. <i>Environmental Research Letters</i> 21, 214030. <a href="https://doi.org/10.1088/1748-9326/aebbd9" target="_blank" rel="noopener">doi:10.1088/1748-9326/aebbd9</a> (open access, CC BY 4.0).</li>
+<li>Full text: <a href="https://iopscience.iop.org/article/10.1088/1748-9326/aebbd9" target="_blank" rel="noopener">IOPscience article page</a>. Data and code are listed on Zenodo (doi:10.5281/zenodo.21925020).</li>
+<li>Yin, X. et al. (2015). China's transportation energy consumption and CO₂ emissions from a global perspective. <i>Energy Policy</i> 82, 233–248. <a href="https://doi.org/10.1016/j.enpol.2015.03.021" target="_blank" rel="noopener">doi:10.1016/j.enpol.2015.03.021</a> (cited for the earlier urban split; mentioned only).</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words. No figures or tables from the article are copied; the small table above restates numbers from the article's text in our own layout, and there are no direct quotes. The explorer is a teaching toy, not the paper's model: its energy, CO₂ and TWh values are illustrative. The reasons given for the weak fuel tax response are our reading of how GCAM works, not a claim from the paper.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Fu, Bertram &amp; Kyle (2026), Environmental Research Letters 21, 214030. The explorer uses an illustrative toy model; the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, quiz } = window.PL;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- Explorer: toy US urban transport in 2050 (illustrative) ---------- */
+  const DEM = ["speed", "share", "remote", "fuel", "cong"];
+  const S = { cud: 0, speed: false, share: false, remote: false, fuel: false, cong: false, ev: false, ctax: false };
+  function run(s) {
+    let D = 100, car = 92, pub = 6, act = 2, LF = 1.6, ev = 0.48;
+    if (s.ev) { D *= 1.02; ev = 0.97; }
+    if (s.ctax) ev = Math.min(0.99, ev + 0.05);
+    if (s.cud === 1) { D *= 0.85; car = 76; pub = 16; act = 8; }
+    if (s.cud === 2) { D *= 0.85; car = 76; pub = 9; act = 14; }
+    if (s.speed) { D *= 0.83; car -= 4; pub += 2; act += 2; }
+    if (s.share) { D *= 1.04; LF = 1.9; }
+    if (s.remote) D *= 0.85;
+    if (s.fuel) D *= 0.999;
+    if (s.cong) { D *= 0.95; car -= 5; pub += 3; act += 2; }
+    const vkm = D * car / 100 / LF, gas = vkm * (1 - ev) * 2.6, ecar = vkm * ev * 1.0, pubE = D * pub / 100 * 0.6;
+    return { D, car, pub, act, LF, ev, liq: gas + pubE / 2, el: ecar + pubE / 2, en: gas + ecar + pubE };
+  }
+  const B = run({ cud: 0 });
+  const TAIL0 = 220, TWH0 = 313;
+  function metrics(s) {
+    const r = run(s), twh = r.el / B.el * TWH0, grid = s.ctax ? 0.05 : 0.35;
+    return Object.assign(r, { twh, tail: r.liq / B.liq * TAIL0, pp: twh * grid });
+  }
+  window.UD = { run, metrics, S };
+
+  const PRE = {
+    base: { cud: 0 },
+    dem: { cud: 2, speed: true, share: true, remote: true, fuel: true, cong: true },
+    ev: { cud: 0, ev: true },
+    all: { cud: 2, speed: true, share: true, remote: true, fuel: true, cong: true, ev: true },
+    comb: { cud: 2, speed: true, share: true, remote: true, fuel: true, cong: true, ev: true, ctax: true }
+  };
+  function setFrom(p) {
+    S.cud = p.cud || 0; ["speed", "share", "remote", "fuel", "cong", "ev", "ctax"].forEach((k) => { S[k] = !!p[k]; });
+    $("u-cud").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === S.cud));
+    $("u-tog").querySelectorAll("input").forEach((c) => { c.checked = S[c.dataset.k]; });
+  }
+  $("u-pre").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("u-pre").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    setFrom(PRE[b.dataset.v]); draw();
+  });
+  function clearPre() { $("u-pre").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); }
+  $("u-cud").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("u-cud").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    S.cud = +b.dataset.v; clearPre(); draw();
+  });
+  $("u-tog").addEventListener("change", (e) => { const c = e.target; if (!c.dataset.k) return; S[c.dataset.k] = c.checked; clearPre(); draw(); });
+
+  const pct = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(0) + "%";
+
+  function draw() {
+    const m = metrics(S), base = metrics({ cud: 0, ev: S.ev, ctax: S.ctax }), b0 = metrics({ cud: 0 });
+    // mode mix bar, scaled by total travel
+    const mixEl = $("u-mix"), scale = Math.min(1, m.D / 100), mw = mixEl.clientWidth || 600;
+    mixEl.innerHTML = [["ud-car", m.car, "car"], ["ud-pub", m.pub, "transit"], ["ud-act", m.act, "walk/cycle"]].map((p) => `<span class="${p[0]}" style="width:${(p[1] * scale).toFixed(2)}%" title="${p[2]} ${p[1]}%">${p[1] * scale / 100 * mw > (p[2].length + 4) * 8 ? p[2] + " " + p[1] + "%" : ""}</span>`).join("");
+    $("s1").textContent = pct(m.D - 100);
+    $("s2").textContent = m.car + "%";
+    $("s3").textContent = pct((m.en / B.en - 1) * 100);
+    $("s4").textContent = Math.round(m.twh) + " TWh";
+
+    // sum-of-parts vs together (demand policies only, on the current EV/carbon setting)
+    const on = []; if (S.cud) on.push({ cud: S.cud }); DEM.forEach((k) => { if (S[k]) on.push({ [k]: true }); });
+    const ctx0 = { ev: S.ev, ctax: S.ctax };
+    const alone = on.reduce((a, p) => a + (1 - metrics(Object.assign({ cud: 0 }, ctx0, p)).en / base.en), 0);
+    const tog = 1 - metrics(Object.assign({}, S)).en / base.en;
+    $("s5").textContent = on.length ? "−" + (alone * 100).toFixed(0) + "%" : "–";
+    $("s6").textContent = on.length ? "−" + (tog * 100).toFixed(0) + "%" : "–";
+
+    // chart
+    const cnv = $("u-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.85 : 0.3);
+    const fs = narrow ? 11 : 12, lab = narrow ? 74 : 150, x0 = lab, x1 = w - (narrow ? 44 : 60);
+    ctx.font = fs + "px " + cv("--body"); ctx.textBaseline = "middle";
+    const half = (x1 - x0);
+    const co2max = 340, twhmax = 760;
+    const rows = [
+      [narrow ? "CO₂ base" : "CO₂ · baseline", b0.tail, b0.pp, 0], [narrow ? "CO₂ yours" : "CO₂ · your mix", m.tail, m.pp, 0],
+      [narrow ? "TWh base" : "Power · baseline", b0.twh, 0, 1], [narrow ? "TWh yours" : "Power · your mix", m.twh, 0, 1]
+    ];
+    const top = 26, rh = (h - top - 30) / 4;
+    ctx.fillStyle = cv("--muted"); ctx.textAlign = "left";
+    ctx.fillText("Mt CO₂ (tailpipe + power plants)", x0, 12);
+    rows.forEach((r, i) => {
+      const y = top + i * rh + (i >= 2 ? 14 : 0), bh = Math.min(30, rh * 0.55), max = r[3] ? twhmax : co2max;
+      if (i === 2) { ctx.fillStyle = cv("--muted"); ctx.textAlign = "left"; ctx.fillText("Electricity for urban travel, TWh", x0, y - 4); }
+      ctx.fillStyle = cv("--ink"); ctx.textAlign = "right"; ctx.font = (i % 2 ? "700 " : "") + fs + "px " + cv("--body");
+      ctx.fillText(r[0], x0 - 8, y + rh / 2);
+      ctx.font = fs + "px " + cv("--body");
+      const by = y + rh / 2 - bh / 2;
+      if (!r[3]) {
+        const w1 = r[1] / max * half, w2 = r[2] / max * half;
+        ctx.fillStyle = cv("--climate"); ctx.fillRect(x0, by, w1, bh);
+        ctx.fillStyle = cv("--energy"); ctx.fillRect(x0 + w1, by, w2, bh);
+        ctx.fillStyle = cv("--ink"); ctx.textAlign = "left"; ctx.fillText(Math.round(r[1] + r[2]) + " Mt", x0 + w1 + w2 + 6, y + rh / 2);
+      } else {
+        const w1 = Math.min(r[1], max) / max * half;
+        ctx.fillStyle = cv("--water"); ctx.fillRect(x0, by, w1, bh);
+        ctx.fillStyle = cv("--ink"); ctx.textAlign = "left"; ctx.fillText(Math.round(r[1]) + "", x0 + w1 + 6, y + rh / 2);
+      }
+    });
+    ctx.textAlign = "left"; ctx.fillStyle = cv("--climate"); ctx.fillRect(x0, h - 16, 12, 10); ctx.fillStyle = cv("--muted"); ctx.fillText("tailpipe", x0 + 16, h - 11);
+    ctx.fillStyle = cv("--energy"); ctx.fillRect(x0 + 90, h - 16, 12, 10); ctx.fillStyle = cv("--muted"); ctx.fillText("power plants", x0 + 106, h - 11);
+
+    // reading
+    const nDem = on.length;
+    let msg = "";
+    if (!nDem && !S.ev && !S.ctax) msg = "Baseline 2050: cars do 92% of urban passenger-km. Even here CO₂ is far below 2021, because cars get cleaner and about half go electric. Switch on a policy.";
+    else {
+      msg = `Urban travel ${pct(m.D - 100)}, energy ${pct((m.en / B.en - 1) * 100)} vs baseline. `;
+      if (nDem > 1) msg += `Your ${nDem} demand policies would cut ${(alone * 100).toFixed(0)}% if simply added, but ${(tog * 100).toFixed(0)}% together: they overlap. `;
+      if (S.share && nDem === 1) msg += "Shared rides raise travel (cheaper per person) but cut car-km, so energy still falls. ";
+      if (S.fuel && nDem === 1) msg += "The fuel tax barely moves travel: fuel is a small part of the full trip cost. ";
+      if (S.ev && !nDem) msg += `EVs clean the tailpipe but power demand jumps to ${Math.round(m.twh)} TWh; try adding demand policies. `;
+      if (S.ev && nDem) msg += `With EVs, demand policies hold power use to ${Math.round(m.twh)} TWh instead of ${Math.round(metrics({ cud: 0, ev: true, ctax: S.ctax }).twh)}. `;
+      if ((S.ev || nDem) && !S.ctax) msg += "Without a carbon price, the power-plant part (orange) stays dirty.";
+      if (S.ctax) msg += "The carbon price cleans the grid, so the orange part almost vanishes.";
+    }
+    $("u-read").textContent = msg;
+  }
+  draw();
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · Drivers. SSP2 population and income set how much people could travel. The model is calibrated to history up to 2021 and runs to 2050.",
+    "2 · Total travel demand. Passenger-km rise with income (elasticity α, which shrinks as people get richer) and fall when travel gets dearer (elasticity β). The 'price' includes both money and time.",
+    "3 · The new split. Domestic passenger travel is divided into urban (in-city plus short rural) and other (inter-city plus long rural). Urban travel has a lower income elasticity because it is mostly commuting. Flights sit only in 'other'; walking and cycling only in 'urban'.",
+    "4 · Urban mode logit. Car, bus/rail and walking/cycling compete on generalized cost: money cost plus time cost (wage × value of time ÷ speed). Faster modes look cheaper and win share, and that pull grows with income.",
+    "5 · Car technology logit. Inside cars, petrol and electric compete on cost, with NREL 2024 'Advanced' cost paths. Even with no new policy, EVs reach 48% of the US car stock by 2050.",
+    "6 · Fuels and CO₂. Petrol and diesel give tailpipe CO₂. Electricity is bought from the shared US power sector, so its CO₂ appears at power plants, not in transport.",
+    "7 · Demand policies. From 2030 they act on urban travel only: remote work and compact cities cut demand; speed limits raise time cost; shared rides raise load factor; fuel tax and congestion fees raise money cost. Compact cities also set new mode shares.",
+    "8 · Technology and carbon levers. Ambitious EV raises EV share weights so sales approach 100% by 2050 (no new petrol cars after 2035). A carbon price rising to $270/t acts on all sectors, including power plants."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")], read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3800);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: income and population drive travel; a new urban subsector holds city trips; a mode logit using money plus time cost shares them among cars, transit and walking or cycling; a technology logit picks petrol or electric cars; fuels give tailpipe and power-plant CO₂. Demand policies push on demand and mode cost; EVs and a carbon price push on technology and fuels."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>
