@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper study: under the same carbon tax, why does transport clean up 10–30 years later than the rest of the economy? (GCAM and four other models) · GCAM in three goes</title>
+<meta name="description" content="Beginner-friendly study of Pietzcker et al. (2014), Energy 64: GCAM, REMIND, WITCH-T, CHN-TIMES and PECE face the same three rising carbon taxes. Transport cuts CO2 10 to 30 years later than other sectors, and it still runs on over 85% liquid fuels in 2050.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261105a">
+<link rel="stylesheet" href="../plca.css?v=1">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<style>
+.em-step { transition: opacity .35s; }
+.em-dim .em-step { opacity: .25; }
+.em-dim .em-step.on { opacity: 1; }
+.em-step.on rect { stroke-width: 3.5; }
+.em-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.em-gloss div { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 12px; background: var(--card); }
+.em-gloss b { display: block; }
+.em-gloss span { font-size: .93rem; color: var(--ink-soft); }
+.em-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.em-seg button[aria-pressed=true], .em-seg .btn.quiet[aria-pressed=true]:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.em-reveal[hidden] { display: none; }
+.pl-sec ul.prose li, .pl-sec ol li { margin-bottom: 4px; }
+.em-why { overflow-wrap: anywhere; }
+.tscroll { overflow-x: auto; }
+.ct-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0; }
+.ct-row > b { min-width: 170px; font-size: .95rem; }
+.ct-row input[type=range] { flex: 1; min-width: 180px; accent-color: var(--ink); }
+.ct-tog { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.ct-tog label { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 10px; background: var(--paper); cursor: pointer; font-size: .93rem; }
+.ct-tog label:has(input:checked) { border-color: var(--ink); background: var(--paper-2); }
+.ct-tog input { margin-top: 3px; accent-color: var(--ink); }
+.ct-tog small { display: block; color: var(--muted); font-size: .82rem; }
+.ct-lev { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 52px; gap: 6px 10px; align-items: center; font-size: .92rem; margin-top: 10px; }
+.ct-lev .bar { height: 14px; background: var(--paper-2); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+.ct-lev .bar i { display: block; height: 100%; transition: width .3s; }
+.ct-lev b { text-align: right; font-family: var(--mono); font-size: .88rem; }
+@media (max-width: 520px) { .ct-row > b { min-width: 0; width: 100%; } .ct-lev { grid-template-columns: 1fr 1fr 46px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html"><span class="dots" aria-hidden="true"><i class="c-economy"></i><i class="c-energy"></i><i class="c-land"></i><i class="c-water"></i><i class="c-climate"></i><i class="c-policy"></i></span>GCAM in three goes</a>
+<nav class="nav" aria-label="Main"><a href="../../go1.html">Foundations</a><a href="../../go2.html">Build and Implement</a><a href="../../go3.html">Research Frontier</a><a href="../index.html">Paper studies</a><a href="../../toolkit.html">Toolkit</a><a href="../../glossary.html">Glossary</a><button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<header class="pl-hero">
+<p class="eyebrow">Paper study 22 · Carbon tax · Transport versus other sectors · Liquid fuels · Model comparison · GCAM and four other models · World, China, USA</p>
+<h1>Under the same carbon tax, why does transport clean up 10–30 years later than the rest of the economy?</h1>
+<p>A hands-on companion to <b>Pietzcker et al. (2014)</b>. Five energy-economy models, including <b>GCAM</b>, faced the same three carbon taxes, each rising 5% a year. The authors then asked a simple question: when the whole economy pays the same price for CO₂, does transport cut its emissions as fast as power plants, buildings and industry? They traced the answer down a chain: travel demand, vehicles, fuels and primary energy. The explorer on this page runs a <b>small teaching model</b> with made-up numbers.</p>
+<p class="pl-cite">Paper: <a href="https://doi.org/10.1016/j.energy.2013.08.059" target="_blank" rel="noopener">Energy 64, 95–108 (2014)</a>. A free accepted manuscript is on the <a href="https://www.pik-potsdam.de/members/robertp/cpo-transport-paper-accepted-version" target="_blank" rel="noopener">first author's PIK page</a>. <b>Note:</b> this is a multi-model paper. GCAM is one of five models, and a GCAM developer (Page Kyle) is a co-author. Builds on: <a href="../freight-global/index.html">study 6</a> (freight lags buildings in GCAM), <a href="../decompose-passenger/index.html">study 8</a> (which levers cut passenger CO₂) and <a href="../transport-models-compare/index.html">study 12</a> (why models disagree). New idea today: the <b>lag</b>, measured in years, between transport and everything else.</p>
+<ul class="pl-toc">
+<li><a href="#minute">1 · In one minute</a></li><li><a href="#goals">2 · Goals</a></li><li><a href="#words">3 · Words</a></li><li><a href="#question">4 · Question</a></li><li><a href="#model">5 · How the model works</a></li><li><a href="#explore">6 · Explorer</a></li><li><a href="#found">7 · Findings</a></li><li><a href="#predict">8 · Predict</a></li><li><a href="#ex">9 · Exercise</a></li><li><a href="#quiz">10 · Quiz</a></li><li><a href="#limits">11 · Limits</a></li><li><a href="#course">12 · Course</a></li><li><a href="#review">13 · Review</a></li><li><a href="#sources">14 · Sources</a></li>
+</ul>
+</header>
+
+<section class="pl-sec" id="minute">
+<h2><span class="pl-num">1</span>The paper in one minute</h2>
+<ol class="lead">
+<li>Five models (GCAM, REMIND, WITCH-T, and two China-only models, CHN-TIMES and PECE) were given the same three carbon taxes, starting at $10, $30 or $50 per tonne of CO₂ in 2020 and rising 5% a year.</li>
+<li>In every model, transport cut its CO₂ later than the other sectors. The lag was 10 to 30 years in the first half of the century. Even under the highest tax, liquid fuels still supplied more than 85% of transport energy in 2050.</li>
+<li>Late in the century, when the tax becomes very high, the three global models cut transport CO₂ by over 90%. They do it with electric and hydrogen vehicles and with clean energy, especially biofuels made with carbon capture (BECCS). Model design mattered more than which country was studied.</li>
+</ol>
+</section>
+
+<section class="pl-sec" id="goals">
+<h2><span class="pl-num">2</span>Learning goals</h2>
+<p class="lead">After this page you can…</p>
+<ul class="prose">
+<li>…explain what a <b>rising carbon tax path</b> is, and work out its value in any year and its cost per litre of petrol.</li>
+<li>…define the <b>transport lag</b> (years until transport reaches the % cut other sectors already reached) and read it from a chart.</li>
+<li>…name three levers a carbon tax can pull in transport (<b>less travel</b>, <b>better or electric vehicles</b>, <b>cleaner liquid fuels</b>) and say which models allow which.</li>
+<li>…explain why <b>model structure</b> (price-responsive demand, technology limits, biomass with CCS) changes the answer more than the region does.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="words">
+<h2><span class="pl-num">3</span>Words you need</h2>
+<div class="em-gloss">
+<div><b>Carbon tax</b><span>A charge per tonne of CO₂ emitted. Here it is the same in every sector and every country, so the cheapest cuts happen first, wherever they are.</span></div>
+<div><b>Tax path (TAX10, TAX30, TAX50)</b><span>The tax starts at $10, $30 or $50 per tonne in 2020 and grows 5% a year. TAX30 reaches about $130 in 2050 and about $1,490 in 2100 (2005 dollars).</span></div>
+<div><b>Reference scenario (REF)</b><span>The run with no climate policy. Every cut is measured against it.</span></div>
+<div><b>Relative emission reduction</b><span>How much lower a sector's CO₂ is in a tax run than in REF, in %. A 40% cut means 60% of the REF emissions remain.</span></div>
+<div><b>Transport lag</b><span>The number of years transport needs to reach the same % cut that the other sectors reached earlier. A 15-year lag in 2030 means transport gets there around 2045.</span></div>
+<div><b>Non-transport sectors</b><span>Everything else that burns fuel: power plants, buildings, industry.</span></div>
+<div><b>Final energy</b><span>Energy delivered to the user: petrol in the tank, electricity at the plug, hydrogen at the pump.</span></div>
+<div><b>Primary energy</b><span>Energy as found in nature, before conversion: crude oil, coal, gas, biomass, sunlight, wind, uranium.</span></div>
+<div><b>Well-to-wheel CO₂</b><span>All CO₂ from making the fuel and burning it. An electric car's CO₂ comes from the power plant.</span></div>
+<div><b>Liquids</b><span>Liquid fuels: petrol, diesel, jet fuel and biofuels. They are easy to store and carry, which is why transport loves them.</span></div>
+<div><b>BECCS (biofuel with CCS)</b><span>Making fuel from plants and capturing the CO₂ released at the factory. The plants took CO₂ from the air, so the fuel can count as low or even negative CO₂.</span></div>
+<div><b>BEV / FCV</b><span>Battery electric vehicle / fuel cell vehicle (runs on hydrogen).</span></div>
+<div><b>Price-responsive demand</b><span>Travel demand falls when travel gets dearer. Only GCAM and REMIND allowed this here. In the other three, people travel the same amount whatever the tax.</span></div>
+<div><b>Logit choice</b><span>GCAM's rule for sharing demand among modes or vehicles: cheaper options get bigger shares, but no option takes everything.</span></div>
+<div><b>Endogenous learning</b><span>Costs fall as more units are built (learning-by-doing). REMIND and WITCH-T have it for some cars; GCAM uses set cost paths instead.</span></div>
+<div><b>Partial vs general equilibrium</b><span>Partial: models one sector (or energy system) with fixed demand from outside. General: links energy to the whole economy. CHN-TIMES and PECE are partial; GCAM links energy, land and economy.</span></div>
+<div><b>Recursive-dynamic vs intertemporal</b><span>Recursive (GCAM): solves one period at a time, with no knowledge of the future. Intertemporal (REMIND, WITCH): plans all periods at once, with perfect foresight.</span></div>
+<div><b>EJ</b><span>Exajoule, 10¹⁸ joules. World transport uses roughly 100–120 EJ a year.</span></div>
+</div>
+</section>
+
+<section class="pl-sec" id="question">
+<h2><span class="pl-num">4</span>The question, and why it matters</h2>
+<div class="pl-grid2">
+<div>
+<p class="lead"><b>Question:</b> When every sector pays the same carbon tax, does transport cut emissions as fast as the rest of the economy? If not, how big is the lag, which levers do the cutting, and why do models disagree?</p>
+<p class="lead"><b>Why it matters:</b> Many people assume transport is "the hard sector". If true, climate plans need early, extra transport policy rather than a carbon price alone. But "hard" needs a number. The authors measure it as a lag in years. They also check whether the answer depends on how a model is built. This was part of a project (Climate Policy Outreach) that used the tax design of the Asian Modeling Exercise and looked closely at China and the USA.</p>
+</div>
+<div class="callout gcam"><h4>Link to what you know</h4><p>In <a href="../freight-global/index.html">study 6</a>, freight in GCAM was cut less than buildings under the same carbon price. In <a href="../decompose-passenger/index.html">study 8</a>, eleven IAMs cut passenger CO₂ mostly through efficiency and cleaner fuels. In <a href="../transport-models-compare/index.html">study 12</a>, model design explained why answers differed. Today's paper is older (2014) and pulls those three ideas together: it times the delay, splits it into levers, and traces it to model design. It is a good last study for this series.</p></div>
+</div>
+</section>
+
+<section class="pl-sec" id="model">
+<h2><span class="pl-num">5</span>How the model works</h2>
+<p class="lead">Press <b>Play</b> to walk through the chain, or click a box. The top row is the carbon tax hitting the whole economy. The middle row is GCAM's transport chain. Watch the dots: the path to the other sectors is short and fast, while the transport path is long and slow.</p>
+<div class="pl-box">
+<div class="pl-ctrls"><button class="btn" id="d-play" type="button">Play</button><button class="btn quiet" id="d-next" type="button">Next step</button><button class="btn quiet" id="d-all" type="button">Show all</button></div>
+<svg class="pl-svg" id="d-svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: a carbon tax rising 5% per year hits all sectors. Non-transport sectors such as power, buildings and industry have many cheap swaps, so they cut early. In transport, GCAM's chain runs from travel demand, which falls when travel gets dearer, to a mode logit, to a vehicle technology logit where new vehicles carry extra infrastructure and preference costs, to fuels: liquids from oil or biomass with carbon capture, electricity and hydrogen. Both sectors' percent cuts are compared, and the gap in years is the lag. A side box lists the four other models: REMIND, WITCH-T, CHN-TIMES and PECE.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--policy)"/></marker></defs>
+<g font-size="13" font-family="var(--body)" fill="var(--ink)">
+<g class="em-step" data-i="0"><rect x="10" y="20" width="180" height="110" rx="10" fill="var(--policy-t)" stroke="var(--policy)"/><text x="100" y="44" text-anchor="middle" font-weight="700">Carbon tax</text><text x="100" y="66" text-anchor="middle" font-size="11">same $/t CO₂ everywhere</text><text x="100" y="82" text-anchor="middle" font-size="11">$10, $30 or $50 in 2020</text><text x="100" y="98" text-anchor="middle" font-size="11">+5% every year</text><text x="100" y="118" text-anchor="middle" font-size="11">TAX30: $130 (2050)</text></g>
+<g class="em-step" data-i="1"><rect x="220" y="20" width="250" height="110" rx="10" fill="var(--water-t)" stroke="var(--water)"/><text x="345" y="44" text-anchor="middle" font-weight="700">Non-transport sectors</text><text x="345" y="66" text-anchor="middle" font-size="11">power, buildings, industry</text><text x="345" y="82" text-anchor="middle" font-size="11">many cheap swaps: wind, solar,</text><text x="345" y="98" text-anchor="middle" font-size="11">gas for coal, CCS, efficiency</text><text x="345" y="118" text-anchor="middle" font-size="11">→ cut early</text></g>
+<g class="em-step" data-i="6"><rect x="500" y="20" width="290" height="110" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)"/><text x="645" y="44" text-anchor="middle" font-weight="700">Compare the two</text><text x="645" y="66" text-anchor="middle" font-size="11">% cut vs REF, each year</text><text x="645" y="82" text-anchor="middle" font-size="11">lag = years until transport reaches</text><text x="645" y="98" text-anchor="middle" font-size="11">the cut others already reached</text><text x="645" y="118" text-anchor="middle" font-size="11">10–30 years before 2050</text></g>
+<g class="em-step" data-i="2"><rect x="10" y="170" width="180" height="120" rx="10" fill="var(--economy-t)" stroke="var(--economy)"/><text x="100" y="194" text-anchor="middle" font-weight="700">Travel demand</text><text x="100" y="216" text-anchor="middle" font-size="11">passenger-km, tonne-km</text><text x="100" y="232" text-anchor="middle" font-size="11">grows with GDP, people</text><text x="100" y="248" text-anchor="middle" font-size="11">GCAM: falls if travel</text><text x="100" y="264" text-anchor="middle" font-size="11">gets dearer (lever 1)</text></g>
+<g class="em-step" data-i="3"><rect x="220" y="170" width="170" height="120" rx="10" fill="var(--land-t)" stroke="var(--land)"/><text x="305" y="194" text-anchor="middle" font-weight="700">Mode logit</text><text x="305" y="216" text-anchor="middle" font-size="11">car, bus, rail, air…</text><text x="305" y="232" text-anchor="middle" font-size="11">cost + value of time</text><text x="305" y="248" text-anchor="middle" font-size="11">richer → faster modes</text><text x="305" y="264" text-anchor="middle" font-size="11">tax barely moves it</text></g>
+<g class="em-step" data-i="4"><rect x="420" y="170" width="180" height="120" rx="10" fill="var(--data-t)" stroke="var(--data)"/><text x="510" y="194" text-anchor="middle" font-weight="700">Vehicle logit</text><text x="510" y="216" text-anchor="middle" font-size="11">engine, hybrid, BEV, FCV</text><text x="510" y="232" text-anchor="middle" font-size="11">new types carry extra</text><text x="510" y="248" text-anchor="middle" font-size="11">infrastructure + taste costs</text><text x="510" y="264" text-anchor="middle" font-size="11">(lever 2)</text></g>
+<g class="em-step" data-i="5"><rect x="630" y="170" width="160" height="120" rx="10" fill="var(--energy-t)" stroke="var(--energy)"/><text x="710" y="194" text-anchor="middle" font-weight="700">Fuels → CO₂</text><text x="710" y="216" text-anchor="middle" font-size="11">liquids: oil or</text><text x="710" y="232" text-anchor="middle" font-size="11">biofuel + CCS (lever 3)</text><text x="710" y="248" text-anchor="middle" font-size="11">electricity, hydrogen</text><text x="710" y="264" text-anchor="middle" font-size="11">well-to-wheel CO₂</text></g>
+<g class="em-step" data-i="7"><rect x="10" y="330" width="380" height="108" rx="10" fill="var(--paper-2)" stroke="var(--ink-soft)" stroke-dasharray="6 4"/><text x="200" y="352" text-anchor="middle" font-weight="700">The four other models</text><text x="22" y="374" font-size="11">• REMIND: global, plans ahead, learning, BEV ≤ 60%</text><text x="22" y="392" font-size="11">• WITCH-T: global, fixed demand, no hydrogen cars</text><text x="22" y="410" font-size="11">• CHN-TIMES, PECE: China only, to 2050, fixed demand,</text><text x="22" y="426" font-size="11">  limited electric cars and biomass with CCS</text></g>
+<g class="em-step" data-i="8"><rect x="420" y="330" width="370" height="108" rx="10" fill="var(--climate-t)" stroke="var(--climate)" stroke-dasharray="6 4"/><text x="605" y="352" text-anchor="middle" font-weight="700">Why transport is slow</text><text x="432" y="374" font-size="11">• fuel is a small slice of trip cost: a tax barely cuts travel</text><text x="432" y="392" font-size="11">• liquids are hard to replace in cars, trucks, planes</text><text x="432" y="410" font-size="11">• new vehicles and fuels need costly infrastructure</text><text x="432" y="426" font-size="11">• cheaper cuts exist elsewhere, so they go first</text></g>
+<path id="f-nt" class="pl-flow" d="M190 75 H216" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M470 75 H496" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow slow" d="M100 130 V166" stroke="var(--policy)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arp)"/>
+<path class="pl-flow" d="M190 230 H216" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M390 230 H416" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M600 230 H626" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path class="pl-flow" d="M710 170 V134" stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+<path id="f-tr2" d="M100 292 V310 H710 V294" fill="none" stroke="none"/>
+<circle r="5" fill="var(--water)"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#f-nt"/></animateMotion></circle>
+<circle r="5" fill="var(--water)"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite"><mpath href="#f-nt"/></animateMotion></circle>
+<circle r="5" fill="var(--climate)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#f-tr2"/></animateMotion></circle>
+<circle r="5" fill="var(--climate)"><animateMotion dur="7s" begin="3.5s" repeatCount="indefinite"><mpath href="#f-tr2"/></animateMotion></circle>
+</g></svg>
+<p class="pl-read" id="d-read">Press Play.</p>
+</div>
+<div class="callout model"><h4>Three levers, one tax</h4><p>A carbon tax can cut transport CO₂ in three ways. <b>Lever 1:</b> travel less, because trips got dearer. <b>Lever 2:</b> use less energy per km, or switch to electric and hydrogen vehicles. <b>Lever 3:</b> make each unit of fuel cleaner, for example biofuel made with carbon capture. Other sectors have the same three levers, but their lever 2 and 3 options (wind power, heat pumps, CCS at factories) are cheaper and ready sooner. That is the whole story of the lag in one paragraph.</p></div>
+</section>
+
+<section class="pl-sec" id="explore">
+<h2><span class="pl-num">6</span>Explorer: measure the transport lag</h2>
+<p class="lead">Pick a tax path and switch transport levers on or off. The chart shows the % cut versus REF for the other sectors (blue) and for transport (red). The arrow shows the lag for the year you choose.</p>
+<div class="callout trap"><h4>Illustrative numbers</h4><p>This is a <b>toy</b>, not GCAM or any of the five models. The tax paths ($10, $30, $50 in 2020, +5% a year) and the 2.3 kg CO₂ per litre of petrol are real. The shape of each sector's response to the tax, and the size of each lever, are <b>made up</b> for teaching. The "like" presets only copy which levers each model has, not its numbers.</p></div>
+<div class="pl-box">
+<div class="ct-row"><b>Tax path</b><div class="em-seg" id="c-tax"><button class="btn quiet" type="button" data-v="10" aria-pressed="false">TAX10</button><button class="btn quiet" type="button" data-v="30" aria-pressed="true">TAX30</button><button class="btn quiet" type="button" data-v="50" aria-pressed="false">TAX50</button></div></div>
+<div class="ct-row"><b>Model style (preset)</b><div class="em-seg" id="c-pre"><button class="btn quiet" type="button" data-v="gcam" aria-pressed="true">GCAM-like</button><button class="btn quiet" type="button" data-v="witch" aria-pressed="false">WITCH-T-like</button><button class="btn quiet" type="button" data-v="china" aria-pressed="false">China TIMES-like</button></div></div>
+<div class="ct-tog" id="c-tog">
+<label><input type="checkbox" data-k="dem" checked><span>Lever 1 · Travel reacts to price<small>only GCAM and REMIND in the paper</small></span></label>
+<label><input type="checkbox" data-k="veh" checked><span>Lever 2 · Electric and hydrogen vehicles<small>off = efficiency gains only</small></span></label>
+<label><input type="checkbox" data-k="bio" checked><span>Lever 3 · Biofuels with CCS<small>cleaner liquids for cars, trucks, planes</small></span></label>
+</div>
+<div class="ct-row"><b>Read the lag in year</b><input type="range" id="c-yr" min="2025" max="2080" step="5" value="2030" aria-label="Year at which to read the lag"><span id="c-yrv" style="font-family:var(--mono);min-width:44px">2030</span></div>
+<canvas class="pl-canvas" id="c-cnv" aria-label="Line chart from 2020 to 2100 of the percent CO2 cut versus the reference run, for non-transport sectors and for transport, with an arrow showing the lag in years"></canvas>
+<div class="pl-legend"><span class="pl-key"><i style="background:var(--water);border-color:var(--water)"></i>non-transport sectors</span><span class="pl-key"><i style="background:var(--climate);border-color:var(--climate)"></i>transport</span><span class="pl-key"><i style="background:transparent;border-color:var(--ink);border-style:dashed"></i>lag</span></div>
+<div class="pl-stats">
+<div class="pl-stat"><b id="s1">–</b><span>carbon tax that year ($/t CO₂)</span></div>
+<div class="pl-stat"><b id="s2">–</b><span>added to a litre of petrol</span></div>
+<div class="pl-stat"><b id="s3">–</b><span>% cut: other sectors / transport</span></div>
+<div class="pl-stat"><b id="s4">–</b><span>transport lag</span></div>
+</div>
+<p class="small muted" style="margin:12px 0 0">Where the transport cut comes from in that year (toy shares, combined by multiplying):</p>
+<div class="ct-lev" id="c-lev"></div>
+<p class="pl-read" id="c-read"></p>
+</div>
+<details class="pl-ex"><summary>How the toy model works (for the curious)</summary>
+<div class="pl-sol">
+<ol>
+<li>Tax in year <i>t</i>: P = P₂₀₂₀ × 1.05^(t − 2020). This is the paper's design. Added cost of petrol: P × 2.3 kg ÷ 1,000 per litre.</li>
+<li>Other sectors (made up): cut = 95% × (1 − e^(−P/120)). Many cheap options, so the cut rises fast.</li>
+<li>Transport levers (made up): less travel d = 15% × (1 − e^(−P/300)); vehicles e = 85% × (1 − e^(−P/400)), or 25% with efficiency only; cleaner liquids c = 100% × (1 − e^(−P/600)).</li>
+<li>Transport CO₂ left = (1 − d) × (1 − e) × (1 − c). The levers multiply, as in study 8's decomposition, so they do not add up.</li>
+<li>Lag: take the other sectors' cut in your chosen year; find the first year transport reaches it. If it never does by 2100, the toy says so.</li>
+</ol></div></details>
+</section>
+
+<section class="pl-sec" id="found">
+<h2><span class="pl-num">7</span>What they found</h2>
+<p class="lead">All numbers below come from the article's text. Dollars are 2005 US dollars. "Cut" means compared with the reference run in the same year.</p>
+<div class="pl-cards">
+<div class="pl-card"><h4>Transport lags everywhere</h4><p>In all five models, transport reached a given % cut later than other sectors: 10 to 30 years later in the first half of the century. The first guess, "transport is harder", holds until about 2060.</p></div>
+<div class="pl-card"><h4>GCAM: a growing gap</h4><p>In GCAM the lag starts near 10 years and widens to more than 30 years. WITCH-T has the largest early lag (about 30 years). REMIND's is 10–20 years and flips around 2060, once cuts pass 80%.</p></div>
+<div class="pl-card"><h4>Liquids stay king to 2050</h4><p>Even under the highest tax, liquids supplied more than 85% of transport final energy until 2050 in all models but WITCH-T. Electricity stayed under 10% (WITCH-T: up to 25%), hydrogen under 3%.</p></div>
+<div class="pl-card"><h4>The tax is small at the pump</h4><p>TAX30 adds only about $0.3 per litre of petrol in 2050. By 2100 it adds about $3.5 per litre, and then transport does change.</p></div>
+<div class="pl-card"><h4>Deep cuts come late</h4><p>Under strong taxes, the three global models cut transport CO₂ by more than 90%, but only near 2100. GCAM and REMIND raise electricity plus hydrogen from under 10% to about half of transport energy by 2100.</p></div>
+<div class="pl-card"><h4>Cleaner fuel does the early work</h4><p>Before 2050, GCAM and REMIND cut transport CO₂ mainly with efficiency and biofuels made with CCS. In 2100 under TAX30, about 30% of GCAM's transport energy is renewable (REMIND 60%, WITCH-T 20%).</p></div>
+<div class="pl-card"><h4>Less energy, not less travel</h4><p>Transport final energy fell 25–55% under TAX30. Only GCAM and REMIND let travel demand respond to price at all; the other three kept travel fixed.</p></div>
+<div class="pl-card"><h4>China models barely move</h4><p>With fixed demand, a cap on electric cars (PECE) and little biomass or CCS, the two China models cut transport CO₂ by at most 7% (CHN-TIMES) and 15% (PECE) by 2050.</p></div>
+</div>
+<div class="tscroll"><table class="pl-tbl" style="margin-top:8px">
+<thead><tr><th>Model</th><th>Region, horizon</th><th>Travel reacts to price?</th><th>Electric / hydrogen cars</th><th>Early lag</th></tr></thead>
+<tbody>
+<tr><td><b>GCAM</b></td><td>World, to 2100</td><td>Yes</td><td>Logit; extra start-up costs; no cap</td><td>~10 years, widening to 30+</td></tr>
+<tr><td>REMIND</td><td>World, to 2100</td><td>Yes</td><td>Learning; BEV ≤ 60%, FCV ≤ 80%</td><td>10–20 years, flips ~2060</td></tr>
+<tr><td>WITCH-T</td><td>World, to 2100</td><td>No</td><td>Learning; no hydrogen cars</td><td>~30 years, flips ~2070</td></tr>
+<tr><td>CHN-TIMES</td><td>China, to 2050</td><td>No</td><td>Set cost paths; no cap</td><td>Large: transport cut ≤ 7%</td></tr>
+<tr><td>PECE</td><td>China, to 2050</td><td>No</td><td>Learning; BEV ≤ 25%</td><td>Large: transport cut ≤ 15%</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin-top:12px">The big picture: the models differed from each other more than China differed from the USA. What a model allows (price-responsive demand, electric cars without caps, biomass with CCS) decided how fast transport could follow. The authors' advice: do not rely on a carbon price alone. Start transport and infrastructure policies early, alongside it.</p>
+</section>
+
+<section class="pl-sec" id="predict">
+<h2><span class="pl-num">8</span>Predict, then check</h2>
+<div class="pl-ex">
+<h3>Prediction 1</h3>
+<p>Under TAX30, the carbon tax in 2050 is about $130 per tonne of CO₂. How much does that add to a litre of petrol?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">About 3 cents</button><button class="btn quiet" type="button">About 30 cents</button><button class="btn quiet" type="button">About 3 dollars</button></div>
+<p class="pl-check em-reveal" hidden><b>About 30 cents.</b> Burning a litre of petrol makes about 2.3 kg of CO₂: 130 × 2.3 ÷ 1,000 ≈ $0.30. That is real money, but small next to the full cost of owning and driving a car, so travel and car choice barely change. Power plants feel the same tax far more strongly, because fuel is a big part of their cost.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 2</h3>
+<p>Under the <b>highest</b> tax (TAX50, about $216 per tonne in 2050), what share of transport final energy is still liquid fuel in 2050 in most models?</p>
+<div class="em-seg" data-ans="2"><button class="btn quiet" type="button">Under 50%</button><button class="btn quiet" type="button">About 70%</button><button class="btn quiet" type="button">Over 85%</button></div>
+<p class="pl-check em-reveal" hidden><b>Over 85%.</b> All models except WITCH-T kept liquids above 85% of transport energy until 2050. The CO₂ cuts that did happen came mostly from using less energy and making liquids cleaner (biofuels with CCS), not from leaving liquids.</p>
+</div>
+<div class="pl-ex">
+<h3>Prediction 3</h3>
+<p>Which of the five models let the amount of travel fall when the tax made travel dearer?</p>
+<div class="em-seg" data-ans="1"><button class="btn quiet" type="button">All five</button><button class="btn quiet" type="button">Only GCAM and REMIND</button><button class="btn quiet" type="button">None</button></div>
+<p class="pl-check em-reveal" hidden><b>Only GCAM and REMIND.</b> WITCH-T, CHN-TIMES and PECE take travel demand from outside the model, so people travel the same amount in every tax run. That removes lever 1 entirely. Try it in the explorer: switch off "Travel reacts to price" and watch the lag grow.</p>
+</div>
+</section>
+
+<section class="pl-sec" id="ex">
+<h2><span class="pl-num">9</span>Worked mini-exercise: tax at the pump in 2060</h2>
+<div class="pl-ex" data-answer="0.81" data-tol="0.04" data-show="about $0.81 per litre">
+<h3>Follow the TAX50 path</h3>
+<p>TAX50 starts at <b>$50 per tonne of CO₂ in 2020</b> and rises <b>5% a year</b>. A litre of petrol releases about <b>2.3 kg of CO₂</b> when burned.</p>
+<p>How many dollars does the tax add to one litre of petrol in <b>2060</b>? (Use 1.05⁴⁰ ≈ 7.04.)</p>
+<div class="pl-row"><input class="pl-ans" type="text" inputmode="decimal" placeholder="$ per litre, e.g. 0.5" aria-label="Your answer in dollars per litre"><button class="btn pl-checkbtn" type="button">Check</button></div>
+<p class="pl-check" aria-live="polite"></p>
+<details><summary>Hint</summary><div class="pl-sol"><p>First find the tax in 2060: 40 years of 5% growth means multiplying the 2020 value by 1.05⁴⁰. Then turn dollars per tonne into dollars per kilogram (divide by 1,000) and multiply by 2.3 kg.</p></div></details>
+<details><summary>Step-by-step solution</summary><div class="pl-sol">
+<table><tr><th>Step</th><th>Working</th><th>Result</th></tr>
+<tr><td>1 · Years of growth</td><td>2060 − 2020</td><td>40 years</td></tr>
+<tr><td>2 · Tax in 2060</td><td>$50 × 1.05⁴⁰ = 50 × 7.04</td><td>$352 per tonne</td></tr>
+<tr><td>3 · Per kilogram</td><td>352 ÷ 1,000</td><td>$0.352 per kg CO₂</td></tr>
+<tr><td>4 · Per litre</td><td>0.352 × 2.3 kg</td><td><b>≈ $0.81 per litre</b></td></tr></table>
+<p>Check with the paper's own numbers: TAX30 in 2050 is about $130 per tonne, which gives 130 × 2.3 ÷ 1,000 ≈ $0.30 per litre, as the authors say. Lesson: a 5% yearly rise doubles the tax about every 14 years, so a tax that looks small at the pump in 2030 becomes large by 2070. That is one reason transport catches up late.</p></div></details>
+</div>
+</section>
+
+<section class="pl-sec" id="quiz">
+<h2><span class="pl-num">10</span>Quiz</h2>
+<div class="pl-quiz" id="qz" data-q='[
+{"q":"How did Pietzcker et al. measure how much transport lags behind other sectors?","o":["By comparing carbon tax levels","By the number of years transport needs to reach the % emission cut that other sectors had already reached","By counting electric cars","By comparing oil prices"],"a":1,"e":"Both sectors are measured as a % cut versus the no-policy run. The lag is the horizontal gap in years between the two curves: when transport gets to the cut the rest of the economy reached earlier."},
+{"q":"What was the lag in the first half of the century?","o":["0–5 years","10–30 years","50–70 years","Transport was ahead"],"a":1,"e":"Across models the lag was 10 to 30 years. In GCAM it started near 10 years and widened to more than 30; WITCH-T started near 30; REMIND was 10–20 and flipped around 2060."},
+{"q":"Before 2050, what mostly cut transport CO₂ in GCAM and REMIND?","o":["Mass switch to trains","Efficiency gains and cleaner liquid fuels, especially biofuels made with CCS","Hydrogen trucks","Banning cars"],"a":1,"e":"Liquids stayed above 85% of transport energy to 2050, so the cut came from using less energy per km and from making the liquids cleaner. Electric and hydrogen vehicles took a big share only late in the century."},
+{"q":"Why did the two China-only models cut transport CO₂ so little (at most 7% and 15% by 2050)?","o":["China has no cars","Their travel demand was fixed, electric cars were limited, and they had little biomass or CCS","They used a lower tax","They ran to 2100"],"a":1,"e":"With travel fixed from outside the model, a cap or slow growth for electric cars, and few clean-fuel options, the tax had very few levers to pull in transport. Model structure, not China itself, explained the small cut."},
+{"q":"What did the authors recommend?","o":["Rely on a carbon price alone","Exempt transport from climate policy","Combine a carbon price with early transport, mobility and infrastructure policies","Wait until 2060"],"a":2,"e":"Because a carbon price alone moves transport late, they suggest starting mobility and infrastructure policies early, alongside the price. Compare study 21, where city demand policies cut urban transport energy by over half."}
+]'></div>
+</section>
+
+<section class="pl-sec" id="limits">
+<h2><span class="pl-num">11</span>Limitations and open questions</h2>
+<ul class="prose">
+<li><b>Money is not everything.</b> The models choose by cost. Habits, status and lifestyle, which shape how people travel, are mostly missing.</li>
+<li><b>No car sizes or different buyers.</b> Every buyer is treated as average; SUVs and small cars, or city and rural drivers, are not told apart.</li>
+<li><b>Biomass may be too optimistic.</b> Land-use effects of growing biofuel crops are not fully counted, yet biofuels with CCS do much of the early work.</li>
+<li><b>Air pollution left out.</b> Cleaner air from fewer engines is not counted as a benefit.</li>
+<li><b>Old technology costs.</b> The study is from 2014. Battery costs have since fallen far faster than most models assumed, so electric cars would likely arrive sooner today (see <a href="../bev-cost-global/index.html">study 11</a>).</li>
+<li><b>Only carbon taxes tested.</b> Behaviour and infrastructure policies were discussed but not modelled; other studies suggest they could cut car use by 20–30% in some places.</li>
+<li><b>Open question:</b> with today's cheap batteries and GCAM's newer transport module, does the lag shrink, or do trucks, ships and planes keep it alive? Study 5 (<a href="../zero-transport-global/index.html">zero-emission transport</a>) is a good place to look.</li>
+</ul>
+</section>
+
+<section class="pl-sec" id="course">
+<h2><span class="pl-num">12</span>Links to the course and to GCAM</h2>
+<ul class="reslist">
+<li><a href="../../modules/transport-in-gcam.html">Transport in GCAM</a><span class="why">Service demand, modes, vehicle technologies and fuels: the chain in section 5.</span></li>
+<li><a href="../../modules/choice-the-logit.html">Choice: the logit</a><span class="why">Why a modest price change moves mode and vehicle shares only a little.</span></li>
+<li><a href="../../modules/prices-and-choices.html">Prices and choices</a><span class="why">How a carbon price flows into fuel and travel costs.</span></li>
+<li><a href="../../modules/emissions-climate-policy-system.html">Emissions and climate policy</a><span class="why">Carbon taxes, tax paths and how GCAM applies them across sectors.</span></li>
+<li><a href="../../modules/land-food-bioenergy.html">Land, food and bioenergy</a><span class="why">Where biofuels and biomass with CCS come from, and their land limits.</span></li>
+<li><a href="../../modules/scenarios.html">Scenarios</a><span class="why">Reference versus tax runs, and measuring cuts relative to REF.</span></li>
+<li><a href="../../modules/the-iam-family.html">The IAM family</a><span class="why">Recursive versus intertemporal, partial versus general equilibrium: the five models here.</span></li>
+<li><a href="../../modules/transport-literature.html">Transport literature</a><span class="why">Where this 2014 comparison sits among later transport IAM papers.</span></li>
+<li><a href="https://jgcri.github.io/gcam-doc/energy.html#transportation" target="_blank" rel="noopener">GCAM documentation: transportation</a><span class="why">The official description of GCAM's transport sector today.</span></li>
+<li><a href="https://github.com/JGCRI/gcam-core" target="_blank" rel="noopener">GCAM source code (GitHub)</a><span class="why">The open model.</span></li>
+</ul>
+</section>
+
+<section class="pl-sec" id="review">
+<h2><span class="pl-num">13</span>Review: from earlier papers</h2>
+<p class="lead">Spaced repetition: try to answer before you open each one.</p>
+<div class="pl-ex"><h3>From: why freight is hard to clean (study 6)</h3><p>Why is freight cut less than buildings under the same carbon price in GCAM (Muratori et al. 2017)?</p><details><summary>Show answer</summary><div class="pl-sol">Buildings can switch to clean electricity easily; freight relies on liquid fuels and has few cheap low-carbon mode or technology options. Today's link: Pietzcker et al. found the same pattern for all of transport, and put a number on it: a lag of 10–30 years.</div></details></div>
+<div class="pl-ex"><h3>From: what cuts passenger CO₂? (study 8)</h3><p>In Edelenbosch et al. (2017), which two factors did most of the cutting of passenger CO₂ in the 450 ppm runs of the 11 IAMs?</p><details><summary>Show answer</summary><div class="pl-sol">Fuel switching (lower CO₂ per MJ) and energy efficiency (lower MJ per passenger-km); less travel and mode shift hardly contributed. Today's link: the same in 2014, where efficiency and cleaner liquids did the early work and only two of five models let travel respond at all.</div></details></div>
+<div class="pl-ex"><h3>From: four transport models, one goal (study 12)</h3><p>In Yeh et al. (2017), why do GCAM and MESSAGE lean on cleaner fuels while MoMo and Roadmap lean on efficiency and mode shift?</p><details><summary>Show answer</summary><div class="pl-sol">IAMs compare cuts across the whole economy by cost, and cleaning fuels is often cheap while mode shift is costly (in GCAM, travel time is valued at the wage); transport-only models use expert judgement about what vehicles and travel habits could do, with no price feedback from the wider energy system. Today's link: model structure again beats region in explaining the results.</div></details></div>
+</section>
+
+<section class="pl-sec" id="sources">
+<h2><span class="pl-num">14</span>Sources</h2>
+<ul class="prose em-why">
+<li>Pietzcker, R.C., Longden, T., Chen, W., Fu, S., Kriegler, E., Kyle, P. &amp; Luderer, G. (2014). Long-term transport energy demand and climate policy: Alternative visions on transport decarbonization in energy-economy models. <i>Energy</i> 64, 95–108. <a href="https://doi.org/10.1016/j.energy.2013.08.059" target="_blank" rel="noopener">doi:10.1016/j.energy.2013.08.059</a>.</li>
+<li>Free accepted manuscript (read for this page): <a href="https://www.pik-potsdam.de/members/robertp/cpo-transport-paper-accepted-version" target="_blank" rel="noopener">PIK, Robert Pietzcker's page</a>.</li>
+<li>Bibliographic record: <a href="https://ideas.repec.org/a/eee/energy/v64y2014icp95-108.html" target="_blank" rel="noopener">IDEAS/RePEc</a>.</li>
+<li><a href="https://jgcri.github.io/gcam-doc/" target="_blank" rel="noopener">GCAM documentation (JGCRI)</a>.</li>
+</ul>
+<p class="pl-note">Summary written in our own words, with no direct quotes. No figures or tables from the article are copied; the model table above restates facts from the article's text in our own layout. The explorer is a teaching toy, not any of the five models: only the tax paths and the CO₂ per litre of petrol are real. The "why transport is slow" points in section 5 combine the paper's reasons with our plain-language reading of how GCAM works.</p>
+</section>
+</main>
+<footer class="site"><div class="wrap">Independent teaching material on Pietzcker et al. (2014), Energy 64, 95–108. The explorer uses an illustrative toy model; the findings use the paper's results. GCAM is developed by the Joint Global Change Research Institute (PNNL).</div></footer>
+<script src="../../assets/js/site.js?v=20261105a"></script>
+<script src="../plca-common.js?v=1"></script>
+<script>
+(function () {
+  const { cv, canvas, axes, quiz } = window.PL;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- Explorer: toy carbon tax and transport lag (illustrative) ---------- */
+  const S = { p0: 30, dem: true, veh: true, bio: true, yr: 2030 };
+  const PRE = { gcam: { dem: true, veh: true, bio: true }, witch: { dem: false, veh: true, bio: false }, china: { dem: false, veh: false, bio: false } };
+  const tax = (t) => S.p0 * Math.pow(1.05, t - 2020);
+  const nonT = (P) => 0.95 * (1 - Math.exp(-P / 120));
+  function lev(P) {
+    const d = S.dem ? 0.15 * (1 - Math.exp(-P / 300)) : 0;
+    const e = (S.veh ? 0.85 : 0.25) * (1 - Math.exp(-P / 400));
+    const c = S.bio ? 1 - Math.exp(-P / 600) : 0;
+    return { d, e, c, cut: 1 - (1 - d) * (1 - e) * (1 - c) };
+  }
+  function lagAt(y) {
+    const target = nonT(tax(y));
+    for (let t = 2020; t <= 2100.001; t += 0.1) if (lev(tax(t)).cut >= target) return Math.max(0, t - y);
+    return null;
+  }
+  window.CT = { S, tax, nonT, lev, lagAt };
+
+  function seg(id, fn) {
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      fn(b.dataset.v); draw();
+    });
+  }
+  seg("c-tax", (v) => { S.p0 = +v; });
+  seg("c-pre", (v) => { Object.assign(S, PRE[v]); $("c-tog").querySelectorAll("input").forEach((c) => { c.checked = S[c.dataset.k]; }); });
+  $("c-tog").addEventListener("change", (e) => {
+    const c = e.target; if (!c.dataset.k) return; S[c.dataset.k] = c.checked;
+    const match = Object.keys(PRE).find((k) => ["dem", "veh", "bio"].every((q) => PRE[k][q] === S[q]));
+    $("c-pre").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === match));
+    draw();
+  });
+  $("c-yr").addEventListener("input", (e) => { S.yr = +e.target.value; $("c-yrv").textContent = S.yr; draw(); });
+
+  const pc = (v) => Math.round(v * 100) + "%";
+  function draw() {
+    const y = S.yr, P = tax(y), L = lev(P), nt = nonT(P), lag = lagAt(y);
+    $("s1").textContent = "$" + (P < 100 ? P.toFixed(0) : Math.round(P).toLocaleString("en-US"));
+    $("s2").textContent = "$" + (P * 2.3 / 1000).toFixed(2) + " / L";
+    $("s3").textContent = pc(nt) + " / " + pc(L.cut);
+    $("s4").textContent = lag === null ? "not by 2100" : lag < 0.5 ? "none" : Math.round(lag) + " years";
+
+    // lever bars
+    const rows = [["Less travel (1)", L.d, "--economy"], ["Better / electric vehicles (2)", L.e, "--data"], ["Cleaner liquids (3)", L.c, "--energy"], ["Transport total", L.cut, "--climate"]];
+    $("c-lev").innerHTML = rows.map((r) => `<span>${r[0]}</span><span class="bar"><i style="width:${(r[1] * 100).toFixed(1)}%;background:var(${r[2]})"></i></span><b>${pc(r[1])}</b>`).join("");
+
+    // chart
+    const cnv = $("c-cnv"), narrow = (cnv.clientWidth || 600) < 520, { ctx, w, h } = canvas(cnv, narrow ? 0.75 : 0.42);
+    const box = { x0: narrow ? 40 : 56, y0: 14, x1: w - 20, y1: h - (narrow ? 34 : 40) };
+    const { X, Y } = axes(ctx, box, [2020, 2100], [0, 100], { yticks: [0, 25, 50, 75, 100], xticks: narrow ? [2020, 2040, 2060, 2080, 2100] : [2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100], xfmt: (v) => String(v), yfmt: (v) => v + "%", ylab: narrow ? "" : "CO₂ cut vs REF" });
+    function line(f, col) {
+      ctx.strokeStyle = cv(col); ctx.lineWidth = 3; ctx.beginPath();
+      for (let t = 2020; t <= 2100; t += 1) { const v = f(t) * 100; t === 2020 ? ctx.moveTo(X(t), Y(v)) : ctx.lineTo(X(t), Y(v)); }
+      ctx.stroke();
+    }
+    line((t) => nonT(tax(t)), "--water");
+    line((t) => lev(tax(t)).cut, "--climate");
+    // lag arrow
+    const ty = Y(nt * 100);
+    ctx.strokeStyle = cv("--ink"); ctx.fillStyle = cv("--ink"); ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(X(y), box.y1); ctx.lineTo(X(y), ty); ctx.stroke();
+    const xe = lag === null ? X(2100) : X(Math.min(2100, y + lag));
+    if (lag === null || lag >= 0.5) {
+      ctx.beginPath(); ctx.moveTo(X(y), ty); ctx.lineTo(xe, ty); ctx.stroke(); ctx.setLineDash([]);
+      if (lag !== null) { ctx.beginPath(); ctx.moveTo(xe, ty); ctx.lineTo(xe - 8, ty - 5); ctx.lineTo(xe - 8, ty + 5); ctx.closePath(); ctx.fill(); }
+      ctx.font = "700 " + (narrow ? 11 : 12) + "px " + cv("--body"); ctx.textBaseline = "top";
+      const lab = lag === null ? "lag > " + (2100 - y) + " yr" : "lag " + Math.round(lag) + " yr";
+      const lx = Math.min((X(y) + xe) / 2, box.x1 - 50); ctx.textAlign = "center"; ctx.fillText(lab, lx, ty + 5);
+    }
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(X(y), ty, 4, 0, 7); ctx.fillStyle = cv("--water"); ctx.fill();
+
+    // reading
+    let msg = `In ${y}, ${S.p0 === 10 ? "TAX10" : S.p0 === 30 ? "TAX30" : "TAX50"} is $${Math.round(P)} per tonne, about $${(P * 2.3 / 1000).toFixed(2)} per litre of petrol. Other sectors have cut ${pc(nt)}, transport ${pc(L.cut)}. `;
+    if (lag === null) msg += "With these levers, transport never catches up by 2100, like the China-only models whose transport cut stayed at 7–15% by 2050. ";
+    else if (lag < 0.5) msg += "Transport has caught up by this year. In the paper, REMIND and WITCH-T flip like this only after about 2060–2070. ";
+    else msg += `Transport reaches the same cut about ${Math.round(lag)} years later, around ${Math.round(y + lag)}. `;
+    if (!S.dem && !S.veh && !S.bio) msg += "With only efficiency left, the tax has almost nothing to pull in transport.";
+    else if (!S.bio && S.veh) msg += "Without biofuels with CCS, early cuts must wait for electric vehicles, so the early lag is long (WITCH-T's was about 30 years).";
+    else if (S.bio && S.dem && S.veh) msg += "All three levers are on. Try switching off travel response or biofuels to see the lag stretch.";
+    $("c-read").textContent = msg;
+  }
+  draw();
+  let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(draw, 150); });
+
+  /* ---------- animated diagram ---------- */
+  const TXT = [
+    "1 · The carbon tax. One price per tonne of CO₂ for every sector and every region. It starts at $10, $30 or $50 in 2020 and grows 5% a year, so TAX30 is about $130 in 2050 and about $1,490 in 2100.",
+    "2 · Non-transport sectors. Power plants, buildings and industry have many cheap ways to cut: wind and solar instead of coal, gas instead of coal, CCS, efficiency. So their CO₂ falls quickly once the tax starts.",
+    "3 · Travel demand (lever 1). Passenger-km and tonne-km grow with income and population. In GCAM (and REMIND) demand falls a little when travel gets dearer. In the other three models it is fixed.",
+    "4 · Mode logit. GCAM shares travel among cars, buses, rail, planes and more, using money cost plus the value of time. A carbon tax is a small part of the full trip cost, so modes barely shift.",
+    "5 · Vehicle logit (lever 2). Engine cars, hybrids, battery electric and fuel cell cars compete on cost. New vehicle types carry extra costs for missing infrastructure and buyer caution, so they spread slowly at first. GCAM had no cap on them and no learning-by-doing.",
+    "6 · Fuels (lever 3). Liquids can come from oil or from biomass, including biofuels made with CCS. Electricity and hydrogen bring the power sector's CO₂ along (well-to-wheel). Before 2050, cleaner liquids did much of GCAM's transport cutting.",
+    "7 · Compare. Each year, both sectors' % cuts versus REF are compared. The lag is how many years transport needs to reach a cut the rest of the economy already reached: 10–30 years before 2050 in this paper.",
+    "8 · The other four models. REMIND (plans ahead, learning, caps on electric and hydrogen cars), WITCH-T (fixed travel, no hydrogen cars), and the China-only CHN-TIMES and PECE (fixed travel, run to 2050, few clean options).",
+    "9 · Why transport is slow. Fuel is a small slice of trip cost, liquids are hard to replace, new vehicles and fuels need infrastructure, and cheaper cuts exist in other sectors, so the tax spends itself there first."
+  ];
+  const svg = $("d-svg"), steps = [...svg.querySelectorAll(".em-step")].sort((a, b) => a.dataset.i - b.dataset.i), read = $("d-read");
+  let cur = -1, timer = null;
+  function show(i) { cur = i; svg.classList.add("em-dim"); steps.forEach((s) => s.classList.toggle("on", +s.dataset.i === i)); read.textContent = TXT[i]; }
+  function stop() { clearInterval(timer); timer = null; $("d-play").textContent = "Play"; }
+  $("d-play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    show((cur + 1) % TXT.length); $("d-play").textContent = "Pause";
+    timer = setInterval(() => { if (cur >= TXT.length - 1) { stop(); return; } show(cur + 1); }, 3800);
+  });
+  $("d-next").addEventListener("click", () => { stop(); show((cur + 1) % TXT.length); });
+  $("d-all").addEventListener("click", () => { stop(); cur = -1; svg.classList.remove("em-dim"); steps.forEach((s) => s.classList.remove("on")); read.textContent = "The whole picture: one carbon tax hits every sector. Other sectors have cheap swaps and cut fast. Transport's chain (travel demand, mode logit, vehicle logit, fuels) offers fewer cheap options before 2050, so its cut arrives 10–30 years later. Model design decides which levers exist."; });
+  steps.forEach((s) => { s.style.cursor = "pointer"; s.addEventListener("click", () => { stop(); show(+s.dataset.i); }); });
+
+  /* ---------- predict-then-check ---------- */
+  document.querySelectorAll("#predict .em-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const btns = [...g.querySelectorAll("button")], i = btns.indexOf(b), ok = i === +g.dataset.ans;
+    btns.forEach((x, j) => { x.setAttribute("aria-pressed", x === b); if (j === +g.dataset.ans) x.style.outline = "3px solid " + cv("--land"); });
+    const p = g.parentElement.querySelector(".em-reveal"); p.hidden = false;
+    p.innerHTML = (ok ? '<b class="pl-good">Good guess.</b> ' : '<b class="pl-bad">Not quite.</b> ') + p.innerHTML.replace(/^<b class="pl-(good|bad)">.*?<\/b> /, "");
+  }));
+
+  quiz($("qz"));
+})();
+</script>
+</body></html>

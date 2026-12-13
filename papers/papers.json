@@ -850,5 +850,49 @@
     "a": "Energy follows vehicle-km = passenger-km / load factor; going from 1.6 to 1.9 people per car cuts vehicle-km by about 12% even after the 4% rebound (1.04 x 1.6 / 1.9 = 0.876), because cheaper shared trips add only a little extra travel."
    }
   ]
+ },
+ {
+  "slug": "carbon-tax-transport-lag",
+  "date": "2026-12-13",
+  "title": "Under the same carbon tax, why does transport clean up 10–30 years later than the rest of the economy?",
+  "citation": "Pietzcker, R.C., Longden, T., Chen, W., Fu, S., Kriegler, E., Kyle, P. & Luderer, G. (2014). Long-term transport energy demand and climate policy: Alternative visions on transport decarbonization in energy-economy models. Energy 64, 95–108.",
+  "doi": "10.1016/j.energy.2013.08.059",
+  "iam": "GCAM with REMIND 1.4, WITCH-T, CHN-TIMES and PECE (five-model comparison; world, China, USA)",
+  "topics": [
+   "carbon tax",
+   "tax path",
+   "transport lag",
+   "sector comparison",
+   "liquid fuels",
+   "biofuels with CCS",
+   "electric vehicles",
+   "hydrogen vehicles",
+   "price-responsive demand",
+   "model comparison",
+   "model structure",
+   "China",
+   "USA",
+   "final energy",
+   "well-to-wheel CO2"
+  ],
+  "level": "Beginner–Intermediate",
+  "pages": [
+   "carbon-tax-transport-lag/index.html"
+  ],
+  "takeaways": [
+   "Under the same economy-wide carbon taxes ($10, $30 or $50/t CO2 in 2020, rising 5% a year; TAX30 is about $130/t in 2050), transport reached each % emission cut 10–30 years later than other sectors in the first half of the century; in GCAM the lag started near 10 years and widened past 30.",
+   "Even under the highest tax, liquids supplied over 85% of transport final energy until 2050 in all models but WITCH-T (electricity under 10%, hydrogen under 3%); early transport cuts in GCAM and REMIND came from efficiency and biofuels with CCS, since TAX30 adds only about $0.3 per litre of petrol in 2050.",
+   "Late in the century the three global models cut transport CO2 by over 90% (GCAM and REMIND raise electricity plus hydrogen to about half of transport energy by 2100), while the China-only models with fixed travel and few clean options cut at most 7–15% by 2050: model structure mattered more than region."
+  ],
+  "review": [
+   {
+    "q": "How did Pietzcker et al. (2014) measure that transport is 'harder' to decarbonize, and what did they find?",
+    "a": "As a lag in years: how long transport takes to reach the % CO2 cut (versus the no-policy run) that other sectors had already reached under the same carbon tax. It was 10–30 years before 2050; in GCAM about 10 years at first, widening to over 30."
+   },
+   {
+    "q": "Under TAX30 the carbon tax is about $130/t CO2 in 2050. How much does it add to a litre of petrol, and why does that help explain the transport lag?",
+    "a": "130 × 2.3 kg ÷ 1,000 ≈ $0.30 per litre. That is small next to the full cost of owning and driving a car, so travel and vehicle choice barely shift, while power plants, where fuel is a big part of cost, switch much sooner."
+   }
+  ]
  }
 ]
