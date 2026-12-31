@@ -1,5 +1,5 @@
 """All drawings, as plain SVG strings. One light, flat style; colour carries meaning."""
-import math, html
+import math, html, re
 Y,G,B,R,K,W,S,A='#ffc72c','#006747','#0b4ea2','#c8202f','#18191c','#ffffff','#5c5f66','#a86f00'
 TY,TG,TB,TR,TS='#fff0c2','#d8eee0','#d9e7f8','#fbdcdf','#ececea'
 INK={Y:K,TY:K,TG:K,TB:K,TR:K,TS:K,W:K}
@@ -72,127 +72,78 @@ def phone(f): return r_(4,18,44,26,f,8)+p_('M4 14Q26 -4 48 14',st=f,sw=9)+c_(26,
 def bike(f): return c_(14,34,12,'none',f'stroke="{f}" stroke-width="4"')+c_(52,34,12,'none',f'stroke="{f}" stroke-width="4"')+p_('M14 34L26 16H44L52 34M26 16L34 34L44 16M14 34H34M22 12H30M44 16L42 8H48',st=f,sw=4)
 def cal(s='12'): return r_(0,4,52,48,W,5,f'stroke="{K}" stroke-width="3"')+r_(0,4,52,14,R,5)+tx(26,36,s,20,K,b=800)
 
-# --- memory images: 140 x 110 each ----------------------------------------
+# --- memory images live in pics.py (140 x 110 each) ------------------------
 sk=lambda f:r_(0,0,140,110,f,10)
-def fence(x,y): return ''.join(p_(f'M{x+i*15} {y+34}V{y+4}L{x+6+i*15} {y-3}L{x+12+i*15} {y+4}V{y+34}Z','#fff',K,2) for i in range(6))+p_(f'M{x} {y+16}H{x+88}',st=K,sw=3)
-I={
-'flags':sk(TY)+r_(16,34,12,76,A)+r_(112,34,12,76,A)+p_('M10 38Q70 -8 130 38',st=A,sw=12)+''.join(p_(f'M{32+i*16} {44+abs(2-i)*-3+8}v26l12 -6v-20z',f) for i,f in enumerate([S,Y,'#3f9a4c',B,R]))+p_('M30 46H112',st=K,sw=2),
-'scale':sk(TB)+p_('M70 20V92M46 94H94M24 34H116',st=K,sw=5)+p_('M24 34L10 62H38ZM116 34L102 62H130Z',Y)+at(12,40,.55,jar(R))+at(105,42,.9,car(B))+c_(70,20,7,R),
-'lantern':sk('#22335c')+p_('M0 92Q70 78 140 92V110H0Z','#c9a05a')+p_('M112 46L140 30V92L104 88Z','#ffe58a')+at(8,14,.88,camel())+r_(94,34,12,16,Y,3,f'stroke="{K}" stroke-width="2"')+p_('M100 34V25',st=K,sw=2),
-'stairs':sk(TS)+''.join(r_(8+i*24,86-i*17,26,24+i*17,[Y,'#f0b429'][i%2])+''.join(p_(f'M{11+i*24+j*4} {80-i*17}v6',st='#7a3b10',sw=3.4) for j in range(5)) for i in range(4))+r_(104,4,32,34,G,4)+tx(120,21,'2100',12,W,b=800),
-'juice':sk('#ffe1b8')+r_(0,72,140,38,'#8a5a2b')+''.join(p_(f'M{x} {72-h}h20l-3 {h}h-14z','#fff')+p_(f'M{x+1} {72-h*l}h18l-2.500 {h*l}h-13z',f) for x,h,l,f in [(14,46,.9,R),(44,46,.6,'#f08a24'),(74,46,.35,'#8bbf3f'),(104,46,.15,'#8b4fa8')])+tx(70,92,'everyone sells some',13,W,b=600),
-'stones':sk(TG)+at(20,10,.9,jar('#f08a24'))+at(84,10,.9,jar('#8b4fa8'))+p_('M14 84Q36 54 60 84Z',S)+p_('M90 84Q101 66 114 84Z',S)+r_(6,84,128,8,A)+tx(37,76,'big',12,W,b=800)+tx(70,102,'secret stones',13,K,b=600),
-'trucks':sk('#f7d9b0')+r_(0,88,140,22,S)+''.join(at(x,y,1.9,car(f)) for x,y,f in [(4,64,'#9c6b3f'),(48,64,'#b98a5a'),(92,64,'#6f8f6a')])+''.join(p_(f'M{x} 58q-6 -10 0 -18t0 -18',st=S,sw=4) for x in (12,56,100))+tx(70,14,'still working',13,K,b=600),
-'teeth':sk(TR)+p_('M14 40Q70 124 126 40Z',R)+''.join(r_(22+i*12,40,10,13,W,2) for i in range(8))+''.join(r_(40+i*12,74-abs(2-i)*3,10,11,W,2) for i in range(5))+tx(70,20,'32 teeth',17,K,b=800),
-'coin':sk('#cfe3d6')+at(44,20,1.35,man(G,'M20 30L4 24M20 30L36 24'))+c_(70,14,13,Y,f'stroke="{A}" stroke-width="3"')+tx(70,14,'1',16,K,b=800)+tx(110,62,'only|one!',15,K,b=800),
-'bell':sk(TB)+''.join(at(4+i*30,42,.95,man(f)) for i,f in enumerate([R,A,B]))+p_('M98 66Q98 30 116 28T134 66Z',Y)+r_(94,66,44,7,A,3)+c_(116,24,5,A)+tx(70,16,'Serve us all!',15,K,b=800),
-'fence':sk('#dff0c8')+fence(26,58)+p_('M10 100L130 20',st=B,sw=5)+at(8,8,.5,camel()),
-'tag':sk('#dff0c8')+fence(10,56)+p_('M78 30L98 18H132V48H98Z',Y,K,2.5)+c_(94,33,4,W,f'stroke="{K}" stroke-width="2"')+tx(114,33,'$25',14,K,b=800),
-'scope':sk('#22335c')+c_(116,20,9,'#ffe58a')+p_('M48 62L104 30',st=Y,sw=15)+p_('M98 34L112 26',st=A,sw=21)+at(4,30,.75,camel())+tx(84,96,'sees it all',14,W,b=600),
-'lift':sk(TS)+''.join(r_(34,6+i*20,72,18,f)+tx(70,15+i*20,s,11.5,INK.get(f,W),b=600) for i,(s,f) in enumerate([('useful',Y),('final','#f0b429'),('secondary',B),('primary',G),('resource',K)]))+arr(120,102,120,10,R,5),
-'bikes':sk('#fde3b5')+at(4,4,.72,bike(R))+p_('M22 6l10 6l-10 6zM42 6l-10 6l10 6z',R)+at(78,4,.72,bike(B))+at(38,54,.9,bike(G))+tx(26,48,'buy',13,K,b=800)+tx(104,48,'own',13,K,b=800)+tx(118,86,'use',13,K,b=800),
-'phones':sk('#22335c')+at(10,8,1,phone(R))+at(80,8,1,phone('#3f9a4c'))+at(10,60,1,phone(Y))+at(80,60,1,phone('#4f8fe0')),
-'cup':sk(TB)+p_('M0 84Q35 70 70 84T140 84V110H0Z',B)+p_('M46 20H96L90 82H52Z','#fff',K,3)+p_('M50 48H93L90 80H53Z','#7cc4f5')+''.join(p_(f'M{84} {30+i*12}h9',st=K,sw=2) for i in range(4))+tx(26,40,'How|much?',14,K,b=800),
-'halftile':sk(TS)+at(8,24,1.2,cal('Jan'))+at(82,14,1,grid(4,5,13,['#7cc4f5',B,'#b9dcf5']))+tx(105,94,'½ degree',13,K,b=800),
-'slide':sk('#fff0c2')+c_(22,22,14,'#f0a020')+p_('M34 30Q44 40 44 56',st='#f08a24',sw=5)+r_(26,56,44,28,'#e8b04a',8)+''.join(c_(34+i*9,66+(i%2)*8,2.5,A) for i in range(4))+p_('M70 70Q96 70 100 88T136 100',st=B,sw=12)+at(100,54,.5,drop(B)),
-'pour':sk(TB)+at(44,4,.85,jar(B))+''.join(at(22+i*22,58,.35,drop('#3a86d6')) for i in range(5))+at(16,80,1,grid(8,2,13.5,['#7cc4f5','#b9dcf5'])),
-'taps':sk(TS)+''.join(at(8+(i%3)*44,8+(i//3)*50,1,p_('M4 14H24V26',st=f,sw=8)+p_('M14 14V4M6 4H22',st=K,sw=4)+at(17,30,.32,drop('#3a86d6'))) for i,f in enumerate([B,Y,'#3f9a4c','#c98a3c',S,R])),
-'proxy':sk('#dff0c8')+at(8,26,1,man(B))+at(44,36,.55,camel())+p_('M104 40v38M116 34v44M128 40v38',st='#3f9a4c',sw=5)+at(16,82,.4,drop('#3a86d6'))+at(62,86,.4,drop('#3a86d6'))+at(108,82,.45,drop('#3a86d6')),
-'paint':sk('#dff0c8')+at(66,34,1,grid(5,5,14,['#3f9a4c',Y,'#a7d06a','#3f9a4c','#e0c070',Y]))+p_('M20 90L58 46',st='#7a4e22',sw=8)+p_('M52 38Q72 26 70 44L62 54Z',Y),
-'full':sk('#fff0c2')+''.join(r_(8+i*22,34,20,30,Y if i<3 else '#a7d06a') for i in range(6))+''.join(p_(f'M{12+i%3*22+i//3*7} 58V40',st='#7a4e22',sw=3) for i in range(6))+p_('M80 78H112',st=R,sw=5)+arr(76,78,122,78,R,5)+tx(38,20,'1. fill up',14,K,b=800)+tx(92,98,'2. then spread',12,K,b=800),
-'rules':sk('#dff0c8')+at(4,34,1,tree())+at(96,34,1,tree())+at(50,22,1,p_('M20 60V30',st=S,sw=5)+p_('M8 6H32L40 18L32 30H8L0 18Z',R)+tx(20,18,'STOP',11,W,b=800))+tx(70,100,'grass first, forest last',12,K,b=600),
-'fast':sk(TR)+c_(62,58,36,B)+p_('M40 48Q56 30 74 42T84 64 52 70 40 48Z','#3f9a4c')+p_('M106 20L92 52H104L96 86L126 44H112L120 20Z',Y,K,2),
-'domino':sk(TS)+''.join(at(8+i*32,18+i*3,1,f'<g transform="rotate({24-i*7} 12 60)">'+r_(4,10,18,54,f,4)+'</g>') for i,f in enumerate([S,A,'#e8762c',R]))+tx(70,101,'smoke air heat °C',12.5,K,b=600),
-'boxes':sk(TB)+r_(52,6,38,26,'#b9dcf5',4)+tx(71,19,'air',13,K,b=800)+''.join(r_(8+i*18,50,16,34,'#3f9a4c',3) for i in range(3))+''.join(r_(70+i*16,50,14,34,B,3) for i in range(4))+arr(58,34,38,48,K,3)+arr(84,48,80,34,K,3)+tx(34,98,'3 land',13,K,b=600)+tx(102,98,'4 ocean',13,K,b=600),
-'weave':sk('#fbe6d0')+''.join(at(6+i*44,8,.95,man(f,'M20 30L8 52M20 30L32 52')) for i,f in enumerate([R,B,G]))+p_('M10 74Q70 60 130 74',st=R,sw=4)+p_('M10 82Q70 68 130 82',st=B,sw=4)+p_('M10 90Q70 76 130 90',st=G,sw=4),
-'cross':sk(TS)+p_('M10 16H86V92H10Z','#f7c6c9')+p_('M52 30Q90 10 126 44T100 100 48 80Z',B)+p_('M55 30Q72 21 86 21V92H72Q50 88 48 80Z','#5a3f8a')+tx(26,28,'land',13,K,b=700)+tx(108,62,'basin',13,W,b=700),
-'ledger':sk('#fbe6d0')+p_('M12 22Q40 12 70 24V98Q40 86 12 96ZM128 22Q100 12 70 24V98Q100 86 128 96Z',W,K,3)+''.join(tx(x,y,s,13,c,b=700) for x,y,s,c in [(40,40,'area',G),(40,66,'harvest',A),(100,40,'rent',B),(100,66,'carbon',R)]),
-'cook':sk('#fff0c2')+at(6,36,.9,grid(3,3,12,[S,'#aaa','#ccc']))+p_('M56 54H98V78Q98 88 88 88H66Q56 88 56 78Z',K)+p_('M50 58H104',st=K,sw=5)+p_('M66 44q-5 -8 0 -15M80 44q-5 -8 0 -15',st=S,sw=3)+r_(108,40,28,38,W,3,f'stroke="{K}" stroke-width="2"')+tx(122,58,'XML',11,B,b=800)+tx(24,96,'raw',13,K,b=600),
-'line':sk(TS)+''.join(at(6+i*34,20,.8,man(f)) for i,f in enumerate([R,Y,G,B]))+r_(0,68,140,10,K)+''.join(r_(14+i*34,56,14,12,'#e8b04a',2) for i in range(4))+tx(70,94,'small cooks, one job each',11.5,K,b=600),
-'nosalt':sk(TR)+p_('M30 60H110Q106 92 70 92T30 60Z',W,K,3)+p_('M36 60Q70 34 104 60Z','#e8762c')+p_('M66 6h16l3 24h-22z',S)+c_(70,56,42,'none',f'stroke="{R}" stroke-width="7"')+p_('M41 27L99 85',st=R,sw=7),
-'shop':sk('#d9e0f0')+r_(28,44,84,58,A)+p_('M20 44L34 20H106L120 44Z',R)+p_('M41 44L48 20H62L60 44ZM80 44L78 20H92L99 44Z',W)+at(54,52,.8,man(B))+tx(70,12,'the whole economy',12,K,b=600),
-'seesaw':sk(TY)+p_('M70 60L56 96H84Z',S)+p_('M16 88L124 32',st=K,sw=6)+c_(112,20,15,R)+tx(112,20,'price',10.5,W,b=800)+c_(26,68,15,B)+tx(26,68,'need',10.5,W,b=800),
-'shake':sk(TG)+at(14,12,1.3,man(R,'M20 30L42 38'))+at(74,12,1.3,man(B,'M20 30L-2 38'))+c_(70,60,8,'#b97a4b')+tx(70,102,'again... again... agreed!',12,K,b=600),
-'suitcase':sk('#dff0c8')+r_(24,44,92,56,A,8)+p_('M54 44V34H86V44',st=A,sw=6)+at(28,2,.8,tree())+at(82,2,.8,tree())+p_('M62 42V22M70 42V16M78 42V22',st=Y,sw=4)+tx(70,72,'farm + forest',12.5,W,b=700),
-'buffet':sk('#fff0c2')+''.join(c_(22+(i%3)*30,24+(i//3)*28,12,f,f'stroke="{W}" stroke-width="3"') for i,f in enumerate(['#3f9a4c','#7ab648','#a7d06a',Y,'#f0b429','#e8762c','#c98a3c',A,'#7a4e22']))+arr(98,52,110,52,K,3)+c_(124,52,13,'#b5b53a',f'stroke="{K}" stroke-width="3"'),
-'encore':sk('#22335c')+p_('M0 0H20Q30 60 10 110H0ZM140 0H120Q110 60 130 110H140Z',R)+at(50,24,1.05,tree('#3f9a4c'))+tx(70,96,'full show at the end',12,W,b=600),
-'nose':sk('#dcdcd8')+c_(56,52,32,'#b97a4b')+p_('M52 40L84 66Q66 74 50 64Z','#8a5230')+c_(66,65,4,K)+c_(46,42,4,K)+p_('M86 40q10 -10 20 0t20 0M88 62q10 -10 20 0t20 0M88 82q10 -10 20 0t20 0',st=S,sw=6),
-'labels':sk(TS)+at(8,38,2,car(R))+at(76,38,2,car(G))+p_('M20 10H52V30H20ZM88 10H120V30H88Z',Y,K,2)+tx(36,20,'0.9',14,K,b=800)+tx(104,20,'0.1',14,K,b=800)+tx(70,90,'dirt per engine',13,K,b=600),
-'lungs':sk('#e3f3fb')+p_('M66 14V40',st=K,sw=6)+p_('M62 36Q30 30 28 84Q50 96 62 80ZM72 36Q104 30 106 84Q84 96 72 80Z','#f0909a',K,3)+p_('M100 14h24M112 2v24',st=G,sw=7),
-'hat':sk('#3a2a5c')+p_('M44 50H96L90 98H50Z',K,W,2)+r_(32,44,76,9,K,3,f'stroke="{W}" stroke-width="2"')+r_(64,6,12,40,W,6)+c_(70,42,9,R)+r_(68,18,4,26,R),
-'same':sk(TR)+at(8,28,1,c_(26,26,24,B)+tx(26,26,'MAG',13,W,b=800))+at(80,28,1,c_(26,26,24,R)+tx(26,26,'HEC',13,W,b=800))+p_('M62 50H78M62 58H78',st=K,sw=5)+tx(70,96,'same kind of job',13,K,b=600),
-'after':sk(TS)+r_(6,34,60,36,G,6)+tx(36,52,'planner',13,W,b=700)+arr(68,52,88,52,K,4)+r_(94,20,14,56,W,7,f'stroke="{K}" stroke-width="3"')+c_(101,78,11,R)+r_(98,44,6,32,R)+tx(70,101,'thermometer last',12,K,b=600),
-'shelf':sk('#f7e3c4')+''.join(r_(8,y,124,6,A) for y in (50,98))+''.join(r_(12+i*13,18+(i%3)*4,11,32-(i%3)*4,[R,B,G,Y][i%4]) for i in range(9))+''.join(r_(12+i*13,64+(i%2)*5,11,34-(i%2)*5,[G,Y,S,R][i%4]) for i in range(9)),
-'three':sk(TB)+r_(24,12,92,86,W,5,f'stroke="{K}" stroke-width="3"')+''.join(tx(70,32+i*25,s,14.5,c,b=800) for i,(s,c) in enumerate([('model',B),('scenario',G),('version',R)])),
-'clone':sk(TG)+at(0,16,.68,camel())+at(70,16,.68,camel('#8a8f98'))+arr(60,84,82,84,K,4)+tx(70,100,'copy, then scribble',12.5,K,b=600),
-}
 # --- the memory system: 13 places, 49 facts --------------------------------
 MEM=[
 ('gcam','GCAM','The souq','Many buyers and sellers. Nobody is in charge. Prices do the talking.','GCAM is a <b>G</b>iant <b>CAM</b>el market.',[
- ('flags','A gate with five flags on one rope. Pull one and all five flap.','Five linked systems: economy, energy, land, water, climate.'),
- ('scale','A giant scale at the first stall. The price tag climbs and falls until the pans are level.','Market equilibrium: prices move until supply equals demand in every market.'),
- ('lantern','Hisab the camel walks at night with a small lantern. He sees one step ahead.','Dynamic-recursive: each period is solved in turn, without knowing the future.'),
- ('stairs','A staircase of date boxes, five dates on each step, up to a door marked 2100.','Five-year steps, calibrated through 2021 and usually run to 2100.'),
- ('juice','A juice bar where every flavour sells some, even the strange purple one.','Logit choice: cheaper options get more, but no winner takes all.'),
- ('stones','The juice seller slips secret stones under the jars so today’s sales come out right.','Share weights: set in calibration, they hold everything cost does not explain.'),
- ('trucks','Ancient trucks puff at the back of the souq and refuse to retire.','Vintages: what is built keeps running for years, so change is slow.'),
- ('teeth','The carpet seller laughs and shows all 32 teeth. Behind him stand 235 water jars.','32 economy and energy regions, 235 water basins, one global climate.')]),
+ ('flags','A camel with five coloured heads. One head sneezes and all five shake.','Five linked systems: economy, energy, land, water, climate.'),
+ ('scale','An elephant and a heap of dates sit on a giant scale. A red price balloon rises and falls until it is level.','Market equilibrium: prices move until supply equals demand in every market.'),
+ ('lantern','Hisab walks in the dark with a lantern on his nose. He cannot see the teeth waiting at the edge.','Dynamic-recursive: each period is solved in turn, without knowing the future.'),
+ ('stairs','A winged shoe jumps up giant stairs, five dates at a time, to a green door at the top.','Five-year steps, calibrated through 2021 and usually run to 2100.'),
+ ('juice','A family of juice glasses. The fat red one wears a crown, but even the tiny purple one is still on the counter.','Logit choice: cheaper options get more, but no winner takes all.'),
+ ('stones','A green hand sneaks up from under the table and pushes a rock beneath the jars.','Share weights: set in calibration, they hold everything cost does not explain.'),
+ ('trucks','An ancient truck with glasses, a long white beard and a walking stick. It will not retire.','Vintages: what is built keeps running for years, so change is slow.'),
+ ('teeth','A crocodile grins with 32 teeth, sixteen on each side, and balances a water jar on its nose. The jar is one of 235.','32 economy and energy regions, 235 water basins, one global climate.')]),
 ('message','MESSAGEix','The planner’s tower','One planner, one plan. Everything is counted before anything is built.','A <b>MESSAGE</b> comes down from the tower: “Do it for less!”',[
- ('coin','At the door, the planner clutches one coin and refuses to let go.','Objective: the lowest total discounted cost.'),
- ('bell','A crowd rings the bell and will not leave until every order is filled.','Demand must be met. That is a constraint, not a wish.'),
- ('fence','Room one is full of fences, all perfectly straight.','A linear program: straight-line costs and straight-line limits.'),
- ('tag','A price tag hangs on one fence: $25 to move it one step.','Shadow price: what one more unit of a limit would save.'),
- ('scope','On the balcony Hisab has a telescope and sees the whole road to the end.','Perfect foresight by default: all periods are solved together.'),
- ('lift','A lift stops at five floors, from the cellar of oil to the lamp on the roof.','Five energy levels: resource, primary, secondary, final, useful.'),
- ('bikes','Three bicycles: one with a ribbon, one in the garage, one being ridden.','New capacity, installed capacity and activity: buy, own, use.'),
- ('phones','Four telephones ring on the roof: red, green, yellow, blue.','Linked models: MACRO, GLOBIOM, GAINS and MAGICC.')]),
+ ('coin','Two fists squeeze one gold coin so hard that it cries.','Objective: the lowest total discounted cost.'),
+ ('bell','Five baby birds with enormous open mouths. Nobody rests until every one is fed.','Demand must be met. That is a constraint, not a wish.'),
+ ('fence','A square sheep, made only of straight lines, behind a fence made of rulers.','A linear program: straight-line costs and straight-line limits.'),
+ ('tag','A bull leans on a fence. With each push, coins jump out.','Shadow price: what one more unit of a limit would save.'),
+ ('scope','A telescope with a giant eyeball at the end looks past the planets.','Perfect foresight by default: all periods are solved together.'),
+ ('lift','A giraffe stands through five floors: feet in black oil, nose at the lamp on the roof.','Five energy levels: resource, primary, secondary, final, useful.'),
+ ('bikes','A goldfish rides one bicycle. Another is still gift-wrapped, and one is in the garage.','New capacity, installed capacity and activity: buy, own, use.'),
+ ('phones','A purple octopus answers four telephones at once: red, green, yellow, blue.','Linked models: MACRO, GLOBIOM, GAINS and MAGICC.')]),
 ('xanthos','Xanthos','The river','In Homer, Xanthos is a river and its god. So: water that flows.','<b>Xanthos</b> is a river god.',[
- ('cup','The river god holds a giant measuring cup.','It answers: how much fresh water is there?'),
- ('halftile','A calendar floats down the river on half a tile.','Monthly steps on a 0.5 degree grid.'),
- ('slide','The sun drinks through a straw, a sponge drips, water goes down a slide.','Three parts: evaporation, runoff, river routing.')]),
+ ('cup','The river god wears a measuring cup as a crown.','It answers: how much fresh water is there?'),
+ ('halftile','A calendar in sunglasses surfs on half a tile.','Monthly steps on a 0.5 degree grid.'),
+ ('slide','The sun drinks a sponge through a straw while a duck goes down the water slide.','Three parts: evaporation, runoff, river routing.')]),
 ('tethys','Tethys','The taps','In Greek myth, Tethys is the mother of the rivers. She shares out the water.','<b>Tethys</b> feeds her river children, one by one.',[
- ('pour','Tethys pours one big jar into hundreds of tiny cups.','Splits GCAM’s regional water demand into monthly 0.5 degree cells.'),
- ('taps','Six coloured taps on one wall.','Six sectors: homes, electricity, irrigation, livestock, manufacturing, mining.'),
- ('proxy','Drops run after people, camels and crops.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
+ ('pour','An elephant sprays one trunkful into hundreds of tiny cups.','Splits GCAM’s regional water demand into monthly 0.5 degree cells.'),
+ ('taps','A cow with six coloured taps where the milk should be.','Six sectors: homes, electricity, irrigation, livestock, manufacturing, mining.'),
+ ('proxy','Water drops in yellow shoes chase footprints.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
 ('demeter','Demeter','The field','In Greek myth, Demeter is the goddess of the harvest.','<b>Demeter</b> looks after the field.',[
- ('paint','Demeter paints squares of a field with a broom-sized brush.','Turns GCAM’s regional land totals into a detailed grid map.'),
- ('full','She fills the old field until it bursts, then steps next door.','Intensify existing cells first, then expand to new ones.'),
- ('rules','A stop sign stands between the grass and the forest.','Neighbours and rules decide where change goes and which land gives way.')]),
+ ('paint','A corn cob with wild hair paints a field, square by square.','Turns GCAM’s regional land totals into a detailed grid map.'),
+ ('full','Corn cobs are packed so tightly that the box cracks. One jumps next door with a suitcase.','Intensify existing cells first, then expand to new ones.'),
+ ('rules','A tree in a police cap holds up its hand and stops the running grass.','Neighbours and rules decide where change goes and which land gives way.')]),
 ('hector','Hector','The watchman','In Homer, Hector is the defender of Troy. Here he watches the heat.','<b>Hector</b> feels the heat.',[
- ('fast','Hector throws lightning around a small globe.','A simple global climate and carbon model that runs almost instantly.'),
- ('domino','Four dominoes fall: smoke, air, heat, thermometer.','Emissions change concentration, then forcing, then temperature.'),
- ('boxes','He stacks carbon in boxes: one of air, three of land, four of ocean.','Carbon moves between boxes. It is global, so it has no local climate.')]),
+ ('fast','The Earth, in a red headband, races past on a rocket skateboard.','A simple global climate and carbon model that runs almost instantly.'),
+ ('domino','Four screaming dominoes fall in a row, each one hotter than the last.','Emissions change concentration, then forcing, then temperature.'),
+ ('boxes','A seal balances eight boxes on its nose: four blue, three green and one white.','Carbon moves between boxes. It is global, so it has no local climate.')]),
 ('moirai','moirai','The weavers','In Greek myth, the Moirai are the three Fates, who spin and cut thread.','<b>moirai</b> spin maps into tables.',[
- ('weave','Three weavers twist maps and tables into one cloth.','Prepares recent historical land data for GCAM.'),
- ('cross','They stitch a country onto a river basin.','Land unit = country crossed with water basin.'),
- ('ledger','Their finished cloth is a ledger.','Gives areas, harvests, land rent and carbon for each unit.')]),
+ ('weave','Three spiders in top hats knit one blanket.','Prepares recent historical land data for GCAM.'),
+ ('cross','A blue river runs across a pizza, and one slice floats away with a piece of it.','Land unit = country crossed with water basin.'),
+ ('ledger','An open book sneezes out a field, an ear of wheat, a coin and a lump of coal.','Gives areas, harvests, land rent and carbon for each unit.')]),
 ('gcamdata','gcamdata','The kitchen','Every dish in the souq is cooked here first.','<b>gcam-data</b>: the data before GCAM.',[
- ('cook','Raw files go into the pot and XML comes out.','Turns raw data into the XML input files GCAM reads.'),
- ('line','A line of small cooks, each with one job.','Many small R steps, called chunks, run in order.'),
- ('nosalt','Never salt the finished dish.','Change the inputs, not the finished XML, or your change is lost next time.')]),
+ ('cook','A hungry pot swallows crumpled paper and spits out neat coloured files.','Turns raw data into the XML input files GCAM reads.'),
+ ('line','Ants in chef hats march in line, each carrying one thing.','Many small R steps, called chunks, run in order.'),
+ ('nosalt','The salt shaker is in prison, crying behind bars.','Change the inputs, not the finished XML, or your change is lost next time.')]),
 ('macro','MACRO','The shopkeeper','The red telephone.','<b>MACRO</b> means big: the big economy.',[
- ('shop','One small shop stands for a whole country.','A simple, single-sector model of the whole economy.'),
- ('seesaw','Price goes up on the seesaw and need goes down.','Higher energy prices lower energy demand.'),
- ('shake','Two people bargain again and again until they shake hands.','It repeats with MESSAGEix until prices and demand agree.')]),
+ ('shop','A pink-shelled snail carries a whole city on its back.','A simple, single-sector model of the whole economy.'),
+ ('seesaw','A red balloon lifts one end of a seesaw, and a sad blue hippo sinks at the other.','Higher energy prices lower energy demand.'),
+ ('shake','Two boxing gloves stop fighting and touch in a burst of light.','It repeats with MESSAGEix until prices and demand agree.')]),
 ('globiom','GLOBIOM','The suitcase farm','The green telephone.','<b>GLO</b>be + <b>BIO</b>sphere + <b>M</b>odel.',[
- ('suitcase','A whole farm and forest packed in a suitcase.','Covers farming, forestry, bioenergy and land emissions.'),
- ('buffet','Pre-cooked dishes are mixed on one plate.','An emulator: MESSAGEix blends land pathways worked out in advance.'),
- ('encore','The full orchestra plays only at the end.','The full GLOBIOM runs once more with the final bioenergy demand and carbon price.')]),
+ ('suitcase','A walking suitcase with a cow, a tree and wheat growing out of it.','Covers farming, forestry, bioenergy and land emissions.'),
+ ('buffet','A blender whirls a tree, a cow and two farms together.','An emulator: MESSAGEix blends land pathways worked out in advance.'),
+ ('encore','A cow in a red dress sings opera under the last spotlight.','The full GLOBIOM runs once more with the final bioenergy demand and carbon price.')]),
 ('gains','GAINS','The nose','The yellow telephone.','Clean air <b>GAINS</b> you years.',[
- ('nose','A huge nose sniffs the smoke.','Covers air pollutants as well as greenhouse gases.'),
- ('labels','Every engine wears a dirt label.','Gives emission factors for each technology.'),
- ('lungs','Healthy lungs at the end of the corridor.','Can run afterwards to estimate air quality and health effects.')]),
+ ('nose','A giant nose on two legs sniffs purple smoke.','Covers air pollutants as well as greenhouse gases.'),
+ ('labels','A muddy pink pig-car wears a label on its roof.','Gives emission factors for each technology.'),
+ ('lungs','A butterfly whose wings are a pair of lungs.','Can run afterwards to estimate air quality and health effects.')]),
 ('magicc','MAGICC','The hat','The blue telephone.','<b>MAGICC</b> pulls a thermometer from a hat.',[
- ('hat','A thermometer rises out of a magician’s hat.','A simple climate model: emissions in, temperature out.'),
- ('same','MAGICC and Hector wear the same uniform.','It does for MESSAGEix what Hector does for GCAM.'),
- ('after','The temperature is read after the plan is made.','It runs after the optimisation, not inside it.')]),
+ ('hat','A rabbit jumps out of a hat with two thermometers for ears.','A simple climate model: emissions in, temperature out.'),
+ ('same','Two penguins, one in a blue cap and one in a red cap, hold the same thermometer.','It does for MESSAGEix what Hector does for GCAM.'),
+ ('after','A tortoise carries a thermometer and arrives after the plan is already on the finish line.','It runs after the optimisation, not inside it.')]),
 ('ixmp','ixmp','The library','The cellar of the tower.','<b>ix</b> <b>m</b>odelling <b>p</b>latform: the shelves.',[
- ('shelf','Shelves packed with every plan ever made.','Stores the data, scenarios and results.'),
- ('three','Every book has three lines on its cover.','A scenario is known by model name, scenario name and version.'),
- ('clone','Photocopy the camel before you draw on it.','Clone a scenario before you change it.')]),
+ ('shelf','Books hang upside down in a cave like sleeping bats. One opens its eyes.','Stores the data, scenarios and results.'),
+ ('three','A pink book wears three hats, one on top of the other.','A scenario is known by model name, scenario name and version.'),
+ ('clone','Hisab walks into a photocopier, and blue, green and yellow camels come out.','Clone a scenario before you change it.')]),
 ]
-def img(k): return svg(140,110,I[k],'mi','memory picture')
+import sys as _s; _s.modules.setdefault('figs',_s.modules[__name__])
+from pics import P as I,eyes,smile
+def img(k): return svg(140,110,I[k],'mi',SCN[k])
 NM={m[0]:m for m in MEM}
+SCN={i:sc for m in MEM for i,sc,_ in m[5]}
 def palace(key):
     m=NM[key]; big=len(m[5])>3
     return f'<section class="palace {"big" if big else ""}" id="mem-{key}"><h3>{m[2]}: remember {m[1]}</h3><p class="hook">{m[4]} {m[3]}</p><ol>'+''.join(f'<li>{img(i)}<div><p class="sc">{s}</p><p class="ft">{f}</p></div></li>' for i,s,f in m[5])+'</ol></section>'
@@ -252,3 +203,26 @@ F={
 'iter':lambda:svg(640,190,''.join(r_(60+i*135,150-d*1.3,90,d*1.3,f)+tx(105+i*135,136-d*1.3,str(d),16,K,b=800)+tx(105+i*135,170,s,14,S,b=600) for i,(d,s,f) in enumerate([(100,'start',S),(80,'round 1',B),(72.3,'round 2',B),(72.9,'round 3',G)]))),
 'tree':lambda:dia(640,330,{'q':(250,34,420,48,'Is it about long-term, linked systems?',S),'n':(555,130,160,62,'Use a local or sector model',TS),'w':(250,130,300,48,'What kind of question is it?',A),'g':(120,222,210,48,'What will people do?',TB),'m':(400,222,210,48,'What is cheapest?',TG),'g2':(120,300,210,48,'GCAM',B),'m2':(400,300,210,48,'MESSAGEix',G)},[('q','n','no',{'dx':22}),('q','w','yes',{'dx':-24,'dy':0}),('w','g',''),('w','m',''),('g','g2',''),('m','m2','')]),
 }
+
+# --- picture book ------------------------------------------------------------
+KEEP={'tag'}   # the $ on the coins
+def nw(x,k=None): return x if k in KEEP else re.sub(r'<text .*?</text>','',x)
+def bare(k): return svg(140,110,nw(I[k],k),'mi','memory picture')
+def scene(n): return re.sub(r'<text .*?</text>','',SC[n]) if n!=13 else SC[n]
+STORY={1:'One private choice joins the economy, energy, land, water and climate.',2:'Five wheels on one chain: turn one and the others move.',3:'Models differ in how far their headlights reach.',4:'In the souq, prices move until supply equals demand.',5:'Same prices, different choices: everyone sells some.',6:'Old machines stay beside new ones, so change is slow.',7:'Wheat, forest, fuel and water share one piece of land.',8:'Rain becomes river. Xanthos counts it and Tethys shares it out.',9:'Demeter paints the field and Hector watches the heat.',10:'In the tower, one planner looks for the cheapest corner of what is allowed.',11:'From the plant to the lamp: an energy system, brick by brick.',12:'The planner has four telephones: economy, land, air and climate.',13:'Souq or tower? Ask what kind of question you have.'}
+# new pictures that appear nowhere in the book, used only for the "which one did you see?" test
+L=[sk('#8ac926')+p_('M30 46Q70 -10 110 46Z',R)+p_('M70 40V96Q70 106 60 100',st=K,sw=4)+at(40,50,.5,camel())+eyes(52,26,20,6),
+ sk('#e63946')+r_(38,30,64,60,B,30)+p_('M102 44Q126 50 102 72',st=B,sw=8)+p_('M56 22q-6 -8 0 -16M76 22q-6 -8 0 -16',st=S,sw=4)+eyes(58,54,20,8)+smile(58,70,20),
+ sk('#3a0ca3')+p_('M70 6L92 40V80H48V40Z',W)+p_('M48 60L30 90H48ZM92 60L110 90H92Z',R)+c_(70,46,9,B)+p_('M58 84L70 108L82 84Z',Y)+eyes(64,58,12,4,0,2),
+ sk('#ff9e00')+c_(70,56,34,'#7ab648')+c_(108,40,12,'#7ab648')+p_('M44 82v14M96 82v14',st='#7ab648',sw=9)+p_('M50 40L70 56L92 42M70 56V88',st=G,sw=4)+eyes(60,34,18,6),
+ sk('#00b4d8')+r_(24,20,92,70,A,6)+r_(32,28,60,54,'#22335c',4)+c_(104,40,5,W)+c_(104,60,5,W)+p_('M56 20L40 2M84 20L100 2',st=K,sw=4)+eyes(48,44,24,8,0,2),
+ sk('#f72585')+p_('M20 72H120L104 98H36Z','#7a4e22')+p_('M68 66V10L112 62Z',W)+p_('M62 66V20L30 62Z',R)+eyes(52,82,20,6),
+ sk('#2ec4b6')+p_('M30 90L60 20L76 26L46 96Z',Y)+p_('M30 90L46 96L30 106Z',K)+p_('M60 20L64 10L80 16L76 26Z',R)+eyes(48,44,12,5),
+ sk('#7b2cbf')+c_(46,46,20,'none',f'stroke="{G}" stroke-width="9"')+p_('M60 60L112 98M96 86l10 -12M108 94l8 -10',st=G,sw=9)+eyes(40,42,12,4.5),
+ sk('#ffd60a')+r_(22,44,96,50,R,4)+r_(62,44,16,50,Y)+p_('M70 44Q40 10 38 30T70 44Q100 10 102 30T70 44Z',Y)+eyes(56,62,24,7)+smile(60,78,18),
+ sk('#d00000')+p_('M92 18A42 42 0 1 0 112 84A34 34 0 1 1 92 18Z','#ffe58a')+''.join(c_(x,y,3,W) for x,y in [(98,40),(118,56),(24,20)])+eyes(82,58,12,4.5),
+ sk('#4361ee')+r_(20,58,100,14,A,4)+p_('M32 72V100M108 72V100M32 58V22M108 58V22M32 30H108',st=A,sw=8)+eyes(56,42,22,7),
+ sk('#ff6d00')+p_('M20 90V60Q70 -6 120 60V90H100V66Q70 26 40 66V90Z',S)+p_('M0 92Q35 82 70 92T140 92V110H0Z',B)+eyes(54,34,22,7),
+ sk('#006d77')+c_(54,50,26,W,f'stroke="{K}" stroke-width="7"')+p_('M74 70L104 100',st=K,sw=12)+eyes(46,46,16,6),
+ sk('#9ef01a')+p_('M70 96Q14 56 30 30T70 34Q94 6 110 30T70 96Z',R)+eyes(56,42,24,8)+smile(58,60,22)]
+def lures(): return ''.join(svg(140,110,x,'mi','picture') for x in L)

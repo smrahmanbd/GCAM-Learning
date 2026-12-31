@@ -46,3 +46,9 @@ button,select{font:600 16.5px Overpass,Arial,sans-serif;min-height:44px;padding:
 .print .walk h3,.print .walk p{break-after:avoid}
 .print .palace:not(.big){margin:11px 0;padding-top:7px}.print .palace:not(.big) .mi{height:27mm}.print .palace:not(.big) .hook{margin:2px 0 7px}
 .note{max-width:800px;margin:0 auto;padding:0 18px;color:var(--s);font-size:15.5px}
+.pp{display:grid;grid-template-columns:1fr 124px;gap:20px;align-items:center;margin:0 0 1em}.pp p{margin:0}.pp .mi{width:124px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-items:start}.wall.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.pc summary{list-style:none;cursor:pointer}.pc summary::-webkit-details-marker{display:none}.pc>div{padding:10px 2px}.pc h3{font-size:17px}.pc p{margin:4px 0;font-size:16px}.pc[open] summary{outline:4px solid var(--y);outline-offset:-1px;border-radius:9px}.pl{margin:1.6em 0 .6em}
+.stage{max-width:560px;margin:auto}.stage svg{max-height:58vh}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair button{padding:8px}.ctl select{display:block;width:100%;margin-top:6px}
+@media(max-width:480px){.pp{grid-template-columns:1fr 92px;gap:14px}.pp .mi{width:92px}.wall:not(.big){grid-template-columns:1fr 1fr}}
+.print .pp{grid-template-columns:1fr 25mm;gap:5mm;margin-bottom:.7em;break-inside:avoid}.print .pp .mi{width:25mm}
+.mi{border-radius:8%/10%;overflow:hidden}

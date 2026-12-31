@@ -3,13 +3,14 @@
 **Integrated assessment models, from the souq to the tower.** A short, visual graduate book on GCAM, its companion models and MESSAGEix.
 
 - **Web book:** https://smrahmanbd.github.io/GCAM-Learning/iam-book/ (or open `index.html`)
-- **Print edition:** [`follow-one-car.pdf`](follow-one-car.pdf), 90 pages including the cover
+- **Print edition:** [`follow-one-car.pdf`](follow-one-car.pdf), 94 pages including the cover
 
 ## What is inside
 
 - 13 chapters in five parts: principles, GCAM core, GCAM companion models, MESSAGEix and its family, choosing and using
 - 13 small interactive models and exercises
 - A memory walk: 49 pictures for the core facts of 13 models, with a trainer that brings back the ones you miss
+- A picture book (`pictures.html`) with almost no words, a recognition test after Standing, Conezio and Haber (1970), and `follow-one-car-pictures.pdf` for class
 - An optional web page on neuro-linguistic programming (NLP), kept apart from the core book because it is not well tested
 - 52 quiz questions, a project brief, an equation sheet, a glossary and references
 
@@ -21,11 +22,12 @@ Stage 1, the core book, is complete. The optional deep dives for researchers (ge
 
 ## Editing
 
-Text is in `content/`, drawings and memory pictures in `figs.py`, interactives in `assets/js/book.js`. Then run:
+Text is in `content/`, drawings in `figs.py`, memory pictures in `pics.py`, interactives in `assets/js/book.js`. Then run:
 
 ```
 pip install markdown pypdf playwright
 python3 build.py          # web pages
+python3 build.py --slides # picture slides
 python3 build.py --pdf    # web pages and PDF (uses Google Chrome)
 ```
 
