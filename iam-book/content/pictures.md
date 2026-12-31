@@ -3,7 +3,7 @@
 In 1970, Lionel Standing, Jerry Conezio and Ralph Haber showed people **2,560 photographs**, about ten seconds each. Up to three days later, they showed pairs of pictures, one old and one new, and asked which had been seen before. People were right more than **90%** of the time.
 
 :::trap Recognising is not understanding
-In that experiment people only had to say "I have seen this one". Nobody asked what the picture *meant*. You can recognise all 62 pictures in this book and still not be able to explain GCAM.
+In that experiment people only had to say "I have seen this one". Nobody asked what the picture *meant*. You can recognise all 70 pictures in this book and still not be able to explain GCAM.
 
 <span class="ask">Ask: How do we know?</span>
 :::

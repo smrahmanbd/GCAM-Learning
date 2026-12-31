@@ -5,6 +5,20 @@ TY,TG,TB,TR,TS='#fff0c2','#d8eee0','#d9e7f8','#fbdcdf','#ececea'
 INK={Y:K,TY:K,TG:K,TB:K,TR:K,TS:K,W:K}
 e=html.escape
 def svg(w,h,x,cls='',label=''): return f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(label)}">{x}</svg>'
+def rough(s):
+    """Redraw every box of a diagram with two loose pen lines. Curves that carry data are left exact."""
+    import random; rg=random.Random(len(s)); n=s.count('<rect')
+    def one(m):
+        a=dict(re.findall(r'([\w-]+)="([^"]*)"',m[0])); x,y,w,h=[float(a.get(k,0)) for k in('x','y','width','height')]; f=a.get('fill',K)
+        if w<16 or h<14 or n>40 or f=='none' or 'opacity' in m[0]: return m[0]
+        j=lambda q=2.2:rg.uniform(-q,q)
+        def loop(q,o=0):
+            P=[(x-o,y-o),(x+w+o,y-o),(x+w+o,y+h+o),(x-o,y+h+o)]; P=[(u+j(q),v+j(q)) for u,v in P]; d=f'M{P[0][0]:.1f} {P[0][1]:.1f}'
+            for i in range(4):
+                (u,v),(u2,v2)=P[i],P[(i+1)%4]; d+=f'Q{(u+u2)/2+j(q*1.3):.1f} {(v+v2)/2+j(q*1.3):.1f} {u2+(j(q) if i==3 else 0):.1f} {v2+(j(q) if i==3 else 0):.1f}'
+            return d
+        return f'<path d="{loop(1.5)}Z" fill="{f}"/><path d="{loop(1.8,.5)}" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round"/><path d="{loop(2.6,1)}" fill="none" stroke="{K}" stroke-width="1" stroke-linecap="round" opacity=".7"/>'
+    return re.sub(r'<rect [^>]*/>',one,s)
 def tx(x,y,s,sz=15,c=K,an='middle',b=400,wd=None):
     L=[]
     for part in str(s).split('|'):
@@ -101,7 +115,7 @@ MEM=[
 ('tethys','Tethys','The taps','In Greek myth, Tethys is the mother of the rivers. She shares out the water.','<b>Tethys</b> feeds her river children, one by one.',[
  ('pour','An elephant sprays one trunkful into hundreds of tiny cups.','Splits GCAM’s regional water demand into monthly 0.5 degree cells.'),
  ('taps','A cow with six coloured taps where the milk should be.','Six sectors: homes, electricity, irrigation, livestock, manufacturing, mining.'),
- ('proxy','Water drops in yellow shoes chase footprints.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
+ ('proxy','Water drops in yellow shoes follow a trail of footprints.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
 ('demeter','Demeter','The field','In Greek myth, Demeter is the goddess of the harvest.','<b>Demeter</b> looks after the field.',[
  ('paint','A corn cob with wild hair paints a field, square by square.','Turns GCAM’s regional land totals into a detailed grid map.'),
  ('full','Corn cobs are packed so tightly that the box cracks. One jumps next door with a suitcase.','Intensify existing cells first, then expand to new ones.'),
@@ -127,7 +141,7 @@ MEM=[
  ('buffet','A blender whirls a tree, a cow and two farms together.','An emulator: MESSAGEix blends land pathways worked out in advance.'),
  ('encore','A cow in a red dress sings opera under the last spotlight.','The full GLOBIOM runs once more with the final bioenergy demand and carbon price.')]),
 ('gains','GAINS','The nose','The yellow telephone.','Clean air <b>GAINS</b> you years.',[
- ('nose','A giant nose on two legs sniffs purple smoke.','Covers air pollutants as well as greenhouse gases.'),
+ ('nose','A giant nose with glasses and a moustache sniffs purple smoke.','Covers air pollutants as well as greenhouse gases.'),
  ('labels','A muddy pink pig-car wears a label on its roof.','Gives emission factors for each technology.'),
  ('lungs','A butterfly whose wings are a pair of lungs.','Can run afterwards to estimate air quality and health effects.')]),
 ('magicc','MAGICC','The hat','The blue telephone.','<b>MAGICC</b> pulls a thermometer from a hat.',[
@@ -139,44 +153,28 @@ MEM=[
  ('three','A pink book wears three hats, one on top of the other.','A scenario is known by model name, scenario name and version.'),
  ('clone','Hisab walks into a photocopier, and blue, green and yellow camels come out.','Clone a scenario before you change it.')]),
 ]
-import sys as _s; _s.modules.setdefault('figs',_s.modules[__name__])
-from pics import P as I,eyes,smile
-def img(k): return svg(140,110,I[k],'mi',SCN[k])
+pic_=lambda f,alt,cls='mi',w=840,h=660: f'<img class="{cls}" src="assets/img/{f}.jpg" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy">'
+def img(k): return pic_(k,SCN[k])
 NM={m[0]:m for m in MEM}
-SCN={i:sc for m in MEM for i,sc,_ in m[5]}
+SCN={i:sc for m in MEM for i,sc,f in m[5]}
 def palace(key):
     m=NM[key]; big=len(m[5])>3
     return f'<section class="palace {"big" if big else ""}" id="mem-{key}"><h3>{m[2]}: remember {m[1]}</h3><p class="hook">{m[4]} {m[3]}</p><ol>'+''.join(f'<li>{img(i)}<div><p class="sc">{s}</p><p class="ft">{f}</p></div></li>' for i,s,f in m[5])+'</ol></section>'
 
-# --- chapter scenes, 640 x 230 ---------------------------------------------
-def scn(bg,x,l): return svg(640,230,r_(0,0,640,230,bg)+x,'scene',l)
-skyline=''.join(r_(x,170-h,w,h,f) for x,w,h,f in [(20,40,60,'#d99a00'),(66,30,96,'#e8b024'),(102,44,48,'#d99a00'),(470,36,80,'#d99a00'),(512,50,120,'#e8b024'),(568,40,56,'#d99a00')])+p_('M530 50L537 14L544 50Z','#e8b024')
-road=r_(0,170,640,60,'#3a3b40')+p_('M0 200H640',st=Y,sw=4).replace('/>',' stroke-dasharray="26 20"/>')
-SC={
-1:scn(Y,skyline+road+at(210,112,5.4,car(R))+at(370,100,.95,camel())+c_(330,54,26,W),'A red car and a camel on a road in front of a city'),
-2:scn('#cfe6f7',r_(0,190,640,40,'#d9b36a')+''.join(c_(110+i*105,105,46,f)+(p_(f'M{156+i*105} 105H{170+i*105}',st=K,sw=8)) *(i<4) for i,f in enumerate([S,Y,'#3f9a4c',B,R]))+at(94,82,1.5,c_(10,14,13,W)+tx(10,14,'$',19,K,b=800))+p_('M220 74L200 110H214L206 138L232 98H218L226 74Z',K)+at(300,78,1,tree(W))+at(405,82,1,drop(W))+at(520,72,1,r_(4,0,12,44,W,6)+c_(10,48,11,W)+r_(7,14,6,32,K))+at(10,140,.7,camel()),'Five linked wheels for economy, energy, land, water and climate'),
-3:scn('#1d2b50',''.join(c_(x,y,2,W) for x,y in [(40,30),(130,50),(260,24),(390,40),(600,30),(500,60)])+p_('M0 230L250 110H390L640 230Z','#3a3b40')+p_('M320 226V190M320 172V150M320 140V126',st=Y,sw=5)+p_('M150 200L300 116H345L330 210Z','#ffe58a','',0).replace('/>',' opacity=".5"/>')+at(70,146,4.6,car(R))+at(430,96,1.1,camel())+c_(560,46,20,'#ffe58a'),'A car whose headlights reach only part of a long night road'),
-4:scn('#ffe1a8',r_(0,190,640,40,'#d9b36a')+''.join(p_(f'M{x} 190V96H{x+130}V190',st=A,sw=8)+p_(f'M{x-10} 96L{x+10} 60H{x+120}L{x+140} 96Z',f)+''.join(c_(x+22+i*22,150,11,g) for i,g in enumerate([R,'#f08a24',Y,'#3f9a4c'])) for x,f in [(36,R),(476,B)])+at(262,58,1.05,p_('M55 10V120M20 124H90M4 30H106',st=K,sw=7)+p_('M4 30L-14 70H22ZM106 30L88 70H124Z',R)+c_(55,10,9,B)),'Two market stalls with a large balance scale between them'),
-5:scn(Y,road+at(14,106,6,car(R))+at(240,106,6,car(W))+at(466,106,6,car(B))+at(196,60,1.15,man(G))+tx(219,38,'?',42,K,b=800),'A buyer choosing between three cars'),
-6:scn('#f29f3d',p_('M60 190Q92 110 78 46H172Q158 110 190 190ZM205 190Q232 120 222 70H290Q280 120 306 190Z','#fff')+''.join(p_(f'M{x} 190V70',st=K,sw=8)+p_(f'M{x} 70V10M{x} 70L{x+52} 100M{x} 70L{x-52} 100',st=K,sw=8) for x in (420,560))+r_(0,190,640,40,'#7a3b10')+p_('M100 34q-14 -12 0 -22M140 36q-14 -14 0 -28',st=W,sw=8),'Old cooling towers standing beside new wind turbines'),
-7:scn('#bfe0f5',p_('M0 120Q160 70 320 110T640 100V230H0Z','#7fb344')+p_('M0 230V170L210 130L260 230ZM330 230L300 126L470 112L560 230Z',Y)+''.join(at(480+i%4*36,60+i//4*34,1,tree()) for i in range(8))+p_('M250 230Q240 170 290 130T300 100',st=B,sw=16)+at(120,96,.9,camel()),'Fields, forest and a river sharing one landscape'),
-8:scn(B,p_('M0 230L130 70L230 170L350 34L640 230Z','#083a78')+p_('M350 34Q316 110 370 140T350 230H520Q490 170 420 142T350 34Z','#7cc4f5')+''.join(at(x,y,.8,drop()) for x,y in [(40,14),(120,6),(210,40),(470,18),(560,40)])+at(538,140,.9,camel()),'Rain, mountains and a widening river'),
-9:scn('#dff0c8',at(24,30,1,grid(9,6,29,['#3f9a4c','#a7d06a',Y,'#3f9a4c','#e0c070','#7ab648',Y]))+c_(470,250,150,B)+p_('M390 190Q440 130 500 158T560 210 500 236 390 236Z','#3f9a4c')+c_(470,250,172,'none',f'stroke="{R}" stroke-width="7" opacity=".7"')+c_(470,250,194,'none','stroke="#e8762c" stroke-width="6" opacity=".45"'),'A field drawn as a grid beside a warming globe'),
-10:scn(G,p_('M150 210L90 90L230 30L400 60L450 160L330 210Z',Y)+p_('M60 130L420 226',st=W,sw=5).replace('/>',' stroke-dasharray="12 9"/>')+c_(330,210,12,R)+at(500,60,1.9,man(B,'M20 30L2 22M20 30L36 42'))+c_(500,96,13,Y,f'stroke="{A}" stroke-width="3"'),'A planner studying the shape of all allowed plans'),
-11:scn('#22335c',''.join(r_(70+i*0,30+i*36,0,0,K) for i in range(1))+r_(0,196,640,34,'#141f3b')+r_(40,120,90,76,S)+p_('M56 120V70H76V120M94 120V54H114V120',S)+p_('M170 196V70M160 84H200M160 104H200M330 196V70M320 84H360M320 104H360',st=W,sw=5)+p_('M130 130Q170 90 170 86Q250 130 330 86Q400 120 430 130',st=Y,sw=4)+''.join(r_(x,196-h,56,h,'#4f6aa8')+''.join(r_(x+10+j%2*22,196-h+12+j//2*24,13,13,'#ffe58a') for j in range(4)) for x,h in [(430,84),(496,110),(562,72)]),'A power plant wired to a small town at night'),
-12:scn('#dfe6f3',r_(250,20,140,210,G,6)+''.join(r_(270+j*38,40+i*46,24,28,'#ffe58a') for i in range(4) for j in range(3))+''.join(at(x,y,1.5,phone(f)) for x,y,f in [(50,30,R),(50,140,'#3f9a4c'),(510,30,Y),(510,140,B)])+''.join(p_(d,st=K,sw=4) for d in ['M130 62Q190 62 250 90','M130 176Q190 176 250 150','M510 62Q450 62 390 90','M510 176Q450 176 390 150']),'A tower linked by four telephone lines'),
-13:scn('#ececea',p_('M320 230V150M320 158Q320 90 190 78M320 158Q320 90 450 78',st='#3a3b40',sw=42)+r_(30,20,190,60,B,8)+tx(125,50,'GCAM',30,W,b=800)+r_(410,20,205,60,G,8)+tx(512,50,'MESSAGEix',28,W,b=800)+at(272,140,.98,camel()),'A camel at a fork in the road between two signs'),
-}
-cover=svg(560,796,r_(0,0,560,796,Y)+c_(400,250,86,'#fff2c0')+p_('M0 470Q140 400 290 446T560 430V796H0Z','#e8a820')+p_('M0 540Q200 470 560 540V796H0Z','#c98a3c')
- +''.join(p_(f'M{x} 520V430H{x+62}V520',st='#7a4e22',sw=5)+p_(f'M{x-7} 430L{x+8} 398H{x+54}L{x+69} 430Z',f) for x,f in [(22,R),(98,B),(174,G)])
- +r_(424,300,84,236,G)+p_('M416 300L466 250L516 300Z','#004a33')+''.join(r_(438+j*32,322+i*48,20,26,'#ffe58a') for i in range(4) for j in range(2))+p_('M452 246L506 222',st=K,sw=9)
- +p_('M190 796L276 560H318L470 796Z','#3a3b40')+p_('M300 590V606M304 626V650M312 676V712M322 740V790',st=Y,sw=6)+at(214,636,5.2,car(R))+at(392,560,1.5,camel('#7a4a18')),'cover','A road leads a red car towards a souq on the left and a green tower on the right')
+cover='<img src="assets/img/cover.jpg" alt="A road leads a red car and a camel towards a market on the left and a green tower on the right" width="900" height="1280">'
 
 # --- teaching figures ------------------------------------------------------
+def _hand():
+    f=[(258,-52,140),(262,-14,176),(301,-3,196),(341,8,180),(382,20,146)]; P='M240 262Q238 236 262 236L382 236Q402 238 400 262L394 318Q390 346 362 346L276 346Q250 346 246 318Z'
+    d=[f'M{x} 272Q{x+h*.5*math.sin(math.radians(a))+3:.0f} {270-h*.5*math.cos(math.radians(a)):.0f} {x+(h-18)*math.sin(math.radians(a)):.0f} {270-(h-18)*math.cos(math.radians(a)):.0f}' for x,a,h in f]
+    ln=lambda c,w:''.join(f'<path d="{q}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>' for q in d)
+    nails=''.join(f'<path d="M{x+(h-24)*math.sin(math.radians(a))-7:.0f} {270-(h-24)*math.cos(math.radians(a)):.0f}q7 -13 14 0" fill="none" stroke="{K}" stroke-width="1.8" stroke-linecap="round"/>' for x,a,h in f)
+    return ln(K,41)+f'<path d="{P}" fill="#d99a66" stroke="{K}" stroke-width="5"/>'+ln('#d99a66',36)+f'<path d="M268 292Q320 268 372 288M276 316Q316 300 330 330" fill="none" stroke="#8a5a33" stroke-width="2.4" stroke-linecap="round"/>'+nails
+HAND=_hand()
 sg=lambda x:1/(1+math.exp(-x)); rng=lambda a,b,n=80:[a+(b-a)*i/n for i in range(n+1)]
 F={
 'five':lambda:dia(640,330,{'e':(320,34,150,50,'Economy',S),'n':(545,130,130,50,'Energy',Y),'l':(480,290,140,50,'Land and food',G),'w':(160,290,130,50,'Water',B),'c':(95,130,130,50,'Climate',R)},[('e','n','more travel',{'dx':52,'dy':-6}),('n','l','fuel crops',{'dx':48,'dy':4}),('w','l','irrigation',{'dy':14}),('n','c','CO₂'),('n','w','cooling',{'dx':36,'dy':14}),('c','w','rain and heat',{'dx':-58,'dy':4}),('c','e','damage',{'dx':-40,'dy':-6}),('l','c','forest carbon',{'dx':-62,'dy':-22})],'Five linked systems'),
-'hand':lambda:svg(640,350,r_(226,232,186,112,'#c98a5c',34)+''.join(f'<g transform="rotate({a} {x} 270)">'+r_(x-18,270-h,36,h,'#c98a5c',18)+'</g>' for x,h,a in [(250,140,-52),(256,176,-14),(299,196,-3),(342,180,8),(384,146,20)])+''.join(tx(x,y,s,17,K,an,800)+tx(x,y+21,d,13.5,S,an) for x,y,an,s,d in [(126,166,'end','If what?','the assumption'),(196,84,'end','Who decides?','people or a planner'),(288,24,'middle','Compared with what?','the other case'),(384,82,'start','How do we know?','data, tests, sources'),(452,140,'start','Where and when?','which place, which year')]),label='A hand with five questions'),
+'hand':lambda:svg(640,350,HAND+''.join(tx(x,y,s,17,K,an,800)+tx(x,y+21,d,13.5,S,an) for x,y,an,s,d in [(126,166,'end','If what?','the assumption'),(196,84,'end','Who decides?','people or a planner'),(288,24,'middle','Compared with what?','the other case'),(384,82,'start','How do we know?','data, tests, sources'),(452,140,'start','Where and when?','which place, which year')]),label='A hand with five questions'),
 'types':lambda:svg(640,150,box(0,20,300,110,'Detailed process models|GCAM, MESSAGEix|How do we get there?',B)+box(340,20,300,110,'Cost-benefit models|DICE|How far should we go?',A)),
 'chain':lambda:flow([('Emissions',S),('Carbon in the air',A),('Trapped heat|(forcing)','#d9541e'),('Temperature',R)],'Climate chain'),
 'loops':lambda:dia(640,250,{'r':(130,60,150,50,'Charging points',Y),'e':(130,190,150,50,'Electric cars',B),'p':(500,60,150,50,'Petrol price',A),'d':(500,190,150,50,'Petrol use',R)},[('r','e','more',{'bend':-.35,'dx':34,'dy':0}),('e','r','more',{'bend':-.35,'dx':-34,'dy':0}),('p','d','less use',{'bend':-.35,'dx':50,'dy':0}),('d','p','higher price',{'bend':-.35,'dx':-62,'dy':0})],'A reinforcing and a balancing loop'),
@@ -195,7 +193,7 @@ F={
 'dem':lambda:svg(640,210,''.join(at(x,10,1,''.join(r_(i%6*26,i//6*26,24,24,'#3f9a4c' if i%6>3 else '#cfe3a0')+(r_(i%6*26,i//6*26+24*(1-f[i]),24,24*f[i],Y) if f[i] else '') for i in range(36)))+tx(x+78,188,s,14.5,K,b=600) for x,s,f in [(0,'Before',[.5 if i%6<2 and i//6<3 else 0 for i in range(36)]),(236,'Fill existing cells',[1 if i%6<2 and i//6<3 else 0 for i in range(36)]),(472,'Then spread next door',[1 if i%6<2 and i//6<3 else (.6 if i in (2,8,14,18,19) else 0) for i in range(36)])])+arr(166,88,226,88)+arr(402,88,462,88)),
 'hec':lambda:dia(640,260,{'f':(90,44,150,50,'Fossil fuels',S),'d':(90,200,150,50,'Cleared land',A),'a':(320,120,170,60,'Atmosphere|1 box',R),'l':(550,44,160,50,'Land: 3 boxes',G),'o':(550,200,160,50,'Ocean: 4 boxes',B)},[('f','a','10',{'dx':10}),('d','a','1',{'dx':10,'dy':20}),('a','l','3.5'),('a','o','3',{'dy':22})]),
 'pipe':lambda:dia(640,190,{'m':(80,40,140,54,'moirai|land data',A),'r':(80,140,140,54,'Energy, people,|other data',TS),'g':(280,90,130,60,'gcamdata',Y),'x':(440,90,90,50,'XML files',TS),'c':(575,90,110,60,'GCAM',B)},[('m','g',''),('r','g',''),('g','x',''),('x','c','')]),
-'feas':lambda:svg(640,330,p_('M70 20V280H620',st=K,sw=3)+p_('M250 280L70 100V20H620V280Z',TG)+p_('M70 100L250 280',st=B,sw=4)+p_('M70 190H620',st=R,sw=4)+p_('M160 190H620V20H70V100Z','#bfe3cd')+p_('M100 60L320 280M60 76L268 284',st=A,sw=3).replace('/>',' stroke-dasharray="9 7"/>',1)+c_(160,190,10,K)+tx(176,212,'cheapest plan',15.5,K,'start',800)+tx(400,96,'every plan here is allowed',16,G,b=600)+tx(520,206,'emission limit',14.5,R,b=600)+tx(118,262,'too little',14,B,'middle',600)+tx(340,306,'Gas used',15,K,b=600)+f'<g transform="translate(36 150) rotate(-90)">{tx(0,0,"Clean power used",15,K,b=600)}</g>'),
+'feas':lambda:svg(640,330,p_('M70 20V280H620',st=K,sw=3)+p_('M250 280L70 100V20H620V280Z',TG)+p_('M70 100L250 280',st=B,sw=4)+p_('M70 190H620',st=R,sw=4)+p_('M160 190H620V20H70V100Z','#bfe3cd')+p_('M100 60L320 280M60 76L268 284',st=A,sw=3).replace('/>',' stroke-dasharray="9 7"/>',1)+c_(160,190,10,K)+tx(176,212,'cheapest plan',15.5,'#18191d','start',800)+tx(400,96,'every plan here is allowed',16,G,b=600)+tx(520,206,'emission limit',14.5,R,b=600)+tx(118,262,'too little',14,B,'middle',600)+tx(340,306,'Gas used',15,K,b=600)+f'<g transform="translate(36 150) rotate(-90)">{tx(0,0,"Clean power used",15,K,b=600)}</g>'),
 'merit':lambda:svg(640,190,''.join(tx(150,36+i*56,s,15,K,'end',600)+''.join(r_(170+x*4.5,16+i*56,w*4.5-2,40,f)+tx(170+(x+w/2)*4.5,36+i*56,t,14.5,INK.get(f,W),b=600) for x,w,f,t in R_) for i,(s,R_) in enumerate([('No limit',[(0,30,G,'wind 30'),(30,70,K,'coal 70')]),('Limit 50 Mt',[(0,30,G,'wind 30'),(30,36.7,K,'coal 37'),(66.7,33.3,A,'gas 33')]),('Limit 28 Mt',[(0,30,G,'wind 30'),(30,70,A,'gas 70')])]))+tx(395,182,'units of electricity, out of 100',14,S)),
 'res':lambda:dia(640,290,{'co':(70,40,120,46,'Coal mine',K),'wi':(70,130,120,46,'Wind',G),'pp':(230,40,120,46,'Coal plant',K),'wt':(230,130,120,46,'Wind turbine',G),'gr':(390,85,110,50,'Grid',Y),'bu':(550,40,120,46,'Lamp',Y),'ev':(550,130,120,46,'Electric car',B)},[('co','pp',''),('wi','wt',''),('pp','gr',''),('wt','gr',''),('gr','bu',''),('gr','ev','')]).replace('</svg>',''.join(tx(x,210,s,14,S,b=600) for x,s in [(70,'resource, primary'),(230,'becomes secondary'),(390,'becomes final'),(550,'becomes useful')])+tx(320,252,'Read it left to right: every arrow is a commodity, every box is a technology.',14.5,K)+'</svg>'),
 'grow':lambda:plot([{'p':[(0,0),(1,6.1),(2,15.9),(3,31.8),(4,57.3),(5,98.4)],'c':G}],'Five-year period','Most wind allowed',(0,5),(0,110),[(i,str(i)) for i in range(6)],[(0,'0'),(50,'50'),(100,'100')],[(1,6.1,'6',0,-20,'middle'),(2,15.9,'16',0,-20,'middle'),(3,31.8,'32',-6,-18,'middle'),(4,57.3,'57',-8,-18,'middle'),(5,98.4,'98',-14,-12,'middle')],label='Growth limit'),
@@ -205,24 +203,9 @@ F={
 }
 
 # --- picture book ------------------------------------------------------------
-KEEP={'tag'}   # the $ on the coins
-def nw(x,k=None): return x if k in KEEP else re.sub(r'<text .*?</text>','',x)
-def bare(k): return svg(140,110,nw(I[k],k),'mi','memory picture')
-def scene(n): return re.sub(r'<text .*?</text>','',SC[n]) if n!=13 else SC[n]
-STORY={1:'One private choice joins the economy, energy, land, water and climate.',2:'Five wheels on one chain: turn one and the others move.',3:'Models differ in how far their headlights reach.',4:'In the souq, prices move until supply equals demand.',5:'Same prices, different choices: everyone sells some.',6:'Old machines stay beside new ones, so change is slow.',7:'Wheat, forest, fuel and water share one piece of land.',8:'Rain becomes river. Xanthos counts it and Tethys shares it out.',9:'Demeter paints the field and Hector watches the heat.',10:'In the tower, one planner looks for the cheapest corner of what is allowed.',11:'From the plant to the lamp: an energy system, brick by brick.',12:'The planner has four telephones: economy, land, air and climate.',13:'Souq or tower? Ask what kind of question you have.'}
-# new pictures that appear nowhere in the book, used only for the "which one did you see?" test
-L=[sk('#8ac926')+p_('M30 46Q70 -10 110 46Z',R)+p_('M70 40V96Q70 106 60 100',st=K,sw=4)+at(40,50,.5,camel())+eyes(52,26,20,6),
- sk('#e63946')+r_(38,30,64,60,B,30)+p_('M102 44Q126 50 102 72',st=B,sw=8)+p_('M56 22q-6 -8 0 -16M76 22q-6 -8 0 -16',st=S,sw=4)+eyes(58,54,20,8)+smile(58,70,20),
- sk('#3a0ca3')+p_('M70 6L92 40V80H48V40Z',W)+p_('M48 60L30 90H48ZM92 60L110 90H92Z',R)+c_(70,46,9,B)+p_('M58 84L70 108L82 84Z',Y)+eyes(64,58,12,4,0,2),
- sk('#ff9e00')+c_(70,56,34,'#7ab648')+c_(108,40,12,'#7ab648')+p_('M44 82v14M96 82v14',st='#7ab648',sw=9)+p_('M50 40L70 56L92 42M70 56V88',st=G,sw=4)+eyes(60,34,18,6),
- sk('#00b4d8')+r_(24,20,92,70,A,6)+r_(32,28,60,54,'#22335c',4)+c_(104,40,5,W)+c_(104,60,5,W)+p_('M56 20L40 2M84 20L100 2',st=K,sw=4)+eyes(48,44,24,8,0,2),
- sk('#f72585')+p_('M20 72H120L104 98H36Z','#7a4e22')+p_('M68 66V10L112 62Z',W)+p_('M62 66V20L30 62Z',R)+eyes(52,82,20,6),
- sk('#2ec4b6')+p_('M30 90L60 20L76 26L46 96Z',Y)+p_('M30 90L46 96L30 106Z',K)+p_('M60 20L64 10L80 16L76 26Z',R)+eyes(48,44,12,5),
- sk('#7b2cbf')+c_(46,46,20,'none',f'stroke="{G}" stroke-width="9"')+p_('M60 60L112 98M96 86l10 -12M108 94l8 -10',st=G,sw=9)+eyes(40,42,12,4.5),
- sk('#ffd60a')+r_(22,44,96,50,R,4)+r_(62,44,16,50,Y)+p_('M70 44Q40 10 38 30T70 44Q100 10 102 30T70 44Z',Y)+eyes(56,62,24,7)+smile(60,78,18),
- sk('#d00000')+p_('M92 18A42 42 0 1 0 112 84A34 34 0 1 1 92 18Z','#ffe58a')+''.join(c_(x,y,3,W) for x,y in [(98,40),(118,56),(24,20)])+eyes(82,58,12,4.5),
- sk('#4361ee')+r_(20,58,100,14,A,4)+p_('M32 72V100M108 72V100M32 58V22M108 58V22M32 30H108',st=A,sw=8)+eyes(56,42,22,7),
- sk('#ff6d00')+p_('M20 90V60Q70 -6 120 60V90H100V66Q70 26 40 66V90Z',S)+p_('M0 92Q35 82 70 92T140 92V110H0Z',B)+eyes(54,34,22,7),
- sk('#006d77')+c_(54,50,26,W,f'stroke="{K}" stroke-width="7"')+p_('M74 70L104 100',st=K,sw=12)+eyes(46,46,16,6),
- sk('#9ef01a')+p_('M70 96Q14 56 30 30T70 34Q94 6 110 30T70 96Z',R)+eyes(56,42,24,8)+smile(58,60,22)]
-def lures(): return ''.join(svg(140,110,x,'mi','picture') for x in L)
+def bare(k): return pic_(k,'Memory picture')
+OPEN={1:'w01',2:'w02',3:'w03',4:'w04',5:'w05',6:'w_trucks',7:'w07',8:'w_cup',9:'w_pour',10:'w_paint',11:'w_fast',12:'w_weave',13:'w_line',14:'w_coin',15:'w_bikes',16:'w_shop',17:'w_suitcase',18:'w_nose',19:'w_hat',20:'w_shelf',21:'w21'}
+ALT={1:'A red car and a camel on a city road',2:'Five linked wheels for economy, energy, land, water and climate',3:'A red car at night with headlights that reach only part of the road',4:'A giant balance scale between two market stalls',5:'Three cars on stands and a camel choosing',7:'Wheat, forest, a river and a camel in one landscape',21:'A signpost with a market on one side and a tower on the other'}
+def scene(n,plain=0): return pic_(OPEN[n],'Chapter scene' if plain else ALT.get(n) or SCN[OPEN[n][2:]],'scene',1280,460)
+STORY={1:'One private choice joins the economy, energy, land, water and climate.',2:'Five wheels: turn one and the others move.',3:'Models differ in how far their headlights reach.',4:'In the souq, prices move until supply equals demand.',5:'Same prices, different choices: everyone sells some.',6:'Old machines stay beside new ones, so change is slow.',7:'Wheat, forest, fuel and water share one piece of land.',8:'Xanthos counts the water that nature gives.',9:'Tethys shares water out by place, month and sector.',10:'Demeter decides which squares of the field change.',11:'Hector turns emissions into degrees, in moments.',12:'moirai weave maps and tables into one land ledger.',13:'gcamdata cooks raw data, one small step at a time.',14:'In the tower, one planner looks for the lowest cost.',15:'Buy it, own it, use it: building an energy system.',16:'MACRO answers: at that price, we want less.',17:'GLOBIOM packs farms and forests for the planner.',18:'GAINS smells what else comes out of the chimney.',19:'MAGICC pulls the temperature out of the hat, at the end.',20:'ixmp keeps every plan safe in the cellar.',21:'Souq or tower? Ask what kind of question you have.'}
+def lures(): return ''.join(pic_(f'l{i}','Picture') for i in range(14))
