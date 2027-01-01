@@ -10,7 +10,7 @@ In that experiment people only had to say "I have seen this one". Nobody asked w
 
 Later work points to the missing piece. Memory for thousands of pictures seems to depend largely on the pictures being **meaningful** (Shoval and others, 2022), and people recall odd drawings better when they are told what the drawings show (Bower and others, 1975). So this book follows four rules:
 
-1. **One picture for one idea**: colourful, odd, in action, and as different from the others as possible.
+1. **One picture for one idea**: an ordinary object doing an unusual job, drawn with few lines and one or two clue words.
 2. **Picture and meaning together**, at the moment the idea is new.
 3. **The same picture every time** that idea returns.
 4. **Then hide the meaning** and make the reader bring it back.

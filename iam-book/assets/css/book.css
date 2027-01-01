@@ -63,3 +63,9 @@ figure svg text{font-family:"Patrick Hand",Overpass,sans-serif;letter-spacing:.0
 figure svg{overflow:visible}figure svg text[fill="#5c5f66"]{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 figure svg text[fill="#18191d"]{paint-order:stroke;stroke:#e3f3e8;stroke-width:6px;stroke-linejoin:round}
 @media screen and (max-width:620px){body:not(.print) .pp{grid-template-columns:1fr}body:not(.print) .pp .mi{width:100%}}
+body:not(.print) .mi,body:not(.print) .scene{border:2px solid var(--k)}.print .mi{border:1px solid #1a1c22;border-radius:4px}.print .scene{border:1.5px solid #1a1c22;border-bottom:0}
+body:not(.print) .pp{align-items:start}
+@media screen and (min-width:621px){body:not(.print) .pp{grid-template-columns:minmax(0,1fr) 290px;gap:28px}body:not(.print) .pp .mi{width:290px;height:auto}}
+.print .pp{grid-template-columns:minmax(0,1fr) 52mm;gap:6mm}.print .pp .mi{width:52mm;height:auto}
+.print .palace:not(.big) .mi{height:auto;width:100%}.hero{background:#ffc21a}
+@media screen and (min-width:621px){body:not(.print) .palace li{grid-template-columns:200px 1fr}}

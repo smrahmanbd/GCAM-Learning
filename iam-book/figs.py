@@ -91,67 +91,67 @@ sk=lambda f:r_(0,0,140,110,f,10)
 # --- the memory system: 13 places, 49 facts --------------------------------
 MEM=[
 ('gcam','GCAM','The souq','Many buyers and sellers. Nobody is in charge. Prices do the talking.','GCAM is a <b>G</b>iant <b>CAM</b>el market.',[
- ('flags','A camel with five coloured heads. One head sneezes and all five shake.','Five linked systems: economy, energy, land, water, climate.'),
- ('scale','An elephant and a heap of dates sit on a giant scale. A red price balloon rises and falls until it is level.','Market equilibrium: prices move until supply equals demand in every market.'),
- ('lantern','Hisab walks in the dark with a lantern on his nose. He cannot see the teeth waiting at the edge.','Dynamic-recursive: each period is solved in turn, without knowing the future.'),
- ('stairs','A winged shoe jumps up giant stairs, five dates at a time, to a green door at the top.','Five-year steps, calibrated through 2021 and usually run to 2100.'),
- ('juice','A family of juice glasses. The fat red one wears a crown, but even the tiny purple one is still on the counter.','Logit choice: cheaper options get more, but no winner takes all.'),
- ('stones','A green hand sneaks up from under the table and pushes a rock beneath the jars.','Share weights: set in calibration, they hold everything cost does not explain.'),
- ('trucks','An ancient truck with glasses, a long white beard and a walking stick. It will not retire.','Vintages: what is built keeps running for years, so change is slow.'),
- ('teeth','A crocodile grins with 32 teeth, sixteen on each side, and balances a water jar on its nose. The jar is one of 235.','32 economy and energy regions, 235 water basins, one global climate.')]),
+ ('flags','A camel stands inside a net that ties five systems together. Pull one string and every string moves.','Five linked systems: economy, energy, land, water, climate.'),
+ ('scale','Barrels on one pan, cars on the other. A red price marker moves up and down until the beam is level.','Market equilibrium: prices move until supply equals demand in every market.'),
+ ('lantern','A traveller with a torch in a tunnel. The light reaches one period. Beyond it there are only question marks.','Dynamic-recursive: each period is solved in turn, without knowing the future.'),
+ ('stairs','Someone jumps up a staircase, five years at a time, from real data in 2021 to a flag at 2100.','Five-year steps, calibrated through 2021 and usually run to 2100.'),
+ ('juice','Three measuring cylinders filled to 55, 28 and 16 percent. The cheapest is fullest, and none is empty.','Logit choice: cheaper options get more, but no winner takes all.'),
+ ('stones','A hidden hand under the table pushes one block up until it reaches the line of what really sold.','Share weights: set in calibration, they hold everything cost does not explain.'),
+ ('trucks','Three trucks drive down a falling curve. The 1990 truck is on a walking stick, still working.','Vintages: what is built keeps running for years, so change is slow.'),
+ ('teeth','Three glass maps in a stack: 32 tiles, 235 basins, one climate.','32 economy and energy regions, 235 water basins, one global climate.')]),
 ('message','MESSAGEix','The planner’s tower','One planner, one plan. Everything is counted before anything is built.','A <b>MESSAGE</b> comes down from the tower: “Do it for less!”',[
- ('coin','Two fists squeeze one gold coin so hard that it cries.','Objective: the lowest total discounted cost.'),
- ('bell','Five baby birds with enormous open mouths. Nobody rests until every one is fed.','Demand must be met. That is a constraint, not a wish.'),
- ('fence','A square sheep, made only of straight lines, behind a fence made of rulers.','A linear program: straight-line costs and straight-line limits.'),
- ('tag','A bull leans on a fence. With each push, coins jump out.','Shadow price: what one more unit of a limit would save.'),
- ('scope','A telescope with a giant eyeball at the end looks past the planets.','Perfect foresight by default: all periods are solved together.'),
- ('lift','A giraffe stands through five floors: feet in black oil, nose at the lamp on the roof.','Five energy levels: resource, primary, secondary, final, useful.'),
- ('bikes','A goldfish rides one bicycle. Another is still gift-wrapped, and one is in the garage.','New capacity, installed capacity and activity: buy, own, use.'),
- ('phones','A purple octopus answers four telephones at once: red, green, yellow, blue.','Linked models: MACRO, GLOBIOM, GAINS and MAGICC.')]),
+ ('coin','A workshop clamp squeezes a coin until it sweats.','Objective: the lowest total discounted cost.'),
+ ('bell','A tank with a red demand line on it. The water must never fall below the line.','Demand must be met. That is a constraint, not a wish.'),
+ ('fence','A square sheep in a field fenced with rulers. One corner is circled in red.','A linear program: straight-line costs and straight-line limits.'),
+ ('tag','Noura pushes a fence one step further and coins jump out. A price tag hangs on the fence.','Shadow price: what one more unit of a limit would save.'),
+ ('scope','A telescope on the tower lights up 2030, 2050, 2070 and 2100 in one beam.','Perfect foresight by default: all periods are solved together.'),
+ ('lift','A building cut open, with an energy lift: oil in the basement, a lamp on the top floor.','Five energy levels: resource, primary, secondary, final, useful.'),
+ ('bikes','One bicycle with a “new” tag, three in the garage, and one being ridden.','New capacity, installed capacity and activity: buy, own, use.'),
+ ('phones','Four telephones on curly wires, all connected to one tower.','Linked models: MACRO, GLOBIOM, GAINS and MAGICC.')]),
 ('xanthos','Xanthos','The river','In Homer, Xanthos is a river and its god. So: water that flows.','<b>Xanthos</b> is a river god.',[
- ('cup','The river god wears a measuring cup as a crown.','It answers: how much fresh water is there?'),
- ('halftile','A calendar in sunglasses surfs on half a tile.','Monthly steps on a 0.5 degree grid.'),
- ('slide','The sun drinks a sponge through a straw while a duck goes down the water slide.','Three parts: evaporation, runoff, river routing.')]),
+ ('cup','Mountains, rain and a river, all inside a giant measuring jug.','It answers: how much fresh water is there?'),
+ ('halftile','Twelve calendar pages stacked on one square of the map.','Monthly steps on a 0.5 degree grid.'),
+ ('slide','The sun drinks through a pipe, the soil spills over, and the river carries the rest away.','Three parts: evaporation, runoff, river routing.')]),
 ('tethys','Tethys','The taps','In Greek myth, Tethys is the mother of the rivers. She shares out the water.','<b>Tethys</b> feeds her river children, one by one.',[
- ('pour','An elephant sprays one trunkful into hundreds of tiny cups.','Splits GCAM’s regional water demand into monthly 0.5 degree cells.'),
- ('taps','A cow with six coloured taps where the milk should be.','Six sectors: homes, electricity, irrigation, livestock, manufacturing, mining.'),
- ('proxy','Water drops in yellow shoes follow a trail of footprints.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
+ ('pour','One big jug pours into row after row of tiny cups, each filled to a different level.','Splits GCAM’s regional water demand into monthly 0.5 degree cells.'),
+ ('taps','One pipe with six taps: a house, a lightning bolt, wheat, a cow, a gear and a pickaxe.','Six sectors: homes, electricity, irrigation, livestock, manufacturing, mining.'),
+ ('proxy','Footprints, hoofprints and rows of crops lead to three pins on a map.','It uses stand-ins such as population, animals and irrigated area to place demand.')]),
 ('demeter','Demeter','The field','In Greek myth, Demeter is the goddess of the harvest.','<b>Demeter</b> looks after the field.',[
- ('paint','A corn cob with wild hair paints a field, square by square.','Turns GCAM’s regional land totals into a detailed grid map.'),
- ('full','Corn cobs are packed so tightly that the box cracks. One jumps next door with a suitcase.','Intensify existing cells first, then expand to new ones.'),
- ('rules','A tree in a police cap holds up its hand and stops the running grass.','Neighbours and rules decide where change goes and which land gives way.')]),
+ ('paint','A bucket marked with one number, and a roller that turns it into coloured squares.','Turns GCAM’s regional land totals into a detailed grid map.'),
+ ('full','Yellow squares are topped up first. Then one arrow jumps over the line to the next square.','Intensify existing cells first, then expand to new ones.'),
+ ('rules','A road barrier and a stop sign stand between a tractor and the forest.','Neighbours and rules decide where change goes and which land gives way.')]),
 ('hector','Hector','The watchman','In Homer, Hector is the defender of Troy. Here he watches the heat.','<b>Hector</b> feels the heat.',[
- ('fast','The Earth, in a red headband, races past on a rocket skateboard.','A simple global climate and carbon model that runs almost instantly.'),
- ('domino','Four screaming dominoes fall in a row, each one hotter than the last.','Emissions change concentration, then forcing, then temperature.'),
- ('boxes','A seal balances eight boxes on its nose: four blue, three green and one white.','Carbon moves between boxes. It is global, so it has no local climate.')]),
+ ('fast','The Earth inside a stopwatch, with speed lines behind it.','A simple global climate and carbon model that runs almost instantly.'),
+ ('domino','Four dominoes marked E, C, F and T fall one after another, towards a thermometer.','Emissions change concentration, then forcing, then temperature.'),
+ ('boxes','Eight boxes joined by arrows: one of air, three of land, four of ocean. A factory pushes carbon in from below.','Carbon moves between boxes. It is global, so it has no local climate.')]),
 ('moirai','moirai','The weavers','In Greek myth, the Moirai are the three Fates, who spin and cut thread.','<b>moirai</b> spin maps into tables.',[
- ('weave','Three spiders in top hats knit one blanket.','Prepares recent historical land data for GCAM.'),
- ('cross','A blue river runs across a pizza, and one slice floats away with a piece of it.','Land unit = country crossed with water basin.'),
- ('ledger','An open book sneezes out a field, an ear of wheat, a coin and a lump of coal.','Gives areas, harvests, land rent and carbon for each unit.')]),
+ ('weave','A loom turns three threads, maps, tables and money, into one cloth.','Prepares recent historical land data for GCAM.'),
+ ('cross','Scissors cut a country along a border and a river, and four numbered pieces appear.','Land unit = country crossed with water basin.'),
+ ('ledger','An open account book with four columns: a field, an ear of wheat, a coin and a lump of carbon.','Gives areas, harvests, land rent and carbon for each unit.')]),
 ('gcamdata','gcamdata','The kitchen','Every dish in the souq is cooked here first.','<b>gcam-data</b>: the data before GCAM.',[
- ('cook','A hungry pot swallows crumpled paper and spits out neat coloured files.','Turns raw data into the XML input files GCAM reads.'),
- ('line','Ants in chef hats march in line, each carrying one thing.','Many small R steps, called chunks, run in order.'),
- ('nosalt','The salt shaker is in prison, crying behind bars.','Change the inputs, not the finished XML, or your change is lost next time.')]),
+ ('cook','Messy files fall into a pot marked “R code”, and neat XML files come out.','Turns raw data into the XML input files GCAM reads.'),
+ ('line','A potato travels along a belt past three machines and leaves as a box of fries.','Many small R steps, called chunks, run in order.'),
+ ('nosalt','A red “no” sign over a salt shaker above the plate. The recipe book next to it says “here”.','Change the inputs, not the finished XML, or your change is lost next time.')]),
 ('macro','MACRO','The shopkeeper','The red telephone.','<b>MACRO</b> means big: the big economy.',[
- ('shop','A pink-shelled snail carries a whole city on its back.','A simple, single-sector model of the whole economy.'),
- ('seesaw','A red balloon lifts one end of a seesaw, and a sad blue hippo sinks at the other.','Higher energy prices lower energy demand.'),
- ('shake','Two boxing gloves stop fighting and touch in a burst of light.','It repeats with MESSAGEix until prices and demand agree.')]),
+ ('shop','A whole city inside a glass globe, with a single slot for one coin.','A simple, single-sector model of the whole economy.'),
+ ('seesaw','A petrol pump rises at one end of a seesaw, and a car sinks at the other.','Higher energy prices lower energy demand.'),
+ ('shake','A line that swings up and down, less each time, and settles while two telephones talk.','It repeats with MESSAGEix until prices and demand agree.')]),
 ('globiom','GLOBIOM','The suitcase farm','The green telephone.','<b>GLO</b>be + <b>BIO</b>sphere + <b>M</b>odel.',[
- ('suitcase','A walking suitcase with a cow, a tree and wheat growing out of it.','Covers farming, forestry, bioenergy and land emissions.'),
- ('buffet','A blender whirls a tree, a cow and two farms together.','An emulator: MESSAGEix blends land pathways worked out in advance.'),
- ('encore','A cow in a red dress sings opera under the last spotlight.','The full GLOBIOM runs once more with the final bioenergy demand and carbon price.')]),
+ ('suitcase','An open trunk with a forest, wheat, a cow and a lightning bolt growing out of it.','Covers farming, forestry, bioenergy and land emissions.'),
+ ('buffet','A sound mixer with four sliders, and each slider plays a kind of land.','An emulator: MESSAGEix blends land pathways worked out in advance.'),
+ ('encore','A cow in an evening dress sings alone under one spotlight.','The full GLOBIOM runs once more with the final bioenergy demand and carbon price.')]),
 ('gains','GAINS','The nose','The yellow telephone.','Clean air <b>GAINS</b> you years.',[
- ('nose','A giant nose with glasses and a moustache sniffs purple smoke.','Covers air pollutants as well as greenhouse gases.'),
- ('labels','A muddy pink pig-car wears a label on its roof.','Gives emission factors for each technology.'),
- ('lungs','A butterfly whose wings are a pair of lungs.','Can run afterwards to estimate air quality and health effects.')]),
+ ('nose','A gas mask with two filters, one marked SO₂ and the other CO₂.','Covers air pollutants as well as greenhouse gases.'),
+ ('labels','A grey car pulls a price tag, but the tag shows grams per kilometre.','Gives emission factors for each technology.'),
+ ('lungs','A pair of lungs, one pink beside a tree, one grey beside a factory.','Can run afterwards to estimate air quality and health effects.')]),
 ('magicc','MAGICC','The hat','The blue telephone.','<b>MAGICC</b> pulls a thermometer from a hat.',[
- ('hat','A rabbit jumps out of a hat with two thermometers for ears.','A simple climate model: emissions in, temperature out.'),
- ('same','Two penguins, one in a blue cap and one in a red cap, hold the same thermometer.','It does for MESSAGEix what Hector does for GCAM.'),
- ('after','A tortoise carries a thermometer and arrives after the plan is already on the finish line.','It runs after the optimisation, not inside it.')]),
+ ('hat','Gases go into a magician’s hat, and a thermometer comes out.','A simple climate model: emissions in, temperature out.'),
+ ('same','Two identical thermometers, one plugged into the souq and one into the tower.','It does for MESSAGEix what Hector does for GCAM.'),
+ ('after','A tortoise carries the thermometer. The plan is already past the finish line.','It runs after the optimisation, not inside it.')]),
 ('ixmp','ixmp','The library','The cellar of the tower.','<b>ix</b> <b>m</b>odelling <b>p</b>latform: the shelves.',[
- ('shelf','Books hang upside down in a cave like sleeping bats. One opens its eyes.','Stores the data, scenarios and results.'),
- ('three','A pink book wears three hats, one on top of the other.','A scenario is known by model name, scenario name and version.'),
- ('clone','Hisab walks into a photocopier, and blue, green and yellow camels come out.','Clone a scenario before you change it.')]),
+ ('shelf','Folders hang from the ceiling of a cellar like sleeping bats.','Stores the data, scenarios and results.'),
+ ('three','A big padlock with three dials: model, scenario, version.','A scenario is known by model name, scenario name and version.'),
+ ('clone','A camel goes through a photocopier. The original stays brown, and the copies are blue and green.','Clone a scenario before you change it.')]),
 ]
 pic_=lambda f,alt,cls='mi',w=840,h=660: f'<img class="{cls}" src="assets/img/{f}.jpg" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy">'
 def img(k): return pic_(k,SCN[k])
@@ -161,7 +161,7 @@ def palace(key):
     m=NM[key]; big=len(m[5])>3
     return f'<section class="palace {"big" if big else ""}" id="mem-{key}"><h3>{m[2]}: remember {m[1]}</h3><p class="hook">{m[4]} {m[3]}</p><ol>'+''.join(f'<li>{img(i)}<div><p class="sc">{s}</p><p class="ft">{f}</p></div></li>' for i,s,f in m[5])+'</ol></section>'
 
-cover='<img src="assets/img/cover.jpg" alt="A road leads a red car and a camel towards a market on the left and a green tower on the right" width="900" height="1280">'
+cover='<img src="assets/img/cover.jpg" alt="A road with a red car winds past a market and a couple towards a green tower, under five linked symbols" width="900" height="1280">'
 
 # --- teaching figures ------------------------------------------------------
 def _hand():
@@ -204,8 +204,8 @@ F={
 
 # --- picture book ------------------------------------------------------------
 def bare(k): return pic_(k,'Memory picture')
-OPEN={1:'w01',2:'w02',3:'w03',4:'w04',5:'w05',6:'w_trucks',7:'w07',8:'w_cup',9:'w_pour',10:'w_paint',11:'w_fast',12:'w_weave',13:'w_line',14:'w_coin',15:'w_bikes',16:'w_shop',17:'w_suitcase',18:'w_nose',19:'w_hat',20:'w_shelf',21:'w21'}
-ALT={1:'A red car and a camel on a city road',2:'Five linked wheels for economy, energy, land, water and climate',3:'A red car at night with headlights that reach only part of the road',4:'A giant balance scale between two market stalls',5:'Three cars on stands and a camel choosing',7:'Wheat, forest, a river and a camel in one landscape',21:'A signpost with a market on one side and a tower on the other'}
-def scene(n,plain=0): return pic_(OPEN[n],'Chapter scene' if plain else ALT.get(n) or SCN[OPEN[n][2:]],'scene',1280,460)
+OPEN={n:f'w{n:02d}' for n in range(1,22)}
+ALT={1:'A couple looks at three cars; an arrow links one car to five systems',2:'Five gears: economy, energy, land, water, climate',3:'A car with short headlights, and a tower whose beam covers the whole road to 2100',4:'Two market stalls with crossing supply and demand lines between them',5:'A crowd splits into three streams of car buyers: 55, 28 and 16 percent',6:'Layers of vehicles built in different years; old layers fade slowly',7:'A cut through the land: food, forest, fuel and city above soil and groundwater',8:'Rain, mountains and a river that ends at a measuring scale',9:'One pipe of 10 cubic kilometres feeding five users',10:'A field of squares: cropland fills, then spreads',11:'Emissions, CO2 in the air, trapped heat and warming, linked by arrows',12:'Threads of maps, tables and money woven into a land ledger',13:'A belt with four machines turning a raw file into XML',14:'A tower on a hill between a map of limits and three plans of falling cost',15:'The energy chain: dig, make, carry, plug in, go',16:'Two telephones exchange price and quantity between a tower and a city',17:'Forest, animals and food beside a box of biomass on its way to the tower',18:'A chimney with a filter: SO2 goes to nearby lungs, CO2 to the whole globe',19:'Budget, plan, emissions and a thermometer in a loop',20:'Noura walks down to a cellar full of files',21:'A fork in the road: the souq or the tower'}
+def scene(n,plain=0): return pic_(OPEN[n],'Chapter scene' if plain else ALT[n],'scene',1280,460)
 STORY={1:'One private choice joins the economy, energy, land, water and climate.',2:'Five wheels: turn one and the others move.',3:'Models differ in how far their headlights reach.',4:'In the souq, prices move until supply equals demand.',5:'Same prices, different choices: everyone sells some.',6:'Old machines stay beside new ones, so change is slow.',7:'Wheat, forest, fuel and water share one piece of land.',8:'Xanthos counts the water that nature gives.',9:'Tethys shares water out by place, month and sector.',10:'Demeter decides which squares of the field change.',11:'Hector turns emissions into degrees, in moments.',12:'moirai weave maps and tables into one land ledger.',13:'gcamdata cooks raw data, one small step at a time.',14:'In the tower, one planner looks for the lowest cost.',15:'Buy it, own it, use it: building an energy system.',16:'MACRO answers: at that price, we want less.',17:'GLOBIOM packs farms and forests for the planner.',18:'GAINS smells what else comes out of the chimney.',19:'MAGICC pulls the temperature out of the hat, at the end.',20:'ixmp keeps every plan safe in the cellar.',21:'Souq or tower? Ask what kind of question you have.'}
 def lures(): return ''.join(pic_(f'l{i}','Picture') for i in range(14))
